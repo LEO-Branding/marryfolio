@@ -1,0 +1,75 @@
+{
+  "layout": {
+    "title": "Nền tảng",
+    "backToApp": "← Về ứng dụng",
+    "tabs": {
+      "tenants": "Tổ chức",
+      "users": "Người dùng",
+      "ops": "Vận hành"
+    }
+  },
+  "actions": {
+    "mailFailed": "Không gửi được email — hãy gửi đường dẫn thủ công.",
+    "mailNotConfigured": "Chưa cấu hình gửi email — hãy gửi đường dẫn thủ công.",
+    "tenantRenamed": "Đã đổi tên tổ chức.",
+    "userBanned": "Đã khoá tài khoản.",
+    "userUnbanned": "Đã mở khoá tài khoản."
+  },
+  "forms": {
+    "createTenant": {
+      "name": "Tên tổ chức",
+      "slug": "Mã định danh (slug)",
+      "slugPlaceholder": "vi-du-to-chuc",
+      "timezone": "Múi giờ",
+      "adminEmail": "Email quản trị viên đầu tiên",
+      "submit": "Tạo tổ chức",
+      "submitting": "Đang tạo...",
+      "created": "Đã tạo tổ chức.",
+      "linkHint": "Link chỉ hiện một lần và hết hạn sau 7 ngày. Hãy sao chép ngay.",
+      "copied": "Đã sao chép",
+      "copy": "Sao chép"
+    },
+    "reinvite": {
+      "language": "Ngôn ngữ email",
+      "languageVi": "Tiếng Việt",
+      "languageJa": "Tiếng Nhật",
+      "submit": "Gửi lại lời mời quản trị",
+      "submitting": "Đang gửi...",
+      "confirm": "Tạo liên kết mới? Liên kết cũ sẽ hết hiệu lực.",
+      "issued": "Đã tạo liên kết mời mới cho {email}. Liên kết cũ không còn hiệu lực."
+    },
+    "rename": {
+      "name": "Tên tổ chức",
+      "submit": "Đổi tên",
+      "submitting": "Đang lưu..."
+    },
+    "ban": {
+      "confirmUnban": "Mở khoá tài khoản này?",
+      "confirmBan": "Khoá tài khoản này? Mọi phiên đăng nhập sẽ bị thu hồi.",
+      "reasonPlaceholder": "Lý do (bắt buộc)",
+      "reason": "Lý do",
+      "unban": "Mở khoá",
+      "ban": "Khoá tài khoản",
+      "submitting": "Đang xử lý..."
+    }
+  },
+  "tenants": {
+    "title": "Tổ chức ({count})",
+    "create": "Tạo tổ chức",
+    "created": "tạo",
+    "members": "{count} thành viên"
+  },
+  "tenantsNew": {
+    "title": "Tạo tổ chức"
+  },
+  "users": {
+    "title": "Người dùng",
+    "searchByEmail": "Tìm theo email",
+    "search": "Tìm",
+    "noResults": "Không có kết quả.",
+    "platformAdmin": "(quản trị nền tảng)",
+    "banned": "(đã khoá)",
+    "noMemberships": "Chưa thuộc tổ chức nào.",
+    "membershipDisabled": "(bị khoá)"
+  }
+}

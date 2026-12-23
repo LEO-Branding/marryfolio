@@ -1,0 +1,14 @@
+{
+  "id": "jp-yui",
+  "family": "jp",
+  "name": { "vi": "Yui (Kết)", "ja": "結" },
+  "description": {
+    "vi": "Thiệp Nhật hoà-hiện đại: nút thắt mizuhiki tự buộc trên giấy washi, thư mời viết dọc, mỗi lễ là một tấm tanzaku.",
+    "ja": "水引が結ばれる和紙の表紙、縦書きの挨拶文、式ごとの短冊。和モダンなWeb招待状。"
+  },
+  "locales": ["ja"],
+  "preview": { "desktop": "assets/share.jpg" },
+  "entry": "template.html",
+  "print": { "entry": "print.html", "formats": ["a5", "a6", "a5-fold"] },
+  "version": "0.1.0"
+}

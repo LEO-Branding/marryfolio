@@ -1,0 +1,38 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "agentGuidance": false,
+  "globalEnv": [
+    "NODE_ENV",
+    "DATABASE_URL",
+    "BETTER_AUTH_SECRET",
+    "BETTER_AUTH_URL",
+    "DATA_DIR",
+    "APP_VERSION",
+    "GIT_SHA",
+    "LOG_LEVEL",
+    "TELEGRAM_BOT_TOKEN",
+    "RESEND_API_KEY",
+    "APP_SLUG",
+    "OPS_TELEGRAM_CHAT_ID",
+    "APP_BASE_URL",
+    "APP_SEED_ALLOWED",
+    "APP_DEMO_PASSWORD",
+    "APP_MAIL_DOMAIN",
+    "APP_MAIL_DRY_RUN"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": [".next/**", "!.next/cache/**", "dist/**"]
+    },
+    "dev": { "cache": false, "persistent": true },
+    "lint": {},
+    "typecheck": { "dependsOn": ["^build"] },
+    "test": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$"
+      ]
+    }
+  }
+}

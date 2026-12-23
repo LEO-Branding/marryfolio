@@ -1,0 +1,262 @@
+{
+  "$schema": "./content.schema.json",
+  "template": "vn-lich-son",
+  "locale": "vi",
+  "share": {
+    "title": "Minh Khoa và Thu Hà báo hỷ",
+    "description": "Thiệp mời lễ cưới của Minh Khoa và Thu Hà, ngày 19 và 20 tháng 12 năm 2026.",
+    "image": "assets/share.jpg"
+  },
+  "couple": {
+    "groom": {
+      "name": "Minh Khoa",
+      "fullName": "Trần Minh Khoa",
+      "role": "Trưởng nam"
+    },
+    "bride": {
+      "name": "Thu Hà",
+      "fullName": "Lê Thu Hà",
+      "role": "Thứ nữ"
+    }
+  },
+  "families": [
+    {
+      "side": "groom",
+      "label": "Nhà trai",
+      "members": [
+        {
+          "prefix": "Ông",
+          "name": "Trần Văn Bình",
+          "deceased": false
+        },
+        {
+          "prefix": "Bà",
+          "name": "Nguyễn Thị Lan",
+          "deceased": false
+        }
+      ],
+      "address": "Thôn Đông Hưng, xã Tiên Tiến, tỉnh Hưng Yên"
+    },
+    {
+      "side": "bride",
+      "label": "Nhà gái",
+      "members": [
+        {
+          "prefix": "Ông",
+          "name": "Lê Quang Hưng",
+          "deceased": true
+        },
+        {
+          "prefix": "Bà",
+          "name": "Phạm Thị Mai",
+          "deceased": false
+        }
+      ],
+      "address": "Số 18 ngõ Cây Gạo, phường Ô Chợ Dừa, Hà Nội"
+    }
+  ],
+  "message": {
+    "title": "Đôi lời gửi tới quý khách",
+    "body": "Sau sáu năm bên nhau, từ giảng đường đến những chuyến xe về quê ăn Tết, chúng tôi quyết định về chung một nhà.\nMong được đón họ hàng, thầy cô và bạn bè tới chung vui, để ngày này trọn vẹn hơn."
+  },
+  "gallery": [
+    {
+      "image": "assets/sample/sen.jpg",
+      "alt": "Minh Khoa và Thu Hà bên hồ sen buổi sớm",
+      "caption": "Hồ sen quê nội"
+    },
+    {
+      "image": "assets/sample/trau-cau.jpg",
+      "alt": "Mâm trầu cau ngày ăn hỏi",
+      "caption": "Ngày ăn hỏi"
+    },
+    {
+      "image": "assets/sample/den-long.jpg",
+      "alt": "Cô dâu chú rể áo dài đỏ trước cổng nhà treo đèn lồng",
+      "caption": "Cổng nhà ngày cưới"
+    }
+  ],
+  "gift": {
+    "enabled": true,
+    "declined": false,
+    "note": "Nếu không tiện tới dự, anh chị có thể gửi lời chúc và quà mừng qua tài khoản dưới đây.",
+    "accounts": [
+      {
+        "label": "Chú rể Minh Khoa",
+        "bankName": "Ngân hàng Sen Việt",
+        "accountNumber": "0123 4567 890",
+        "accountName": "TRAN MINH KHOA",
+        "qr": "assets/sample/qr-mau.svg",
+        "side": "groom"
+      },
+      {
+        "label": "Cô dâu Thu Hà",
+        "bankName": "Ngân hàng Sen Việt",
+        "accountNumber": "0987 6543 210",
+        "accountName": "LE THU HA",
+        "qr": "assets/sample/qr-mau.svg",
+        "side": "bride"
+      }
+    ]
+  },
+  "countdown": {
+    "enabled": true
+  },
+  "music": {
+    "src": ""
+  },
+  "labels": {
+    "coverKicker": "Thiệp báo hỷ",
+    "openCard": "Mở thiệp",
+    "greetingFallback": "Trân trọng kính mời quý khách",
+    "announceLead": "Trân trọng báo tin lễ thành hôn của con chúng tôi",
+    "deceased": "(đã khuất)",
+    "inviteRest": "tới dự lễ cưới và chung vui cùng gia đình chúng tôi",
+    "doorsOpen": "Đón khách",
+    "directions": "Chỉ đường",
+    "addToCalendar": "Lưu vào lịch",
+    "countdownBefore": "Còn",
+    "countdownAfter": "ngày nữa là tới ngày vui",
+    "galleryTitle": "Khoảnh khắc của chúng tôi",
+    "rsvpNeedsLink": "Gia đình sẽ gửi đường dẫn xác nhận riêng cho từng khách mời.",
+    "giftTitle": "Gửi quà mừng",
+    "qrAlt": "Mã QR chuyển khoản",
+    "copyNumber": "Chép số",
+    "giftDeclined": "Gia đình xin phép được miễn nhận quà mừng.",
+    "closing": "Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi.",
+    "musicOn": "Bật nhạc"
+  },
+  "events": [
+    {
+      "id": "vu-quy",
+      "kind": "vn_vu_quy",
+      "kindLabel": "Lễ Vu Quy",
+      "title": "Lễ Vu Quy",
+      "startsAt": "2026-12-19T08:30:00+07:00",
+      "doorsAt": null,
+      "venueName": "Tư gia nhà gái",
+      "address": "Số 18 ngõ Cây Gạo, phường Ô Chợ Dừa, Hà Nội",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=ng%C3%B5%20C%C3%A2y%20G%E1%BA%A1o%20%C3%94%20Ch%E1%BB%A3%20D%E1%BB%ABa%20H%C3%A0%20N%E1%BB%99i",
+      "notes": "",
+      "rsvpEnabled": true,
+      "display": {
+        "day": "19",
+        "month": "Tháng 12",
+        "year": "2026",
+        "weekday": "Thứ Bảy",
+        "date": "19/12/2026",
+        "time": "08:30",
+        "doorsTime": "",
+        "startLabel": "Vào lúc"
+      },
+      "lunar": {
+        "day": "11",
+        "month": "11",
+        "yearName": "Bính Ngọ",
+        "leap": false,
+        "label": "Ngày 11 tháng 11 năm Bính Ngọ (âm lịch)"
+      },
+      "rokuyo": null
+    },
+    {
+      "id": "thanh-hon",
+      "kind": "vn_thanh_hon",
+      "kindLabel": "Lễ Thành Hôn",
+      "title": "Lễ Thành Hôn",
+      "startsAt": "2026-12-19T10:30:00+07:00",
+      "doorsAt": null,
+      "venueName": "Tư gia nhà trai",
+      "address": "Thôn Đông Hưng, xã Tiên Tiến, tỉnh Hưng Yên",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ti%C3%AAn%20Ti%E1%BA%BFn%20H%C6%B0ng%20Y%C3%AAn",
+      "notes": "",
+      "rsvpEnabled": true,
+      "display": {
+        "day": "19",
+        "month": "Tháng 12",
+        "year": "2026",
+        "weekday": "Thứ Bảy",
+        "date": "19/12/2026",
+        "time": "10:30",
+        "doorsTime": "",
+        "startLabel": "Vào lúc"
+      },
+      "lunar": {
+        "day": "11",
+        "month": "11",
+        "yearName": "Bính Ngọ",
+        "leap": false,
+        "label": "Ngày 11 tháng 11 năm Bính Ngọ (âm lịch)"
+      },
+      "rokuyo": null
+    },
+    {
+      "id": "tiec-cuoi",
+      "kind": "vn_tiec_cuoi",
+      "kindLabel": "Tiệc Cưới",
+      "title": "Tiệc Cưới",
+      "startsAt": "2026-12-20T18:30:00+07:00",
+      "doorsAt": "2026-12-20T17:30:00+07:00",
+      "venueName": "Nhà hàng Bến Sen, sảnh Ngọc Lan",
+      "address": "Số 6 đường Bồ Đề, phường Bồ Đề, Hà Nội",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=B%E1%BB%93%20%C4%90%E1%BB%81%20H%C3%A0%20N%E1%BB%99i",
+      "notes": "Nhà hàng có chỗ đỗ ô tô ở tầng hầm.",
+      "rsvpEnabled": true,
+      "display": {
+        "day": "20",
+        "month": "Tháng 12",
+        "year": "2026",
+        "weekday": "Chủ Nhật",
+        "date": "20/12/2026",
+        "time": "18:30",
+        "doorsTime": "17:30",
+        "startLabel": "Khai tiệc"
+      },
+      "lunar": {
+        "day": "12",
+        "month": "11",
+        "yearName": "Bính Ngọ",
+        "leap": false,
+        "label": "Ngày 12 tháng 11 năm Bính Ngọ (âm lịch)"
+      },
+      "rokuyo": null
+    }
+  ],
+  "guest": {
+    "name": "Nguyễn Văn Nam",
+    "greeting": "Kính mời anh Nam và gia đình",
+    "partyCap": 4
+  },
+  "rsvp": {
+    "enabled": true,
+    "askAddress": false,
+    "deadline": "2026-12-10",
+    "deadlineLabel": "10/12/2026",
+    "closed": false,
+    "submitted": false,
+    "status": null,
+    "statusMessage": null
+  },
+  "ui": {
+    "rsvp": {
+      "title": "Xác nhận tham dự",
+      "attending": "Anh chị sẽ đến chứ?",
+      "attendingYes": "Tôi sẽ đến",
+      "attendingNo": "Rất tiếc, tôi không đến được",
+      "events": "Anh chị dự phần nào?",
+      "adults": "Người lớn",
+      "children": "Trẻ em",
+      "dietary": "Ăn chay hoặc kiêng món gì không?",
+      "message": "Lời nhắn cho cô dâu chú rể",
+      "contact": "Số điện thoại (không bắt buộc)",
+      "furigana": "Cách đọc tên",
+      "postalCode": "Mã bưu chính",
+      "address": "Địa chỉ nhận thư cảm ơn",
+      "submit": "Gửi xác nhận",
+      "thanks": "Cảm ơn anh chị, gia đình đã nhận được xác nhận.",
+      "closed": "Đã hết hạn xác nhận tham dự. Anh chị vui lòng báo trực tiếp với gia đình.",
+      "invalid": "Thông tin chưa hợp lệ. Anh chị kiểm tra lại rồi gửi lại.",
+      "networkError": "Chưa gửi được. Anh chị kiểm tra kết nối mạng rồi bấm gửi lại.",
+      "deadline": "Mong nhận được hồi âm trước ngày"
+    }
+  }
+}

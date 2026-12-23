@@ -1,0 +1,28 @@
+{
+  "title": "招待状",
+  "rsvp": {
+    "title": "ご出欠のご返信",
+    "attending": "ご出欠",
+    "attendingYes": "ご出席",
+    "attendingNo": "ご欠席",
+    "events": "ご出席いただく式",
+    "adults": "大人",
+    "children": "お子さま",
+    "dietary": "アレルギー・苦手な食材",
+    "message": "メッセージ",
+    "contact": "電話番号（任意）",
+    "furigana": "ふりがな",
+    "postalCode": "郵便番号",
+    "address": "ご住所",
+    "submit": "送信する",
+    "thanks": "ご返信ありがとうございました",
+    "closed": "返信期限を過ぎました 恐れ入りますが 新郎新婦へ直接ご連絡ください",
+    "invalid": "入力内容をご確認ください",
+    "networkError": "送信できませんでした 通信環境をご確認のうえ もう一度お試しください",
+    "deadline": "返信期限"
+  },
+  "errors": {
+    "notFound": "招待状が見つかりません。リンクの有効期限が切れている可能性があります。",
+    "rateLimited": "送信回数が多すぎます。しばらくしてからもう一度お試しください。"
+  }
+}

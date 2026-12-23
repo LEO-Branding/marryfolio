@@ -1,0 +1,51 @@
+{
+  "greeting": "ようこそ、{name}",
+  "noWedding": {
+    "title": "結婚式がまだありません",
+    "body": "結婚式を作成すると、カウントダウン、出欠、ご祝儀、スケジュールがここに表示されます。",
+    "cta": "結婚式を作成",
+    "noPermission": "結婚式がまだありません。管理者に作成を依頼してください。"
+  },
+  "countdown": {
+    "title": "カウントダウン",
+    "daysLeft": "あと{n}日",
+    "today": "本日",
+    "past": "終了しました",
+    "noEvents": "行事がまだありません。行事を追加するとカウントダウンが始まります。",
+    "manage": "結婚式の管理"
+  },
+  "rsvp": {
+    "title": "出欠",
+    "attending": "出席",
+    "declined": "欠席",
+    "pending": "未回答",
+    "seats": "客数：{n}名",
+    "empty": "出欠を受け付ける行事がありません",
+    "open": "出欠を見る"
+  },
+  "gifts": {
+    "title": "ご祝儀",
+    "total": "確定済みの合計",
+    "gifted": "{n}名がご祝儀を贈りました",
+    "unknownGiver": "送り主不明",
+    "review": "確認待ち{n}件",
+    "open": "ご祝儀を見る"
+  },
+  "budget": {
+    "title": "予算",
+    "estimate": "見積",
+    "paid": "支払済み",
+    "outstanding": "未払い",
+    "open": "予算を見る"
+  },
+  "schedule": {
+    "title": "これからの予定",
+    "empty": "これからの予定はありません。",
+    "open": "スケジュールを見る"
+  },
+  "attention": {
+    "review": "確認が必要な明細 {n}件",
+    "pending": "未回答のゲスト {n}名"
+  },
+  "links": "メニュー"
+}

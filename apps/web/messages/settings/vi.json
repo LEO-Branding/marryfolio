@@ -1,0 +1,169 @@
+{
+  "roles": {
+    "admin": "Quản trị",
+    "member": "Thành viên",
+    "viewer": "Người xem"
+  },
+  "title": "Cài đặt",
+  "save": "Lưu",
+  "saving": "Đang lưu...",
+  "general": {
+    "title": "Thông tin chung",
+    "name": "Tên tổ chức",
+    "timezone": "Múi giờ",
+    "saved": "Đã lưu thông tin chung."
+  },
+  "moduleSaved": "Đã lưu cài đặt.",
+  "mailSettings": {
+    "title": "Email gửi đi",
+    "fromName": "Tên người gửi",
+    "replyTo": "Địa chỉ nhận phản hồi"
+  },
+  "staff": {
+    "title": "Thành viên",
+    "disabled": "(đã vô hiệu hoá)",
+    "invite": "Mời thành viên",
+    "roleChanged": "Đã đổi vai trò.",
+    "locked": "Đã khoá thành viên.",
+    "unlocked": "Đã mở khoá thành viên.",
+    "changeRole": "Đổi vai trò",
+    "role": "Vai trò",
+    "lock": "Khoá",
+    "unlock": "Mở khoá",
+    "confirmLock": "Xác nhận khoá",
+    "confirmUnlock": "Xác nhận mở khoá",
+    "processing": "Đang xử lý...",
+    "cancel": "Huỷ",
+    "email": "Email",
+    "emailPlaceholder": "Email người được mời",
+    "creating": "Đang tạo...",
+    "createLink": "Tạo link mời",
+    "linkOnce": "Link chỉ hiện một lần và hết hạn sau 7 ngày. Hãy sao chép ngay.",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "mailFailed": "Không gửi được email — hãy gửi đường dẫn thủ công.",
+    "mailNotConfigured": "Chưa cấu hình gửi email — hãy gửi đường dẫn thủ công."
+  },
+  "audit": {
+    "title": "Nhật ký",
+    "action": "Hành động",
+    "all": "Tất cả",
+    "actor": "Người thực hiện",
+    "from": "Từ ngày",
+    "to": "Đến ngày",
+    "filter": "Lọc",
+    "empty": "Chưa có hoạt động nào.",
+    "time": "Thời gian",
+    "target": "Đối tượng",
+    "system": "Hệ thống",
+    "prev": "Trang trước",
+    "next": "Trang sau",
+    "events": {
+      "invite": {
+        "create": "Tạo lời mời",
+        "accept": "Chấp nhận lời mời"
+      },
+      "member": {
+        "role": "Đổi vai trò",
+        "disable": "Vô hiệu hóa thành viên",
+        "enable": "Kích hoạt lại thành viên"
+      },
+      "settings": {
+        "update": "Cập nhật cài đặt"
+      },
+      "tenant": {
+        "profile": "Cập nhật thông tin chung",
+        "create": "Tạo tenant",
+        "rename": "Đổi tên tenant",
+        "reinvite": "Gửi lại lời mời quản trị"
+      },
+      "template": {
+        "save": "Lưu mẫu email",
+        "reset": "Khôi phục mẫu email"
+      },
+      "user": {
+        "ban": "Khóa tài khoản",
+        "unban": "Mở khóa tài khoản"
+      },
+      "import": {
+        "commit": "Nhập dữ liệu"
+      },
+      "file": {
+        "delete": "Xóa tệp"
+      },
+      "wedding": {
+        "create": "Tạo đám cưới",
+        "settings": "Cập nhật cài đặt đám cưới",
+        "content": "Lưu nội dung thiệp",
+        "template": "Chọn mẫu thiệp",
+        "publish": "Xuất bản thiệp",
+        "unpublish": "Ngừng xuất bản thiệp"
+      },
+      "event": {
+        "create": "Thêm sự kiện",
+        "update": "Sửa sự kiện",
+        "delete": "Xóa sự kiện"
+      },
+      "guest": {
+        "create": "Thêm khách mời",
+        "update": "Sửa khách mời",
+        "revoke": "Thu hồi link khách mời",
+        "rotateToken": "Tạo link mới cho khách mời"
+      },
+      "rsvp": {
+        "submit": "Khách trả lời tham dự"
+      }
+    }
+  },
+  "mailTemplates": {
+    "title": "Mẫu email",
+    "customized": "Đã tùy chỉnh",
+    "defaultInUse": "Đang dùng mẫu mặc định",
+    "systemTemplate": "Mẫu hệ thống, không thể chỉnh sửa",
+    "edit": "Chỉnh sửa",
+    "variables": "Biến có thể dùng",
+    "preview": "Xem trước (bản đã lưu)",
+    "staleVariables": "Mẫu đang dùng biến không còn tồn tại. Hãy sửa nội dung hoặc khôi phục mặc định.",
+    "saved": "Đã lưu mẫu email.",
+    "resetDone": "Đã khôi phục mẫu mặc định.",
+    "subject": "Tiêu đề",
+    "body": "Nội dung",
+    "reset": "Khôi phục mặc định",
+    "resetConfirm": "Khôi phục mẫu mặc định? Nội dung đã chỉnh sửa sẽ bị xóa.",
+    "localeNames": {
+      "vi": "Tiếng Việt",
+      "ja": "日本語"
+    }
+  },
+  "import": {
+    "title": "Nhập dữ liệu: {name}",
+    "backToOverview": "← Về trang tổng quan",
+    "toOverview": "Về trang tổng quan",
+    "preview": "Xem trước",
+    "summary": "Tổng số dòng: {total}. Hợp lệ: {valid}. Lỗi: {errors}.",
+    "rowError": "Dòng {row}: {messages}",
+    "onlyFirstErrors": "Chỉ hiển thị {count} lỗi đầu tiên.",
+    "fixAndReupload": "Sửa các dòng lỗi và tải lên lại: không có dòng nào được nhập khi tệp còn lỗi.",
+    "fileLabel": "Tệp Excel (.xlsx) hoặc CSV",
+    "chooseFile": "Vui lòng chọn tệp.",
+    "uploading": "Đang tải lên...",
+    "uploadAndPreview": "Tải lên và xem trước",
+    "importing": "Đang nhập...",
+    "confirm": "Xác nhận nhập",
+    "done": "Đã nhập xong: {created} dòng mới, {updated} dòng cập nhật.",
+    "failure": {
+      "notFound": "Không tìm thấy tệp. Vui lòng tải lên lại.",
+      "tooManyRows": "Tệp có quá {max} dòng dữ liệu.",
+      "tooManyColumns": "Tệp có quá nhiều cột (tối đa {max}).",
+      "missingColumns": "Tệp thiếu cột: {columns}.",
+      "unsupported": "Định dạng tệp không được hỗ trợ."
+    },
+    "issues": {
+      "required": "Không được để trống",
+      "tooShort": "Quá ngắn",
+      "tooLong": "Quá dài",
+      "wrongType": "Sai kiểu dữ liệu",
+      "invalid": "Không hợp lệ"
+    }
+  }
+}

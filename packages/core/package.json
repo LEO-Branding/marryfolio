@@ -1,0 +1,32 @@
+{
+  "name": "@app/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./files": "./src/files/index.ts",
+    "./export": "./src/export/index.ts",
+    "./import": "./src/import/index.ts",
+    "./test": "./src/test/db.ts"
+  },
+  "scripts": {
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@app/auth": "workspace:^",
+    "@app/db": "workspace:^",
+    "@app/mail": "workspace:^",
+    "@app/shared": "workspace:^",
+    "exceljs": "^4.4.0",
+    "file-type": "^22",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "tsx": "^4.23.15",
+    "vitest": "^4.1.11"
+  }
+}

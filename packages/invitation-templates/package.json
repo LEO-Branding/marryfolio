@@ -1,0 +1,27 @@
+{
+  "name": "@app/invitation-templates",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "gen": "tsx src/generate.ts --write",
+    "build": "tsx src/generate.ts",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@app/invitation-schema": "workspace:^",
+    "@app/shared": "workspace:^",
+    "parse5": "^8.1.1",
+    "uqr": "0.1.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "tsx": "^4.23.15",
+    "vitest": "^4.1.11"
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wedding-invite.local/templates/jp-yui/content.schema.json",
+  "title": "Invitation render root: jp-yui",
+  "description": "Shared core (schemas/core.schema.json) plus locale, the formal letter (JP family) and wording labels.",
+  "allOf": [
+    {
+      "$ref": "../../schemas/core.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "template",
+    "locale",
+    "letter",
+    "labels"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "template": {
+      "x-source": "app",
+      "const": "jp-yui"
+    },
+    "locale": {
+      "x-title": {
+        "vi": "Ngôn ngữ của thiệp",
+        "ja": "招待状の言語"
+      },
+      "enum": [
+        "ja"
+      ]
+    },
+    "letter": {
+      "x-scope": "jp",
+      "x-title": {
+        "vi": "Thư mời trang trọng",
+        "ja": "挨拶文"
+      },
+      "description": "Formal letter set in vertical writing; each line break starts a new column. The no-punctuation convention and the 忌み言葉 lint are not enforced in v1.",
+      "type": "object",
+      "required": [
+        "opening",
+        "body",
+        "closing"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "opening": {
+          "x-title": {
+            "vi": "Từ mở đầu",
+            "ja": "頭語"
+          },
+          "type": "string",
+          "default": "謹啓"
+        },
+        "season": {
+          "x-title": {
+            "vi": "Lời chào theo mùa",
+            "ja": "時候の挨拶"
+          },
+          "type": "string"
+        },
+        "body": {
+          "x-title": {
+            "vi": "Nội dung",
+            "ja": "本文"
+          },
+          "type": "string",
+          "maxLength": 600,
+          "x-widget": "multiline"
+        },
+        "closing": {
+          "x-title": {
+            "vi": "Từ kết",
+            "ja": "結語"
+          },
+          "type": "string",
+          "default": "謹白"
+        },
+        "dateline": {
+          "x-title": {
+            "vi": "Ngày viết",
+            "ja": "日付"
+          },
+          "type": "string",
+          "description": "e.g. 令和九年二月吉日"
+        }
+      }
+    },
+    "labels": {
+      "x-title": {
+        "vi": "Câu chữ trên thiệp",
+        "ja": "招待状の文言"
+      },
+      "description": "Invitation wording the couple may edit; customs-sensitive strings live here.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coverKicker",
+        "openCard",
+        "greetingFallback",
+        "groomTitle",
+        "brideTitle",
+        "deceased",
+        "noticeTitle",
+        "doorsOpen",
+        "directions",
+        "addToCalendar",
+        "countdownBefore",
+        "countdownAfter",
+        "galleryTitle",
+        "rsvpNeedsLink",
+        "giftTitle",
+        "qrAlt",
+        "copyNumber",
+        "giftDeclined",
+        "closing",
+        "musicOn"
+      ],
+      "properties": {
+        "coverKicker": {
+          "x-title": {
+            "vi": "Dòng nhỏ trên bìa",
+            "ja": "表紙の見出し"
+          },
+          "type": "string",
+          "default": "御招待"
+        },
+        "openCard": {
+          "x-title": {
+            "vi": "Nút mở thiệp",
+            "ja": "開封ボタン"
+          },
+          "type": "string",
+          "default": "招待状をひらく"
+        },
+        "greetingFallback": {
+          "x-title": {
+            "vi": "Lời chào chung (khi không có tên khách)",
+            "ja": "ゲスト名がない時の宛名"
+          },
+          "type": "string",
+          "default": "皆様へ"
+        },
+        "groomTitle": {
+          "x-title": {
+            "vi": "Chữ chỉ chú rể",
+            "ja": "新郎の表記"
+          },
+          "type": "string",
+          "default": "新郎"
+        },
+        "brideTitle": {
+          "x-title": {
+            "vi": "Chữ chỉ cô dâu",
+            "ja": "新婦の表記"
+          },
+          "type": "string",
+          "default": "新婦"
+        },
+        "deceased": {
+          "x-title": {
+            "vi": "Ghi chú người đã khuất",
+            "ja": "故人の表記"
+          },
+          "type": "string",
+          "default": "故",
+          "description": "Marker shown before a deceased parent's name. Native review pending (research 2.2)."
+        },
+        "noticeTitle": {
+          "x-title": {
+            "vi": "Tiêu đề phần thông tin lễ",
+            "ja": "「記」の表記"
+          },
+          "type": "string",
+          "default": "記"
+        },
+        "doorsOpen": {
+          "x-title": {
+            "vi": "Nhãn giờ đón khách",
+            "ja": "受付の表記"
+          },
+          "type": "string",
+          "default": "受付"
+        },
+        "directions": {
+          "x-title": {
+            "vi": "Nút chỉ đường",
+            "ja": "地図ボタン"
+          },
+          "type": "string",
+          "default": "地図を見る"
+        },
+        "addToCalendar": {
+          "x-title": {
+            "vi": "Nút lưu vào lịch",
+            "ja": "カレンダー追加ボタン"
+          },
+          "type": "string",
+          "default": "カレンダーに追加"
+        },
+        "countdownBefore": {
+          "x-title": {
+            "vi": "Đếm ngược: chữ trước số",
+            "ja": "カウントダウン前文"
+          },
+          "type": "string",
+          "default": "当日まで あと"
+        },
+        "countdownAfter": {
+          "x-title": {
+            "vi": "Đếm ngược: chữ sau số",
+            "ja": "カウントダウン後文"
+          },
+          "type": "string",
+          "default": "日"
+        },
+        "galleryTitle": {
+          "x-title": {
+            "vi": "Tiêu đề album",
+            "ja": "ギャラリー見出し"
+          },
+          "type": "string",
+          "default": "ふたりの写真"
+        },
+        "rsvpNeedsLink": {
+          "x-title": {
+            "vi": "Ghi chú khi khách chưa có link riêng",
+            "ja": "個別リンクがない時の案内"
+          },
+          "type": "string",
+          "default": "ご返信は 個別にお送りしたリンクからお願いいたします"
+        },
+        "giftTitle": {
+          "x-title": {
+            "vi": "Tiêu đề quà mừng",
+            "ja": "ご祝儀見出し"
+          },
+          "type": "string",
+          "default": "ご祝儀について"
+        },
+        "qrAlt": {
+          "x-title": {
+            "vi": "Mô tả ảnh QR",
+            "ja": "QR画像の代替テキスト"
+          },
+          "type": "string",
+          "default": "振込用QRコード"
+        },
+        "copyNumber": {
+          "x-title": {
+            "vi": "Nút chép số tài khoản",
+            "ja": "口座番号コピー"
+          },
+          "type": "string",
+          "default": "口座番号をコピー"
+        },
+        "giftDeclined": {
+          "x-title": {
+            "vi": "Câu miễn nhận quà mừng",
+            "ja": "ご祝儀辞退の文"
+          },
+          "type": "string",
+          "default": "ご祝儀は辞退させていただきます"
+        },
+        "closing": {
+          "x-title": {
+            "vi": "Lời kết",
+            "ja": "結びの文"
+          },
+          "type": "string",
+          "default": "当日 皆様にお会いできますことを 心より楽しみにしております"
+        },
+        "musicOn": {
+          "x-title": {
+            "vi": "Nút bật nhạc",
+            "ja": "BGMボタン"
+          },
+          "type": "string",
+          "default": "BGMを再生"
+        }
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

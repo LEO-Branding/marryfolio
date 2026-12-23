@@ -1,0 +1,209 @@
+{
+  "title": "ご祝儀",
+  "accountsHint": "ご祝儀の受取口座とQRコードは<link>結婚式 › 招待状の内容 › ご祝儀 › 口座</link>で設定します。",
+  "back": "← ご祝儀へ戻る",
+  "add": "ご祝儀を追加",
+  "importStatement": "入出金明細を取り込む",
+  "reception": "受付",
+  "review": "要確認",
+  "exportMenu": "エクスポート",
+  "exportCsv": "CSVで出力",
+  "exportXlsx": "Excelで出力",
+  "exportLedger": "ご祝儀台帳（Excel）",
+  "created": "ご祝儀を追加しました。",
+  "saved": "ご祝儀を保存しました。",
+  "deleted": "ご祝儀を削除しました。",
+  "confirmDelete": "このご祝儀を削除しますか？",
+  "delete": "削除",
+  "edit": "編集",
+  "empty": "ご祝儀はまだありません。",
+  "importedNote": "明細から取り込んだ項目は、金額の変更や削除ができません。無視するか、取り込み全体を取り消してください。",
+  "reopen": "確認待ちに戻す",
+  "summary": {
+    "total": "ご祝儀の合計（{currency}）",
+    "noTotal": "確認済みの項目はまだありません",
+    "invited": "招待",
+    "rsvpYes": "出席回答",
+    "attended": "出席",
+    "gifted": "ご祝儀あり",
+    "unknownGiver": "送り主不明"
+  },
+  "tables": {
+    "bySide": "新郎・新婦側別",
+    "byGroup": "グループ別",
+    "key": "区分",
+    "totals": "合計金額",
+    "noGroup": "グループなし"
+  },
+  "filters": {
+    "status": "状態",
+    "all": "すべて",
+    "apply": "絞り込む"
+  },
+  "status": {
+    "confirmed": "確認済み",
+    "needs_review": "要確認",
+    "ignored": "無視"
+  },
+  "method": {
+    "cash": "現金",
+    "transfer": "振込",
+    "other": "その他"
+  },
+  "source": {
+    "manual": "手入力",
+    "import": "明細"
+  },
+  "columns": {
+    "date": "日付",
+    "guest": "ゲスト",
+    "payer": "送り主",
+    "amount": "金額",
+    "method": "方法",
+    "status": "状態",
+    "source": "入力元"
+  },
+  "form": {
+    "newHeading": "ご祝儀を追加",
+    "editHeading": "ご祝儀を編集",
+    "guest": "ゲスト",
+    "noGuest": "ゲスト不明",
+    "amount": "金額",
+    "amountHint": "例：500.000",
+    "currency": "通貨",
+    "method": "方法",
+    "receivedOn": "受取日",
+    "side": "新郎・新婦側",
+    "sideAuto": "ゲストに合わせる",
+    "payerName": "送り主の名前",
+    "note": "メモ",
+    "submitNew": "ご祝儀を追加",
+    "readOnly": "閲覧のみ：ご祝儀を編集する権限がありません。"
+  },
+  "errors": {
+    "imported": "明細から取り込んだ項目は削除できません。無視するか、取り込み全体を取り消してください。",
+    "alreadyImported": "この明細ファイルは取り込み済みです。",
+    "notInReview": "この項目はすでに要確認ではありません。ページを再読み込みしてください。",
+    "headerNotFound": "明細の見出し行が見つかりません。日付・金額・摘要の列が必要です（対応する見出しの一覧をご確認ください）。",
+    "notFound": "データが見つかりません。ページを再読み込みしてください。"
+  },
+  "import": {
+    "title": "入出金明細の取り込み",
+    "intro": "ご祝儀を受け取った口座の明細（.xlsx または .csv）をアップロードします。メモに「MUNGCUOI '<'ゲストのコード'>'」がある項目だけが自動で確定します。コードのみの項目、コードに近い項目、振込人名が一致した項目は、確認待ちに候補として表示されます。",
+    "xlsNote": "Excel 97形式（.xls）には対応していません。.xls の明細は .xlsx または .csv で保存し直してください。",
+    "sideLabel": "明細の口座",
+    "sideGroom": "新郎側",
+    "sideBride": "新婦側",
+    "sideBoth": "共通",
+    "fileLabel": "明細ファイル",
+    "chooseFile": "ファイルを選択してください。",
+    "upload": "アップロードしてプレビュー",
+    "uploading": "アップロード中…",
+    "headersTitle": "認識できる列見出し",
+    "headersHint": "見出し行は先頭30行以内にあれば読み取れます。大文字小文字・アクセントは区別しません。",
+    "header": {
+      "date": "取引日",
+      "credit": "入金",
+      "debit": "出金",
+      "amount": "金額",
+      "direction": "入出金区分（C/D、借/貸）",
+      "note": "摘要",
+      "ref": "参照番号",
+      "payer": "振込人"
+    },
+    "previewTitle": "プレビュー：{file}",
+    "unreadable": "このファイルは読み込めません。もう一度アップロードしてください。",
+    "count": {
+      "matched": "コード一致",
+      "review": "要確認",
+      "duplicates": "重複（取り込まない）",
+      "skipped": "入金以外",
+      "errors": "エラー行"
+    },
+    "errorsTitle": "読み取れなかった行",
+    "errorLine": "{line}行目：{reason}",
+    "error": {
+      "bad_date": "日付が正しくありません",
+      "bad_amount": "金額が正しくありません",
+      "bad_direction": "入金か出金か判別できません（C/D列）",
+      "empty_note": "摘要が空です"
+    },
+    "columns": {
+      "date": "日付",
+      "amount": "金額",
+      "payer": "振込人",
+      "note": "摘要",
+      "guest": "ゲスト",
+      "status": "結果"
+    },
+    "rowStatus": {
+      "matched": "コード一致",
+      "review": "要確認",
+      "duplicate": "重複"
+    },
+    "shown": "{total}行中{shown}行を表示しています。",
+    "willSkip": "{count}行は取り込まれません（入金以外、または読み取れない行）。前回までの取り込みと重複する行は{duplicates}行です。",
+    "confirm": "取り込みを確定",
+    "importing": "取り込み中…",
+    "history": "取り込み履歴",
+    "historyEmpty": "取り込んだ明細はまだありません。",
+    "batch": {
+      "file": "ファイル",
+      "date": "取り込み日",
+      "entries": "件数",
+      "confirmed": "確定済み",
+      "review": "要確認"
+    },
+    "undo": "取り消す",
+    "confirmUndo": "この取り込みを取り消しますか？確認済みの項目も含め、すべて削除されます。",
+    "undone": "取り込みを取り消しました。"
+  },
+  "queue": {
+    "title": "要確認の項目",
+    "back": "← ご祝儀へ戻る",
+    "empty": "確認が必要な項目はありません。",
+    "bankNote": "振込の摘要",
+    "noNote": "（空）",
+    "reason": {
+      "none": "摘要にゲストのコードがありません。",
+      "unknown_code": "コード {code} に該当するゲストがいません。",
+      "suggested": "コード {code} の可能性があります（入力ミスまたは連結）。",
+      "ambiguous": "摘要に複数のコードがあります：{codes}。",
+      "code": "コード {code} は一致しますが、まだ確定していません。"
+    },
+    "suggestion": "{guest} で確定",
+    "suggestionByName": "振込人名からの候補",
+    "suggestionByCode": "摘要のコードから",
+    "pick": "ゲストを選択",
+    "assign": "割り当て",
+    "unknownPayer": "送り主不明のまま確定",
+    "ignore": "無視",
+    "resolved": "この項目を処理しました。"
+  },
+  "desk": {
+    "title": "受付",
+    "event": "イベント",
+    "noEvents": "イベントがまだありません。",
+    "code": "ゲストコード",
+    "codeHint": "招待状の5文字のコードを入力",
+    "find": "検索",
+    "unknownCode": "コードが見つかりません",
+    "notFoundGuest": "このゲストが見つかりません。",
+    "side": "側",
+    "group": "グループ",
+    "party": "最大人数",
+    "rsvp": "出欠",
+    "attended": "来場済み",
+    "notInvited": "このゲストはこのイベントに招待されていません。",
+    "checkedIn": "来場を記録しました。",
+    "checkInCleared": "来場の記録を取り消しました。",
+    "envelope": "ご祝儀",
+    "amount": "金額",
+    "save": "ご祝儀を記録",
+    "envelopeSaved": "ご祝儀 {amount} を記録しました。",
+    "todayEnvelopes": "本日のご祝儀",
+    "noEnvelopes": "本日のご祝儀はまだありません。",
+    "next": "次のゲスト",
+    "needWedding": "結婚式がまだ作成されていません。"
+  }
+}

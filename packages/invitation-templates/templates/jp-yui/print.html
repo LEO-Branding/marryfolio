@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja" data-template="jp-yui">
+<head>
+  <meta charset="utf-8">
+  <title data-field="share.title">健太と美咲 結婚式のご案内</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="print.css">
+</head>
+<body>
+<div class="print">
+
+<section class="sheet sheet-outside">
+  <div class="panel panel-back">
+    <div class="back-qr" data-if="guest.qr">
+      <div class="qr qr-invite" data-qr="guest.qr"></div>
+      <p class="qr-caption" data-field="ui.print.inviteQr">地図のご確認とご出欠のご返信はこちらから</p>
+    </div>
+    <div class="back-qr" data-if="gift.qr">
+      <div class="qr qr-gift" data-qr="gift.qr"></div>
+      <p class="qr-caption" data-field="ui.print.giftQr">お祝いのお振込</p>
+      <p class="qr-note" data-field="ui.print.giftQrNote">振込内容に招待コードが入っています</p>
+    </div>
+    <p class="back-declined" data-if="gift.declined" data-field="labels.giftDeclined">ご祝儀は辞退させていただきます</p>
+    <p class="code" data-if="guest.code"><span data-field="ui.print.code">招待コード</span> <strong data-field="guest.code">M3QH7R</strong></p>
+    <p class="back-closing" data-field="labels.closing">当日 皆様にお会いできますことを 心より楽しみにしております</p>
+    <p class="back-names"><span data-field="couple.groom.name">健太</span><span class="dot" aria-hidden="true"></span><span data-field="couple.bride.name">美咲</span></p>
+  </div>
+
+  <div class="panel panel-front">
+    <svg class="knot" viewBox="0 0 200 150" aria-hidden="true">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path class="cord cord-red" d="M70 140C70 106 22 98 26 66 30 34 76 40 100 72 124 104 142 82 132 52 122 22 78 22 68 52 58 82 76 104 100 72 124 40 170 34 174 66 178 98 130 106 130 140"/>
+        <path class="cord cord-white" d="M70 140C70 106 22 98 26 66 30 34 76 40 100 72 124 104 142 82 132 52 122 22 78 22 68 52 58 82 76 104 100 72 124 40 170 34 174 66 178 98 130 106 130 140"/>
+        <path class="cord cord-gold" d="M70 140C70 106 22 98 26 66 30 34 76 40 100 72 124 104 142 82 132 52 122 22 78 22 68 52 58 82 76 104 100 72 124 40 170 34 174 66 178 98 130 106 130 140"/>
+      </g>
+    </svg>
+    <p class="front-kicker" data-field="labels.coverKicker">御招待</p>
+    <p class="front-names"><span data-field="couple.groom.name">健太</span><span class="dot" aria-hidden="true"></span><span data-field="couple.bride.name">美咲</span></p>
+    <p class="front-date" data-if="events.0" data-field="events.0.display.date">2027年4月17日</p>
+  </div>
+</section>
+
+<section class="sheet sheet-inside">
+  <div class="panel panel-left">
+    <p class="guest guest-flat" data-if="guest.greeting" data-field="guest.greeting">山田 太郎 様</p>
+    <div class="letter">
+      <p class="l-open" data-field="letter.opening">謹啓</p>
+      <p class="l-season" data-field="letter.season">春暖の候</p>
+      <p class="l-body" data-field="letter.body">皆様には ご清祥のこととお慶び申し上げます</p>
+      <p class="l-close" data-field="letter.closing">謹白</p>
+      <p class="l-date" data-field="letter.dateline">令和九年二月吉日</p>
+      <p class="l-senders">
+        <span data-field="couple.groom.fullName">佐藤 健太</span>
+        <span data-field="couple.bride.fullName">高橋 美咲</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="panel panel-right">
+    <p class="guest guest-fold" data-if="guest.greeting" data-field="guest.greeting">山田 太郎 様</p>
+
+    <div class="couple">
+      <div class="person">
+        <p class="person-title" data-field="labels.groomTitle">新郎</p>
+        <p class="person-name"><ruby><span data-field="couple.groom.fullName">佐藤 健太</span><rt data-if="couple.groom.reading" data-field="couple.groom.reading">さとう けんた</rt></ruby></p>
+        <p class="person-role" data-if="couple.groom.role" data-field="couple.groom.role">長男</p>
+      </div>
+      <div class="person">
+        <p class="person-title" data-field="labels.brideTitle">新婦</p>
+        <p class="person-name"><ruby><span data-field="couple.bride.fullName">高橋 美咲</span><rt data-if="couple.bride.reading" data-field="couple.bride.reading">たかはし みさき</rt></ruby></p>
+        <p class="person-role" data-if="couple.bride.role" data-field="couple.bride.role">長女</p>
+      </div>
+    </div>
+
+    <div class="families" data-repeat="families">
+      <div class="family" data-repeat-item>
+        <h2 data-field="@.label">佐藤家</h2>
+        <ul data-repeat="@.members">
+          <li data-repeat-item><span class="member-prefix" data-field="@.prefix">父</span><span class="member-deceased" data-if="@.deceased" data-field="labels.deceased">故</span><span data-field="@.name">佐藤 誠</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="notice-title" data-field="labels.noticeTitle">記</h2>
+    <div class="tanzaku-list" data-repeat="events">
+      <div class="tanzaku" data-repeat-item>
+        <div class="tanzaku-strip">
+          <h3 class="tanzaku-kind" data-field="@.title">挙式</h3>
+          <p class="rokuyo" data-if="@.rokuyo" data-field="@.rokuyo">先勝</p>
+        </div>
+        <div class="tanzaku-body">
+          <p class="t-date"><span data-field="@.display.date">2027年4月17日</span><span class="t-weekday" data-field="@.display.weekday">土曜日</span></p>
+          <p class="t-times">
+            <span data-if="@.doorsAt"><span class="t-label" data-field="labels.doorsOpen">受付</span> <strong data-field="@.display.doorsTime">10:30</strong></span>
+            <span><span class="t-label" data-field="@.display.startLabel">開式</span> <strong data-field="@.display.time">11:00</strong></span>
+          </p>
+          <p class="t-venue" data-field="@.venueName">ガーデンテラス 柊</p>
+          <p class="t-address" data-field="@.address">東京都港区白金台九丁目</p>
+          <p class="t-note" data-if="@.notes" data-field="@.notes"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

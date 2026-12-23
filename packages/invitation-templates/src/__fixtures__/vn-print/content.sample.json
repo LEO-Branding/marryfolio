@@ -1,0 +1,7 @@
+{
+  "template": "vn-print",
+  "locale": "vi",
+  "couple": { "groom": { "name": "Minh Khoa" } },
+  "gift": { "enabled": true },
+  "guest": { "name": "Nam", "greeting": "Kính mời anh Nam", "partyCap": 2 }
+}

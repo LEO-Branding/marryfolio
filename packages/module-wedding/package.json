@@ -1,0 +1,36 @@
+{
+  "name": "@app/module-wedding",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./greeting": "./src/greeting.ts",
+    "./sample-text": "./src/sample-text.ts",
+    "./schedule": "./src/schedule/index.ts",
+    "./budget": "./src/budget/index.ts",
+    "./gifts": "./src/gifts/index.ts",
+    "./vietqr": "./src/vietqr.ts",
+    "./print": "./src/print/index.ts",
+    "./demo": "./src/demo/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@app/calendar": "workspace:^",
+    "@app/core": "workspace:^",
+    "@app/db": "workspace:^",
+    "@app/invitation-schema": "workspace:^",
+    "@app/invitation-templates": "workspace:^",
+    "@app/shared": "workspace:^",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "tsx": "^4.23.15",
+    "vitest": "^4.1.11"
+  }
+}

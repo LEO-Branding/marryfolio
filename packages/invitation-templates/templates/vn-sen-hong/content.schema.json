@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wedding-invite.local/templates/vn-sen-hong/content.schema.json",
+  "title": "Invitation render root: vn-sen-hong",
+  "description": "Shared core (schemas/core.schema.json) plus this template's locale, family fields and wording labels.",
+  "allOf": [
+    {
+      "$ref": "../../schemas/core.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "template",
+    "locale",
+    "labels"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "template": {
+      "x-source": "app",
+      "const": "vn-sen-hong"
+    },
+    "locale": {
+      "x-title": {
+        "vi": "Ngôn ngữ của thiệp",
+        "ja": "招待状の言語"
+      },
+      "enum": [
+        "vi"
+      ]
+    },
+    "labels": {
+      "x-title": {
+        "vi": "Câu chữ trên thiệp",
+        "ja": "招待状の文言"
+      },
+      "description": "Invitation wording the couple may edit; customs-sensitive strings live here, never in the template.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "openCard",
+        "greetingFallback",
+        "announceLead",
+        "deceased",
+        "inviteRest",
+        "lunarShort",
+        "doorsOpen",
+        "directions",
+        "addToCalendar",
+        "countdownBefore",
+        "countdownAfter",
+        "galleryTitle",
+        "rsvpNeedsLink",
+        "giftTitle",
+        "qrAlt",
+        "copyNumber",
+        "giftDeclined",
+        "closing",
+        "musicOn"
+      ],
+      "properties": {
+        "openCard": {
+          "x-title": {
+            "vi": "Nút mở thiệp",
+            "ja": "開封ボタン"
+          },
+          "type": "string",
+          "default": "Mở thiệp"
+        },
+        "greetingFallback": {
+          "x-title": {
+            "vi": "Lời mời chung (khi không có tên khách)",
+            "ja": "ゲスト名がない時の挨拶"
+          },
+          "type": "string",
+          "default": "Trân trọng kính mời quý khách",
+          "description": "Shown when there is no guest (public link)."
+        },
+        "announceLead": {
+          "x-title": {
+            "vi": "Câu báo tin",
+            "ja": "報告文"
+          },
+          "type": "string",
+          "default": "Trân trọng báo tin Lễ Thành Hôn của con chúng tôi"
+        },
+        "deceased": {
+          "x-title": {
+            "vi": "Ghi chú người đã khuất",
+            "ja": "故人の表記"
+          },
+          "type": "string",
+          "default": "(đã khuất)",
+          "description": "Marker for a deceased parent. Native review pending (research 1.2 / 2.2)."
+        },
+        "inviteRest": {
+          "x-title": {
+            "vi": "Phần sau lời mời",
+            "ja": "招待文の後半"
+          },
+          "type": "string",
+          "default": "đến dự buổi lễ và chung vui cùng gia đình chúng tôi"
+        },
+        "lunarShort": {
+          "x-title": {
+            "vi": "Chữ “âm lịch” rút gọn",
+            "ja": "旧暦の略記"
+          },
+          "type": "string",
+          "default": "âm lịch"
+        },
+        "doorsOpen": {
+          "x-title": {
+            "vi": "Nhãn giờ đón khách",
+            "ja": "受付の表記"
+          },
+          "type": "string",
+          "default": "Đón khách"
+        },
+        "directions": {
+          "x-title": {
+            "vi": "Nút chỉ đường",
+            "ja": "地図ボタン"
+          },
+          "type": "string",
+          "default": "Chỉ đường"
+        },
+        "addToCalendar": {
+          "x-title": {
+            "vi": "Nút lưu vào lịch",
+            "ja": "カレンダー追加ボタン"
+          },
+          "type": "string",
+          "default": "Lưu vào lịch"
+        },
+        "countdownBefore": {
+          "x-title": {
+            "vi": "Đếm ngược: chữ trước số",
+            "ja": "カウントダウン前文"
+          },
+          "type": "string",
+          "default": "Còn"
+        },
+        "countdownAfter": {
+          "x-title": {
+            "vi": "Đếm ngược: chữ sau số",
+            "ja": "カウントダウン後文"
+          },
+          "type": "string",
+          "default": "ngày nữa là đến ngày vui"
+        },
+        "galleryTitle": {
+          "x-title": {
+            "vi": "Tiêu đề album",
+            "ja": "ギャラリー見出し"
+          },
+          "type": "string",
+          "default": "Album"
+        },
+        "rsvpNeedsLink": {
+          "x-title": {
+            "vi": "Ghi chú khi khách chưa có link riêng",
+            "ja": "個別リンクがない時の案内"
+          },
+          "type": "string",
+          "default": "Gia đình sẽ gửi đường dẫn xác nhận riêng cho từng khách mời."
+        },
+        "giftTitle": {
+          "x-title": {
+            "vi": "Tiêu đề quà mừng",
+            "ja": "ご祝儀見出し"
+          },
+          "type": "string",
+          "default": "Hộp mừng cưới"
+        },
+        "qrAlt": {
+          "x-title": {
+            "vi": "Mô tả ảnh QR",
+            "ja": "QR画像の代替テキスト"
+          },
+          "type": "string",
+          "default": "Mã QR chuyển khoản"
+        },
+        "copyNumber": {
+          "x-title": {
+            "vi": "Nút chép số tài khoản",
+            "ja": "口座番号コピー"
+          },
+          "type": "string",
+          "default": "Chép số"
+        },
+        "giftDeclined": {
+          "x-title": {
+            "vi": "Câu miễn nhận quà mừng",
+            "ja": "ご祝儀辞退の文"
+          },
+          "type": "string",
+          "default": "Gia đình xin phép được miễn nhận quà mừng."
+        },
+        "closing": {
+          "x-title": {
+            "vi": "Lời kết",
+            "ja": "結びの文"
+          },
+          "type": "string",
+          "default": "Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi."
+        },
+        "musicOn": {
+          "x-title": {
+            "vi": "Nút bật nhạc",
+            "ja": "BGMボタン"
+          },
+          "type": "string",
+          "default": "Bật nhạc"
+        }
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,17 @@
+{
+  "guest": {
+    "code": "P5BK9",
+    "qr": "https://thiep.example/g/mau-huu-phuoc-bao-ngoc"
+  },
+  "gift": {
+    "qr": "MẪU - VietQR mừng cưới - MUNGCUOI P5BK9"
+  },
+  "ui": {
+    "print": {
+      "code": "Mã thiệp",
+      "inviteQr": "Quét mã để xem thiệp, chỉ đường và xác nhận tham dự",
+      "giftQr": "Mừng cưới qua chuyển khoản",
+      "giftQrNote": "Nội dung chuyển khoản đã có sẵn mã thiệp"
+    }
+  }
+}

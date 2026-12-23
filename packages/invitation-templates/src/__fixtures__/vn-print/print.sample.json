@@ -1,0 +1,12 @@
+{
+  "guest": { "code": "K7M4Q", "qr": "https://thiep.example/g/mau" },
+  "gift": { "qr": "000201010211" },
+  "ui": {
+    "print": {
+      "code": "Mã thiệp",
+      "inviteQr": "Quét để xem thiệp",
+      "giftQr": "Mừng cưới",
+      "giftQrNote": "Nội dung chuyển khoản đã có mã thiệp"
+    }
+  }
+}

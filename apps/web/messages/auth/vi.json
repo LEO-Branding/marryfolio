@@ -1,0 +1,105 @@
+{
+  "shell": {
+    "overview": "Tổng quan",
+    "profile": "Hồ sơ",
+    "platform": "Nền tảng",
+    "workspace": "Tổ chức",
+    "account": "Tài khoản",
+    "groups": {
+      "overview": "Tổng quan",
+      "guestsParty": "Khách và tiệc",
+      "preparation": "Chuẩn bị",
+      "admin": "Quản trị",
+      "other": "Khác"
+    }
+  },
+  "login": {
+    "title": "Đăng nhập",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "submit": "Đăng nhập",
+    "submitting": "Đang đăng nhập...",
+    "forgot": "Quên mật khẩu?"
+  },
+  "forgot": {
+    "title": "Quên mật khẩu",
+    "email": "Email",
+    "tooMany": "Bạn thử quá nhiều lần. Vui lòng thử lại sau.",
+    "failed": "Không gửi được yêu cầu. Vui lòng thử lại.",
+    "sent": "Nếu email tồn tại, chúng tôi đã gửi đường dẫn đặt lại mật khẩu.",
+    "submit": "Gửi đường dẫn đặt lại",
+    "submitting": "Đang gửi...",
+    "back": "Quay lại đăng nhập"
+  },
+  "reset": {
+    "title": "Đặt lại mật khẩu",
+    "invalid": "Đường dẫn đã hết hạn hoặc không hợp lệ.",
+    "failed": "Không đặt lại được mật khẩu. Vui lòng thử lại.",
+    "resend": "Gửi lại đường dẫn",
+    "mismatch": "Mật khẩu nhập lại không khớp.",
+    "newPassword": "Mật khẩu mới (tối thiểu 8 ký tự)",
+    "confirm": "Nhập lại mật khẩu mới",
+    "submit": "Đặt lại mật khẩu",
+    "submitting": "Đang lưu..."
+  },
+  "invite": {
+    "title": "Lời mời tham gia",
+    "intro": "Bạn được mời vào <b>{tenant}</b> với vai trò <b>{role}</b>.",
+    "email": "Email: <b>{email}</b>",
+    "wrongAccount": "Lời mời này dành cho <b>{email}</b>, nhưng bạn đang đăng nhập bằng <b>{current}</b>. Hãy đăng xuất rồi tiếp tục với <b>{email}</b>.",
+    "noAccount": "Chưa có tài khoản? Tạo tài khoản để tham gia.",
+    "loginHint": "Hãy đăng nhập bằng <b>{email}</b> để chấp nhận lời mời.",
+    "login": "Đăng nhập",
+    "name": "Họ tên",
+    "password": "Mật khẩu (tối thiểu 10 ký tự)",
+    "create": "Tạo tài khoản",
+    "creating": "Đang tạo tài khoản...",
+    "accept": "Chấp nhận lời mời",
+    "accepting": "Đang chấp nhận..."
+  },
+  "noAccess": {
+    "title": "Chưa có quyền truy cập",
+    "body": "Tài khoản của bạn chưa thuộc tổ chức nào hoặc quyền truy cập đã bị thu hồi. Hãy nhờ quản trị viên gửi cho bạn một liên kết mời.",
+    "platform": "Nền tảng"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "body": "Dữ liệu bạn tìm không tồn tại hoặc đã bị xoá.",
+    "home": "Về trang tổng quan"
+  },
+  "profile": {
+    "name": "Họ và tên",
+    "email": "Email",
+    "role": "Vai trò",
+    "createdAt": "Ngày tạo"
+  },
+  "forbidden": {
+    "message": "Bạn không có quyền xem trang này.",
+    "home": "Về trang tổng quan"
+  },
+  "signOut": {
+    "label": "Đăng xuất",
+    "pending": "Đang đăng xuất...",
+    "failed": "Đăng xuất thất bại. Vui lòng thử lại."
+  },
+  "demo": {
+    "title": "Dùng thử {app}",
+    "intro": "Vào thẳng một đám cưới mẫu, không cần tài khoản: sửa thiệp nháp, thêm khách, ghi ngân sách, quà mừng và lịch trình.",
+    "enterVn": "Vào đám cưới mẫu Việt Nam",
+    "enterJp": "Vào đám cưới mẫu Nhật Bản",
+    "jpHint": "Bản Nhật hiển thị bằng tiếng Nhật; đổi ngôn ngữ ở góc trên.",
+    "guestSide": "Xem như khách mời",
+    "invitation": "Mở thiệp mẫu",
+    "rsvp": "Thử trả lời",
+    "shared": "Dữ liệu mẫu dùng chung với khách khác và được đặt lại mỗi đêm. Đừng nhập thông tin thật.",
+    "failed": "Chưa vào được bản demo. Vui lòng thử lại sau ít phút.",
+    "busy": "Bản demo đang nhận quá nhiều lượt vào. Vui lòng thử lại sau một phút.",
+    "banner": "Bản demo: dữ liệu mẫu, dùng chung với khách khác, đặt lại mỗi đêm. Đừng nhập thông tin thật.",
+    "switch": "Đổi đám cưới mẫu",
+    "viewInvitation": "Xem thiệp mẫu",
+    "draftSaved": "Đã lưu bản nháp. Trên bản demo, tài khoản mừng cưới được giữ nguyên và thiệp công khai không thay đổi.",
+    "guestName": "Khách demo",
+    "vietnam": "Đám cưới Việt Nam",
+    "japan": "Đám cưới Nhật Bản"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "layout": {
+    "title": "運用管理",
+    "backToOverview": "← 概要に戻る",
+    "tabs": {
+      "ops": "運用"
+    }
+  },
+  "jobs": {
+    "title": "定期ジョブ",
+    "job": "ジョブ",
+    "status": "状態",
+    "lastOk": "最後に成功した実行",
+    "lastError": "直近のエラー",
+    "running": "稼働中",
+    "stale": "遅延",
+    "never": "未実行"
+  },
+  "health": {
+    "title": "システムの状態",
+    "status": "状態",
+    "ok": "正常",
+    "degraded": "一部障害（DBエラー）",
+    "version": "バージョン"
+  },
+  "releases": {
+    "title": "リリース履歴",
+    "empty": "本番リリースはまだありません。",
+    "version": "バージョン",
+    "commit": "コミット",
+    "color": "カラー",
+    "status": "状態",
+    "deployedAt": "日時"
+  }
+}

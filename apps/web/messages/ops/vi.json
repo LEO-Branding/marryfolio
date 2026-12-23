@@ -1,0 +1,35 @@
+{
+  "layout": {
+    "title": "Quản trị",
+    "backToOverview": "← Về tổng quan",
+    "tabs": {
+      "ops": "Vận hành"
+    }
+  },
+  "jobs": {
+    "title": "Tác vụ định kỳ",
+    "job": "Tác vụ",
+    "status": "Trạng thái",
+    "lastOk": "Lần chạy thành công gần nhất",
+    "lastError": "Lỗi gần nhất",
+    "running": "Đang chạy",
+    "stale": "Quá hạn",
+    "never": "Chưa từng chạy"
+  },
+  "health": {
+    "title": "Sức khỏe hệ thống",
+    "status": "Trạng thái",
+    "ok": "Hoạt động",
+    "degraded": "Suy giảm (DB lỗi)",
+    "version": "Phiên bản"
+  },
+  "releases": {
+    "title": "Release history",
+    "empty": "Chưa có release production.",
+    "version": "Version",
+    "commit": "Commit",
+    "color": "Color",
+    "status": "Status",
+    "deployedAt": "Thời điểm"
+  }
+}

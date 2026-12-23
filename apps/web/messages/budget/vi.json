@@ -1,0 +1,55 @@
+{
+  "title": "Ngân sách",
+  "intro": "Theo dõi chi phí dự kiến, thực tế và số đã trả ({currency}).",
+  "empty": "Chưa có hạng mục nào trong ngân sách.",
+  "seedDefaults": "Tạo danh mục mẫu",
+  "seeded": "Đã tạo danh mục mẫu.",
+  "addCategory": "Thêm hạng mục",
+  "categoryName": "Tên hạng mục",
+  "addItem": "Thêm khoản chi",
+  "noItems": "Chưa có khoản chi nào.",
+  "edit": "Sửa",
+  "delete": "Xoá",
+  "deleteConfirm": "Xoá mục này khỏi ngân sách?",
+  "save": "Lưu",
+  "saving": "Đang lưu...",
+  "saved": "Đã lưu.",
+  "deleted": "Đã xoá.",
+  "exportCsv": "Tải CSV",
+  "exportXlsx": "Tải XLSX",
+  "cards": {
+    "estimate": "Dự kiến",
+    "actual": "Thực tế",
+    "paid": "Đã trả",
+    "outstanding": "Còn phải trả"
+  },
+  "bySide": "Theo bên chi",
+  "sides": {
+    "groom": "Nhà trai",
+    "bride": "Nhà gái",
+    "both": "Chung"
+  },
+  "over": "Vượt dự kiến",
+  "dueOn": "Hạn {date}",
+  "amountHint": "Nhập số tiền, ví dụ 1.500.000. Để trống thực tế nếu chưa có.",
+  "fields": {
+    "title": "Khoản chi",
+    "vendor": "Nhà cung cấp",
+    "estimateAmount": "Dự kiến",
+    "actualAmount": "Thực tế",
+    "paidAmount": "Đã trả",
+    "dueDate": "Hạn trả",
+    "payerSide": "Bên chi",
+    "notes": "Ghi chú",
+    "categoryId": "Hạng mục"
+  },
+  "errors": {
+    "check": "Vui lòng kiểm tra lại các trường.",
+    "required": "Vui lòng nhập trường này.",
+    "too_long": "Nội dung quá dài.",
+    "invalid": "Giá trị không hợp lệ.",
+    "taken": "Tên này đã được dùng.",
+    "not_empty": "Hạng mục còn khoản chi, hãy xoá các khoản chi trước.",
+    "seed_not_empty": "Ngân sách đã có hạng mục."
+  }
+}

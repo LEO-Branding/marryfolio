@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi" data-template="vn-sen-hong">
+<head>
+  <meta charset="utf-8">
+  <title data-field="share.title">Hữu Phước và Bảo Ngọc báo hỷ</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="print.css">
+</head>
+<body>
+<div class="print">
+
+<section class="sheet sheet-outside">
+  <div class="panel panel-back">
+    <div class="back-frame">
+      <div class="back-qr" data-if="guest.qr">
+        <div class="qr qr-invite" data-qr="guest.qr"></div>
+        <p class="qr-caption" data-field="ui.print.inviteQr">Quét mã để xem thiệp, chỉ đường và xác nhận tham dự</p>
+      </div>
+      <div class="back-qr" data-if="gift.qr">
+        <div class="qr qr-gift" data-qr="gift.qr"></div>
+        <p class="qr-caption" data-field="ui.print.giftQr">Mừng cưới qua chuyển khoản</p>
+        <p class="qr-note" data-field="ui.print.giftQrNote">Nội dung chuyển khoản đã có sẵn mã thiệp</p>
+      </div>
+      <p class="back-declined" data-if="gift.declined" data-field="labels.giftDeclined">Gia đình xin phép được miễn nhận quà mừng.</p>
+      <p class="code" data-if="guest.code"><span data-field="ui.print.code">Mã thiệp</span> <strong data-field="guest.code">P5BK9W</strong></p>
+      <svg class="lotus-mark" viewBox="0 0 240 60" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M120 54C108 42 106 26 120 8 134 26 132 42 120 54Z"/>
+          <path d="M120 54C102 52 90 40 90 24 106 28 116 40 120 54Z"/>
+          <path d="M120 54C138 52 150 40 150 24 134 28 124 40 120 54Z"/>
+          <path d="M2 54h100M138 54h100"/>
+        </g>
+      </svg>
+      <p class="back-closing" data-field="labels.closing">Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi.</p>
+    </div>
+  </div>
+
+  <div class="panel panel-front">
+    <div class="front-frame">
+      <svg class="front-envelope" viewBox="0 0 200 110" aria-hidden="true">
+        <path d="M4 4H196L100 78Z" fill="#fbeef0" stroke="#d68a9c" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M4 106L78 48M196 106L122 48" fill="none" stroke="#e9a9b5" stroke-width="1" stroke-linecap="round"/>
+        <g transform="translate(100 78)">
+          <circle r="25" fill="#c4a062"/>
+          <circle r="20.5" fill="none" stroke="#f3e3c4" stroke-width="1.2"/>
+          <g fill="#f8e5e8" transform="translate(-50 -50)"><path d="M50 72C40 62 38 48 50 30 62 48 60 62 50 72Z"/><path d="M50 72C36 70 26 60 26 44 40 48 48 58 50 72Z"/><path d="M50 72C64 70 74 60 74 44 60 48 52 58 50 72Z"/></g>
+        </g>
+      </svg>
+      <p class="front-names">
+        <span data-field="couple.groom.name">Hữu Phước</span>
+        <span class="amp">&amp;</span>
+        <span data-field="couple.bride.name">Bảo Ngọc</span>
+      </p>
+      <p class="front-date" data-if="events.0" data-field="events.0.display.date">22/05/2027</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet sheet-inside">
+  <div class="panel panel-left">
+    <div class="flat-head">
+      <svg class="lotus-mark" viewBox="0 0 240 60" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M120 54C108 42 106 26 120 8 134 26 132 42 120 54Z"/>
+          <path d="M120 54C102 52 90 40 90 24 106 28 116 40 120 54Z"/>
+          <path d="M120 54C138 52 150 40 150 24 134 28 124 40 120 54Z"/>
+          <path d="M2 54h100M138 54h100"/>
+        </g>
+      </svg>
+    </div>
+    <div class="families" data-repeat="families">
+      <div class="family" data-repeat-item>
+        <h2 data-field="@.label">Nhà trai</h2>
+        <ul data-repeat="@.members">
+          <li data-repeat-item><span data-field="@.prefix">Ông</span> <span data-field="@.name">Nguyễn Hữu Lộc</span><span class="deceased" data-if="@.deceased"> <span data-field="labels.deceased">(đã khuất)</span></span></li>
+        </ul>
+        <p class="family-address" data-field="@.address">Phường Kim Long, TP Huế</p>
+      </div>
+    </div>
+
+    <div class="announce">
+      <p class="lead" data-field="labels.announceLead">Trân trọng báo tin Lễ Thành Hôn của con chúng tôi</p>
+      <div class="couple">
+        <div class="person">
+          <p class="name" data-field="couple.groom.name">Hữu Phước</p>
+          <p class="fullname" data-field="couple.groom.fullName">Nguyễn Hữu Phước</p>
+          <p class="role" data-if="couple.groom.role" data-field="couple.groom.role">Trưởng nam</p>
+        </div>
+        <p class="couple-amp" aria-hidden="true">&amp;</p>
+        <div class="person">
+          <p class="name" data-field="couple.bride.name">Bảo Ngọc</p>
+          <p class="fullname" data-field="couple.bride.fullName">Tôn Nữ Bảo Ngọc</p>
+          <p class="role" data-if="couple.bride.role" data-field="couple.bride.role">Út nữ</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="message" data-if="message.body">
+      <h2 data-field="message.title">Lời cảm ơn</h2>
+      <p class="message-body" data-field="message.body">Cảm ơn mọi người đã thương chúng con.</p>
+    </div>
+  </div>
+
+  <div class="panel panel-right">
+    <p class="invite-line">
+      <span class="invite-guest" data-if="guest.greeting" data-field="guest.greeting">Kính mời anh Huy và gia đình</span>
+      <span class="invite-guest" data-if="!guest.greeting" data-field="labels.greetingFallback">Trân trọng kính mời quý khách</span>
+      <span class="invite-rest" data-field="labels.inviteRest">đến dự buổi lễ và chung vui cùng gia đình chúng tôi</span>
+    </p>
+
+    <div class="tickets" data-repeat="events">
+      <div class="ticket" data-repeat-item>
+        <div class="ticket-stub">
+          <p class="stub-month" data-field="@.display.month">Tháng 5</p>
+          <p class="stub-day" data-field="@.display.day">22</p>
+          <p class="stub-weekday" data-field="@.display.weekday">Thứ Bảy</p>
+        </div>
+        <div class="ticket-main">
+          <h3 data-field="@.title">Lễ Vu Quy</h3>
+          <p class="ticket-lunar" data-if="@.lunar" data-field="@.lunar.label">Ngày 17 tháng 4 năm Đinh Mùi (âm lịch)</p>
+          <p class="ticket-times">
+            <span data-if="@.doorsAt"><span data-field="labels.doorsOpen">Đón khách</span> <strong data-field="@.display.doorsTime"></strong></span>
+            <span><span data-field="@.display.startLabel">Vào lúc</span> <strong data-field="@.display.time">08:00</strong></span>
+          </p>
+          <p class="ticket-venue" data-field="@.venueName">Tư gia nhà gái</p>
+          <p class="ticket-address" data-field="@.address">Phường Vĩ Dạ, TP Huế</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

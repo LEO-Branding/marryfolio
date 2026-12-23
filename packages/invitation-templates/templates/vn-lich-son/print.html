@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi" data-template="vn-lich-son">
+<head>
+  <meta charset="utf-8">
+  <title data-field="share.title">Minh Khoa và Thu Hà báo hỷ</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="print.css">
+</head>
+<body>
+<div class="print">
+
+<section class="sheet sheet-outside">
+  <div class="panel panel-back">
+    <div class="back-frame">
+      <div class="back-qr" data-if="guest.qr">
+        <div class="qr qr-invite" data-qr="guest.qr"></div>
+        <p class="qr-caption" data-field="ui.print.inviteQr">Quét mã để xem thiệp, chỉ đường và xác nhận tham dự</p>
+      </div>
+      <div class="back-qr" data-if="gift.qr">
+        <div class="qr qr-gift" data-qr="gift.qr"></div>
+        <p class="qr-caption" data-field="ui.print.giftQr">Mừng cưới qua chuyển khoản</p>
+        <p class="qr-note" data-field="ui.print.giftQrNote">Nội dung chuyển khoản đã có sẵn mã thiệp</p>
+      </div>
+      <p class="back-declined" data-if="gift.declined" data-field="labels.giftDeclined">Gia đình xin phép được miễn nhận quà mừng.</p>
+      <p class="code" data-if="guest.code"><span data-field="ui.print.code">Mã thiệp</span> <strong data-field="guest.code">K7M4QX</strong></p>
+      <div class="seal seal-small" aria-hidden="true"><span>囍</span></div>
+      <p class="back-closing" data-field="labels.closing">Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi.</p>
+    </div>
+  </div>
+
+  <div class="panel panel-front">
+    <div class="front-frame">
+      <p class="front-kicker" data-field="labels.coverKicker">Thiệp báo hỷ</p>
+      <div class="seal seal-cover" aria-hidden="true"><span>囍</span></div>
+      <p class="front-names">
+        <span data-field="couple.groom.name">Minh Khoa</span>
+        <span class="amp">&amp;</span>
+        <span data-field="couple.bride.name">Thu Hà</span>
+      </p>
+      <p class="front-date" data-if="events.0" data-field="events.0.display.date">19/12/2026</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet sheet-inside">
+  <div class="panel panel-left">
+    <div class="flat-head">
+      <div class="seal seal-small" aria-hidden="true"><span>囍</span></div>
+      <p class="flat-kicker" data-field="labels.coverKicker">Thiệp báo hỷ</p>
+    </div>
+    <div class="families" data-repeat="families">
+      <div class="family" data-repeat-item>
+        <h2 data-field="@.label">Nhà trai</h2>
+        <ul data-repeat="@.members">
+          <li data-repeat-item><span data-field="@.prefix">Ông</span> <span data-field="@.name">Trần Văn Bình</span><span class="deceased" data-if="@.deceased"> <span data-field="labels.deceased">(đã khuất)</span></span></li>
+        </ul>
+        <p class="family-address" data-field="@.address">Thôn Đông Hưng, xã Tiên Tiến, tỉnh Hưng Yên</p>
+      </div>
+    </div>
+
+    <div class="announce">
+      <p class="lead" data-field="labels.announceLead">Trân trọng báo tin lễ thành hôn của con chúng tôi</p>
+      <div class="couple">
+        <div class="person">
+          <p class="role" data-field="couple.groom.role">Trưởng nam</p>
+          <p class="name" data-field="couple.groom.name">Minh Khoa</p>
+          <p class="fullname" data-field="couple.groom.fullName">Trần Minh Khoa</p>
+        </div>
+        <div class="seal seal-couple" aria-hidden="true"><span>囍</span></div>
+        <div class="person">
+          <p class="role" data-field="couple.bride.role">Thứ nữ</p>
+          <p class="name" data-field="couple.bride.name">Thu Hà</p>
+          <p class="fullname" data-field="couple.bride.fullName">Lê Thu Hà</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="message" data-if="message.body">
+      <h2 data-field="message.title">Đôi lời gửi tới quý khách</h2>
+      <p class="message-body" data-field="message.body">Sau sáu năm bên nhau, chúng tôi quyết định về chung một nhà.</p>
+    </div>
+  </div>
+
+  <div class="panel panel-right">
+    <p class="invite-line">
+      <span class="invite-guest" data-if="guest.greeting" data-field="guest.greeting">Kính mời anh Nam và gia đình</span>
+      <span class="invite-guest" data-if="!guest.greeting" data-field="labels.greetingFallback">Trân trọng kính mời quý khách</span>
+      <span class="invite-rest" data-field="labels.inviteRest">tới dự lễ cưới và chung vui cùng gia đình chúng tôi</span>
+    </p>
+
+    <div class="leaves" data-repeat="events">
+      <div class="leaf" data-repeat-item>
+        <div class="leaf-page">
+          <p class="leaf-head"><span data-field="@.display.month">Tháng 12</span> <span data-field="@.display.year">2026</span></p>
+          <p class="leaf-day" data-field="@.display.day">19</p>
+          <p class="leaf-weekday" data-field="@.display.weekday">Thứ Bảy</p>
+          <p class="leaf-lunar" data-if="@.lunar" data-field="@.lunar.label">Ngày 11 tháng 11 năm Bính Ngọ (âm lịch)</p>
+        </div>
+        <div class="leaf-body">
+          <h3 data-field="@.title">Lễ Vu Quy</h3>
+          <p class="leaf-time" data-if="@.doorsAt"><span data-field="labels.doorsOpen">Đón khách</span> <strong data-field="@.display.doorsTime"></strong></p>
+          <p class="leaf-time"><span data-field="@.display.startLabel">Vào lúc</span> <strong data-field="@.display.time">08:30</strong></p>
+          <p class="leaf-venue" data-field="@.venueName">Tư gia nhà gái</p>
+          <p class="leaf-address" data-field="@.address">Số 18 ngõ Cây Gạo, phường Ô Chợ Dừa, Hà Nội</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

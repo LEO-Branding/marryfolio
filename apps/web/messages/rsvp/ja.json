@@ -1,0 +1,19 @@
+{
+  "title": "出欠のご回答",
+  "exportCsv": "CSVを出力",
+  "exportXlsx": "Excelを出力",
+  "noEvents": "出欠を受け付けている式がありません。",
+  "cards": {
+    "attending": "出席",
+    "declined": "欠席",
+    "pending": "未回答",
+    "headcount": "出席予定人数（大人＋子ども）"
+  },
+  "pendingHeading": "未回答のゲスト",
+  "pendingEmpty": "すべてのゲストが回答済みです。",
+  "pendingNote": "リンクを無効にしたゲストは含まれません。",
+  "columns": {
+    "guest": "ゲスト",
+    "events": "未回答の式"
+  }
+}

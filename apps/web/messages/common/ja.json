@@ -1,0 +1,17 @@
+{
+  "save": "保存",
+  "cancel": "キャンセル",
+  "language": "言語",
+  "languageVi": "Tiếng Việt",
+  "languageJa": "日本語",
+  "openMenu": "メニューを開く",
+  "closeMenu": "メニューを閉じる",
+  "theme": {
+    "toggle": "表示テーマを切り替え",
+    "dark": "ダーク",
+    "light": "ライト"
+  },
+  "skipToContent": "本文へスキップ",
+  "more": "その他",
+  "sourceCode": "ソースコード (AGPL-3.0)"
+}

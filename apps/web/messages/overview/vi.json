@@ -1,0 +1,51 @@
+{
+  "greeting": "Xin chào, {name}",
+  "noWedding": {
+    "title": "Chưa có đám cưới",
+    "body": "Tạo đám cưới để xem đếm ngược, tình hình RSVP, quà mừng và lịch trình ở đây.",
+    "cta": "Tạo đám cưới",
+    "noPermission": "Chưa có đám cưới nào. Hãy nhờ quản trị viên tạo đám cưới."
+  },
+  "countdown": {
+    "title": "Đếm ngược",
+    "daysLeft": "Còn {n} ngày",
+    "today": "Hôm nay",
+    "past": "Đã diễn ra",
+    "noEvents": "Chưa có lễ nào. Hãy thêm lễ để bắt đầu đếm ngược.",
+    "manage": "Quản lý đám cưới"
+  },
+  "rsvp": {
+    "title": "RSVP",
+    "attending": "Sẽ đến",
+    "declined": "Từ chối",
+    "pending": "Chưa trả lời",
+    "seats": "Số chỗ ngồi: {n}",
+    "empty": "Chưa có sự kiện nhận xác nhận",
+    "open": "Xem RSVP"
+  },
+  "gifts": {
+    "title": "Quà mừng",
+    "total": "Tổng đã xác nhận",
+    "gifted": "{n} khách đã mừng",
+    "unknownGiver": "Chưa rõ người mừng",
+    "review": "{n} khoản chờ xem lại",
+    "open": "Xem quà mừng"
+  },
+  "budget": {
+    "title": "Ngân sách",
+    "estimate": "Dự toán",
+    "paid": "Đã chi",
+    "outstanding": "Còn phải trả",
+    "open": "Xem ngân sách"
+  },
+  "schedule": {
+    "title": "Lịch trình sắp tới",
+    "empty": "Không còn mục nào sắp tới.",
+    "open": "Xem lịch trình"
+  },
+  "attention": {
+    "review": "{n} giao dịch sao kê cần xem lại",
+    "pending": "{n} khách chưa trả lời"
+  },
+  "links": "Đi tới"
+}

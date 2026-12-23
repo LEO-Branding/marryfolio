@@ -1,0 +1,50 @@
+{
+  "title": "当日のスケジュール",
+  "intro": "当日の詳細な進行表です（{tz}）。ご家族やお手伝いの方も閲覧・印刷できます。",
+  "filterEvent": "儀式",
+  "filter": "絞り込む",
+  "filterSide": "側",
+  "allEvents": "すべての儀式",
+  "allSides": "すべての側",
+  "noEvent": "儀式に紐づけない",
+  "empty": "スケジュールにはまだ項目がありません。",
+  "add": "項目を追加",
+  "edit": "編集",
+  "delete": "削除",
+  "deleteConfirm": "この項目をスケジュールから削除しますか？",
+  "save": "保存",
+  "print": "スケジュールを印刷",
+  "exportCsv": "CSVをダウンロード",
+  "exportXlsx": "XLSXをダウンロード",
+  "applyPreset": "テンプレートの項目を追加",
+  "presetDone": "テンプレートの項目を追加しました。",
+  "saved": "項目を保存しました。",
+  "deleted": "項目を削除しました。",
+  "saving": "保存中...",
+  "fields": {
+    "startsAt": "開始",
+    "endsAt": "終了",
+    "eventId": "儀式",
+    "title": "内容",
+    "place": "場所",
+    "owners": "担当",
+    "side": "側",
+    "auspiciousNote": "吉時",
+    "notes": "備考"
+  },
+  "sides": {
+    "groom": "新郎側",
+    "bride": "新婦側",
+    "both": "両家"
+  },
+  "taian": "大安",
+  "readOnly": "スケジュールは閲覧のみ可能です。",
+  "errors": {
+    "check": "入力内容をご確認ください。",
+    "required": "入力してください。",
+    "too_long": "内容が長すぎます。",
+    "invalid": "値が正しくありません。",
+    "before_start": "終了時刻は開始時刻より後にしてください。",
+    "not_empty": "この儀式にはすでに項目があります。"
+  }
+}

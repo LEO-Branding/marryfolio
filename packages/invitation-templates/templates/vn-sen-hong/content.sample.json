@@ -1,0 +1,164 @@
+{
+  "$schema": "./content.schema.json",
+  "template": "vn-sen-hong",
+  "locale": "vi",
+  "share": {
+    "title": "Hữu Phước và Bảo Ngọc báo hỷ",
+    "description": "Thiệp mời lễ cưới của Hữu Phước và Bảo Ngọc, ngày 22 và 23 tháng 5 năm 2027 tại Huế.",
+    "image": "assets/share.jpg"
+  },
+  "couple": {
+    "groom": { "name": "Hữu Phước", "fullName": "Nguyễn Hữu Phước", "role": "Trưởng nam" },
+    "bride": { "name": "Bảo Ngọc", "fullName": "Tôn Nữ Bảo Ngọc", "role": "Út nữ" }
+  },
+  "families": [
+    {
+      "side": "groom",
+      "label": "Nhà trai",
+      "members": [
+        { "prefix": "Ông", "name": "Nguyễn Hữu Lộc", "deceased": true },
+        { "prefix": "Bà", "name": "Hồ Thị Thanh", "deceased": false }
+      ],
+      "address": "Phường Kim Long, thành phố Huế"
+    },
+    {
+      "side": "bride",
+      "label": "Nhà gái",
+      "members": [
+        { "prefix": "Ông", "name": "Tôn Thất Minh", "deceased": false },
+        { "prefix": "Bà", "name": "Lê Thị Diệu", "deceased": false }
+      ],
+      "address": "Phường Vĩ Dạ, thành phố Huế"
+    }
+  ],
+  "message": {
+    "title": "Lời cảm ơn",
+    "body": "Cảm ơn ông bà, cha mẹ đã cho chúng con một mái nhà để lớn lên.\nCảm ơn thầy cô, bạn bè đã đi cùng chúng con những năm tháng ở Huế.\nMong được đón mọi người về nhà vườn, giữa mùa sen nở."
+  },
+  "gallery": [
+    { "image": "assets/sample/ho-sen.jpg", "alt": "Hữu Phước và Bảo Ngọc giữa hồ sen hồng buổi sớm", "caption": "Hồ sen Tịnh Tâm" },
+    { "image": "assets/sample/non-la.jpg", "alt": "Cô dâu cầm nón lá bên bờ sông Hương", "caption": "Chiều bên sông Hương" },
+    { "image": "assets/sample/ao-dai.jpg", "alt": "Tà áo dài hồng bên khung cửa sổ", "caption": "Áo dài mẹ may" }
+  ],
+  "gift": {
+    "enabled": true,
+    "declined": false,
+    "note": "Lời chúc của anh chị là món quà quý nhất. Nếu ở xa, anh chị có thể gửi quà mừng qua tài khoản dưới đây.",
+    "accounts": [
+      { "label": "Chú rể Hữu Phước", "bankName": "Ngân hàng Sen Việt", "accountNumber": "0123 4567 890", "accountName": "NGUYEN HUU PHUOC", "qr": "assets/sample/qr-mau.svg" },
+      { "label": "Cô dâu Bảo Ngọc", "bankName": "Ngân hàng Sen Việt", "accountNumber": "0987 6543 210", "accountName": "TON NU BAO NGOC", "qr": "assets/sample/qr-mau.svg" }
+    ]
+  },
+  "countdown": { "enabled": true },
+  "music": { "src": "" },
+  "labels": {
+    "openCard": "Mở thiệp",
+    "greetingFallback": "Trân trọng kính mời quý khách",
+    "announceLead": "Trân trọng báo tin Lễ Thành Hôn của con chúng tôi",
+    "deceased": "(đã khuất)",
+    "inviteRest": "đến dự buổi lễ và chung vui cùng gia đình chúng tôi",
+    "lunarShort": "âm lịch",
+    "doorsOpen": "Đón khách",
+    "directions": "Chỉ đường",
+    "addToCalendar": "Lưu vào lịch",
+    "countdownBefore": "Còn",
+    "countdownAfter": "ngày nữa là đến ngày vui",
+    "galleryTitle": "Album",
+    "rsvpNeedsLink": "Gia đình sẽ gửi đường dẫn xác nhận riêng cho từng khách mời.",
+    "giftTitle": "Hộp mừng cưới",
+    "qrAlt": "Mã QR chuyển khoản",
+    "copyNumber": "Chép số",
+    "giftDeclined": "Gia đình xin phép được miễn nhận quà mừng.",
+    "closing": "Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi.",
+    "musicOn": "Bật nhạc"
+  },
+
+  "events": [
+    {
+      "id": "vu-quy",
+      "kind": "vn_vu_quy",
+      "kindLabel": "Lễ Vu Quy",
+      "title": "Lễ Vu Quy",
+      "startsAt": "2027-05-22T08:00:00+07:00",
+      "doorsAt": null,
+      "venueName": "Tư gia nhà gái",
+      "address": "Phường Vĩ Dạ, thành phố Huế",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=V%C4%A9%20D%E1%BA%A1%20Hu%E1%BA%BF",
+      "notes": "",
+      "rsvpEnabled": true,
+      "display": { "day": "22", "month": "Tháng 5", "year": "2027", "weekday": "Thứ Bảy", "date": "22/05/2027", "time": "08:00", "doorsTime": "", "startLabel": "Vào lúc" },
+      "lunar": { "day": "17", "month": "4", "yearName": "Đinh Mùi", "leap": false, "label": "Ngày 17 tháng 4 năm Đinh Mùi (âm lịch)" },
+      "rokuyo": null
+    },
+    {
+      "id": "thanh-hon",
+      "kind": "vn_thanh_hon",
+      "kindLabel": "Lễ Thành Hôn",
+      "title": "Lễ Thành Hôn",
+      "startsAt": "2027-05-22T10:30:00+07:00",
+      "doorsAt": null,
+      "venueName": "Tư gia nhà trai",
+      "address": "Phường Kim Long, thành phố Huế",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kim%20Long%20Hu%E1%BA%BF",
+      "notes": "",
+      "rsvpEnabled": true,
+      "display": { "day": "22", "month": "Tháng 5", "year": "2027", "weekday": "Thứ Bảy", "date": "22/05/2027", "time": "10:30", "doorsTime": "", "startLabel": "Vào lúc" },
+      "lunar": { "day": "17", "month": "4", "yearName": "Đinh Mùi", "leap": false, "label": "Ngày 17 tháng 4 năm Đinh Mùi (âm lịch)" },
+      "rokuyo": null
+    },
+    {
+      "id": "tiec-cuoi",
+      "kind": "vn_tiec_cuoi",
+      "kindLabel": "Tiệc Cưới",
+      "title": "Tiệc Cưới",
+      "startsAt": "2027-05-23T11:00:00+07:00",
+      "doorsAt": "2027-05-23T10:30:00+07:00",
+      "venueName": "Nhà vườn Liên Hoa",
+      "address": "Phường Kim Long, thành phố Huế",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kim%20Long%20Hu%E1%BA%BF",
+      "notes": "Tiệc trưa trong vườn, có bàn chay cho khách đã báo trước.",
+      "rsvpEnabled": true,
+      "display": { "day": "23", "month": "Tháng 5", "year": "2027", "weekday": "Chủ Nhật", "date": "23/05/2027", "time": "11:00", "doorsTime": "10:30", "startLabel": "Khai tiệc" },
+      "lunar": { "day": "18", "month": "4", "yearName": "Đinh Mùi", "leap": false, "label": "Ngày 18 tháng 4 năm Đinh Mùi (âm lịch)" },
+      "rokuyo": null
+    }
+  ],
+  "guest": {
+    "name": "Trần Quang Huy",
+    "greeting": "Kính mời anh Huy và gia đình",
+    "partyCap": 4
+  },
+  "rsvp": {
+    "enabled": true,
+    "askAddress": false,
+    "deadline": "2027-05-10",
+    "deadlineLabel": "10/05/2027",
+    "closed": false,
+    "submitted": false,
+    "status": null,
+    "statusMessage": null
+  },
+  "ui": {
+    "rsvp": {
+      "title": "Xác nhận tham dự",
+      "attending": "Anh chị sẽ đến chứ?",
+      "attendingYes": "Tôi sẽ đến",
+      "attendingNo": "Rất tiếc, tôi không đến được",
+      "events": "Anh chị dự phần nào?",
+      "adults": "Người lớn",
+      "children": "Trẻ em",
+      "dietary": "Ăn chay hoặc kiêng món gì không?",
+      "message": "Lời nhắn cho cô dâu chú rể",
+      "contact": "Số điện thoại (không bắt buộc)",
+      "furigana": "Cách đọc tên",
+      "postalCode": "Mã bưu chính",
+      "address": "Địa chỉ",
+      "submit": "Gửi xác nhận",
+      "thanks": "Cảm ơn anh chị, gia đình đã nhận được xác nhận.",
+      "closed": "Đã hết hạn xác nhận tham dự. Anh chị vui lòng báo trực tiếp với gia đình.",
+      "invalid": "Thông tin chưa hợp lệ. Anh chị kiểm tra lại rồi gửi lại.",
+      "networkError": "Chưa gửi được. Anh chị kiểm tra kết nối mạng rồi bấm gửi lại.",
+      "deadline": "Mong nhận được hồi âm trước ngày"
+    }
+  }
+}

@@ -1,0 +1,307 @@
+/* Sen Hồng, printed card: a pastel pink cover drawn as the lotus-sealed envelope, a white inside with the families,
+   the announcement and one ticket per ceremony (solar stub, lunar line), and a back with the guest's QR codes. */
+
+/* print-geometry:start
+   Source: tools/print-geometry.css, copied into every print.css by `bun run build` (edit it there). The app sets
+   html[data-print-format="a5|a6|a5-fold|lg2|envelope"] and optionally html[data-print-bleed]; without the attribute the card is a5.
+   a5 / a6: flat card, sheet 1 = front (inside panels stacked), sheet 2 = back. a6 is a5 scaled by 1/sqrt(2).
+   a5-fold: A4 landscape folded to A5; sheet 1 outside = back | front, sheet 2 inside = left | right.
+   lg2: 236x174 mm insert folded at 118 mm, same two-panel sheets as a5-fold.
+   envelope: one sheet (section.sheet-envelope) the size of the die cut box (tools/dielines/btd-125x185.json): flap, face and
+   bottom stacked, side tabs --env-tab wide; the --env-* values are typed from that JSON and a test cross-checks them.
+   Bleed: 3mm on every edge (2mm for lg2 and envelope, the die bleed); panel backgrounds run into it, text keeps a safe
+   margin inside the trim. */
+@page a5 { size: 148mm 210mm; margin: 0; }
+@page a5-bleed { size: 154mm 216mm; margin: 0; }
+@page a6 { size: 105mm 148mm; margin: 0; }
+@page a6-bleed { size: 111mm 154mm; margin: 0; }
+@page a5-fold { size: 297mm 210mm; margin: 0; }
+@page a5-fold-bleed { size: 303mm 216mm; margin: 0; }
+@page lg2 { size: 236mm 174mm; margin: 0; }
+@page lg2-bleed { size: 240mm 178mm; margin: 0; }
+@page envelope { size: 153mm 384mm; margin: 0; }
+@page envelope-bleed { size: 157mm 388mm; margin: 0; }
+
+html {
+  --trim-w: 148mm;
+  --trim-h: 210mm;
+  --bleed: 0mm;
+  --k: 1;
+  --safe: max(4.5mm, calc(7mm * var(--k)));
+  font-size: calc(10pt * var(--k));
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+html[data-print-bleed] { --bleed: 3mm; }
+html[data-print-format="a6"] { --trim-w: 105mm; --trim-h: 148mm; --k: 0.7071; }
+html[data-print-format="a5-fold"] { --trim-w: 297mm; --k: var(--fold-k, 1); }
+html[data-print-format="lg2"] { --trim-w: 236mm; --trim-h: 174mm; --k: var(--lg2-k, 0.83); }
+html[data-print-format="envelope"] {
+  --trim-w: 153mm; --trim-h: 384mm;
+  --env-flap: 55mm;
+  --env-face: 185mm;
+  --env-bottom: 144mm;
+  --env-tab: 14mm;
+  --env-face-w: 125mm;
+}
+html[data-print-format="lg2"][data-print-bleed], html[data-print-format="envelope"][data-print-bleed] { --bleed: 2mm; }
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+h2, h3, p, ul, figure { margin: 0; }
+
+.print { display: flex; flex-direction: column; }
+
+.sheet {
+  page: a5;
+  display: flex;
+  width: calc(var(--trim-w) + 2 * var(--bleed));
+  height: calc(var(--trim-h) + 2 * var(--bleed));
+  overflow: hidden;
+  break-after: page;
+  break-inside: avoid;
+}
+html[data-print-bleed] .sheet { page: a5-bleed; }
+html[data-print-format="a6"] .sheet { page: a6; }
+html[data-print-format="a6"][data-print-bleed] .sheet { page: a6-bleed; }
+html[data-print-format="a5-fold"] .sheet { page: a5-fold; }
+html[data-print-format="a5-fold"][data-print-bleed] .sheet { page: a5-fold-bleed; }
+html[data-print-format="lg2"] .sheet { page: lg2; }
+html[data-print-format="lg2"][data-print-bleed] .sheet { page: lg2-bleed; }
+html[data-print-format="envelope"] .sheet { page: envelope; }
+html[data-print-format="envelope"][data-print-bleed] .sheet { page: envelope-bleed; }
+
+/* The envelope is its own sheet; the card sheets are not printed with it. */
+.sheet-envelope { display: none; }
+html[data-print-format="envelope"] .sheet-envelope { display: flex; }
+html[data-print-format="envelope"] .sheet:not(.sheet-envelope) { display: none; }
+
+/* --edge-*: distance from the panel box to the trim on each side (bleed on outer edges, 0 at the fold).
+   Content sits --safe inside the trim; frames and rules may use the edge variables to stay symmetric. */
+.panel {
+  --edge-t: var(--bleed);
+  --edge-r: var(--bleed);
+  --edge-b: var(--bleed);
+  --edge-l: var(--bleed);
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: calc(var(--edge-t) + var(--safe)) calc(var(--edge-r) + var(--safe)) calc(var(--edge-b) + var(--safe)) calc(var(--edge-l) + var(--safe));
+}
+
+/* Fold: two equal panels per sheet; the fold edge has no bleed. */
+html:is([data-print-format="a5-fold"], [data-print-format="lg2"]) .panel { flex: 1 1 0; }
+html:is([data-print-format="a5-fold"], [data-print-format="lg2"]) .panel:first-child { --edge-r: 0mm; }
+html:is([data-print-format="a5-fold"], [data-print-format="lg2"]) .panel:last-child { --edge-l: 0mm; }
+
+/* Flat: the inside sheet prints first as the front, its panels stacked; the cover panel is fold-only. */
+html:not(:is([data-print-format="a5-fold"], [data-print-format="lg2"])) .sheet-inside { order: -1; flex-direction: column; }
+html:not(:is([data-print-format="a5-fold"], [data-print-format="lg2"])) .sheet-inside .panel-left { flex: none; --edge-b: 0mm; }
+html:not(:is([data-print-format="a5-fold"], [data-print-format="lg2"])) .sheet-inside .panel-right { flex: 1 1 auto; --edge-t: 0mm; }
+html:not(:is([data-print-format="a5-fold"], [data-print-format="lg2"])) .panel-front { display: none; }
+html:not(:is([data-print-format="a5-fold"], [data-print-format="lg2"])) .panel-back { flex: 1 1 auto; }
+/* print-geometry:end */
+
+:root {
+  /* Each fold panel carries half of what the flat A5 front holds, so the fold sets type a little larger. */
+  --fold-k: 1.15;
+  --sen: #e9a9b5;
+  --sen-soft: #f8e5e8;
+  --sen-deep: #a84a60;
+  --la-sen: #4e7f78;
+  --paper: #fff9f8;
+  --gold: #c4a062;
+  --ink: #3b2a30;
+  --ink-soft: #6f5a61;
+  --rule: #f0d3d9;
+
+  --script: "Ephesis", "Brush Script MT", cursive;
+  --text: "Petrona", "Georgia", serif;
+}
+
+body {
+  font-family: var(--text);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.amp { font-family: var(--script); }
+
+.lotus-mark { width: 7.5rem; height: auto; display: block; margin-inline: auto; color: var(--sen); }
+
+/* Front (fold only): envelope flap and gold lotus seal on pink, inside a thin double frame */
+.panel-front {
+  background: radial-gradient(circle at 50% 40%, #fff 0, var(--sen-soft) 70%);
+  color: var(--ink);
+}
+.front-frame {
+  position: absolute;
+  inset: calc(var(--edge-t) + var(--safe) * 0.45) calc(var(--edge-r) + var(--safe) * 0.45) calc(var(--edge-b) + var(--safe) * 0.45) calc(var(--edge-l) + var(--safe) * 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  border: 0.4mm solid var(--sen);
+  outline: 0.2mm solid var(--sen);
+  outline-offset: -1.6mm;
+}
+.front-envelope { width: 15rem; max-width: 100%; height: auto; }
+.front-kicker {
+  font-style: italic;
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+.front-names {
+  font-family: var(--script);
+  font-size: 4rem;
+  line-height: 1.05;
+  color: var(--sen-deep);
+  display: grid;
+}
+.front-names .amp { font-size: 0.55em; color: var(--gold); }
+.front-date {
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-soft);
+  border-top: 0.3mm solid var(--sen);
+  padding-top: 0.8rem;
+}
+
+/* Inside panels */
+.sheet-inside .panel { background: var(--paper); }
+.panel-left, .panel-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  text-align: center;
+}
+html[data-print-format="a5-fold"] .panel-left,
+html[data-print-format="a5-fold"] .panel-right { justify-content: center; }
+.panel-left::before,
+html[data-print-format="a5-fold"] .panel-right::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--edge-t) + var(--safe) * 0.45) calc(var(--edge-r) + var(--safe) * 0.45) calc(var(--edge-b) + var(--safe) * 0.45) calc(var(--edge-l) + var(--safe) * 0.45);
+  border: 0.3mm solid var(--rule);
+}
+.flat-head { display: grid; justify-items: center; gap: 0.2rem; }
+.flat-kicker { font-style: italic; font-size: 1.1rem; color: var(--sen-deep); }
+html[data-print-format="a5-fold"] .flat-head { display: none; }
+/* Flat front: one pink band top and bottom around both stacked panels, content centred on the card. */
+html:not([data-print-format="a5-fold"]) .sheet-inside {
+  justify-content: center;
+  gap: 1.3rem;
+  background: var(--paper);
+  border-top: calc(var(--bleed) + 2.4mm * var(--k)) solid var(--sen);
+  border-bottom: calc(var(--bleed) + 2.4mm * var(--k)) solid var(--sen);
+}
+html:not([data-print-format="a5-fold"]) .sheet-inside .panel-left,
+html:not([data-print-format="a5-fold"]) .sheet-inside .panel-right { flex: none; padding-block: 0; }
+html:not([data-print-format="a5-fold"]) .panel-left::before { display: none; }
+
+.families {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.family h2 { font-size: 1.15rem; font-style: italic; font-weight: 400; color: var(--sen-deep); }
+.family ul { list-style: none; padding: 0; font-weight: 600; }
+.deceased { color: var(--ink-soft); font-size: 0.85em; font-weight: 400; }
+.family-address { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.3rem; text-wrap: balance; }
+
+.lead { font-size: 1rem; color: var(--ink-soft); }
+.couple {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.couple-amp { font-family: var(--script); font-size: 2.2rem; color: var(--gold); }
+.name { font-family: var(--script); font-size: 2.9rem; line-height: 1.05; color: var(--sen-deep); }
+.fullname { font-size: 0.9rem; color: var(--ink-soft); }
+.role { font-size: 0.8rem; font-style: italic; color: var(--la-sen); }
+
+.message h2 { font-size: 1.15rem; font-style: italic; font-weight: 400; color: var(--sen-deep); }
+.message-body { white-space: pre-line; font-size: 0.95rem; color: var(--ink-soft); text-wrap: pretty; }
+html:not([data-print-format="a5-fold"]) .message { display: none; }
+
+.invite-line { display: grid; gap: 0.2rem; }
+.invite-guest { font-family: var(--script); font-size: 2.1rem; line-height: 1.15; color: var(--sen-deep); }
+.invite-rest { font-size: 0.95rem; color: var(--ink-soft); }
+
+/* Tickets: one per ceremony, pink stub with the solar day, dashed tear line */
+.tickets { display: grid; gap: 0.7rem; }
+.ticket {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  text-align: left;
+  border: 0.3mm solid var(--sen);
+  border-radius: 1.2mm;
+  background: #fff;
+  overflow: hidden;
+}
+.ticket-stub {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 0.5rem 0.3rem;
+  background: var(--sen-soft);
+  border-right: 0.3mm dashed var(--sen);
+  text-align: center;
+}
+.stub-month { font-size: 0.78rem; color: var(--ink-soft); }
+.stub-day { font-size: 2.5rem; font-weight: 600; line-height: 1; color: var(--sen-deep); font-variant-numeric: lining-nums; }
+.stub-weekday { font-size: 0.8rem; font-weight: 600; }
+.ticket-main { padding: 0.5rem 0.7rem; display: grid; gap: 0.1rem; align-content: center; min-width: 0; }
+.ticket-main h3 { font-size: 1.15rem; font-weight: 600; line-height: 1.15; }
+.ticket-lunar { font-size: 0.75rem; color: var(--la-sen); line-height: 1.25; }
+.ticket-times { display: flex; flex-wrap: wrap; gap: 0 0.8rem; font-size: 0.85rem; color: var(--la-sen); }
+.ticket-times strong { font-size: 1rem; font-weight: 600; font-variant-numeric: lining-nums; }
+.ticket-venue { font-weight: 600; font-size: 0.9rem; line-height: 1.25; margin-top: 0.15rem; }
+.ticket-address { font-size: 0.78rem; line-height: 1.25; color: var(--ink-soft); }
+
+.code { font-size: 0.85rem; letter-spacing: 0.06em; color: var(--ink-soft); }
+.code strong {
+  font-family: var(--text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 1.15rem;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+
+/* Back: the guest's QR codes */
+.panel-back { background: radial-gradient(circle at 50% 40%, #fff 0, var(--sen-soft) 75%); }
+.back-frame {
+  position: absolute;
+  inset: calc(var(--edge-t) + var(--safe) * 0.45) calc(var(--edge-r) + var(--safe) * 0.45) calc(var(--edge-b) + var(--safe) * 0.45) calc(var(--edge-l) + var(--safe) * 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  padding: 1.2rem;
+  text-align: center;
+  border: 0.4mm solid var(--sen);
+  outline: 0.2mm solid var(--sen);
+  outline-offset: -1.6mm;
+}
+.back-qr { display: grid; justify-items: center; gap: 0.35rem; max-width: 22rem; }
+.qr {
+  width: 9.6rem;
+  aspect-ratio: 1;
+  color: var(--ink);
+  background: #fff;
+}
+.qr svg { display: block; width: 100%; height: 100%; }
+.qr-gift { width: 8.4rem; }
+.qr-caption { font-weight: 600; font-size: 0.95rem; text-wrap: balance; }
+.qr-note { font-size: 0.78rem; color: var(--ink-soft); }
+.back-declined { font-style: italic; color: var(--ink-soft); }
+.back-closing { font-style: italic; font-size: 1.05rem; color: var(--sen-deep); max-width: 20rem; text-wrap: balance; }

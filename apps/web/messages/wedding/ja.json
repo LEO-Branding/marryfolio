@@ -1,0 +1,156 @@
+{
+  "title": "結婚式",
+  "saving": "保存中…",
+  "back": "← 結婚式のページへ戻る",
+  "nav": {
+    "events": "式・パーティー",
+    "template": "テンプレート",
+    "content": "招待状の内容",
+    "preview": "プレビュー"
+  },
+  "markets": {
+    "vn": "ベトナム式",
+    "jp": "日本式"
+  },
+  "overview": {
+    "market": "形式",
+    "slug": "公開URL",
+    "template": "テンプレート",
+    "noTemplate": "テンプレート未選択",
+    "events": "式・パーティーの数",
+    "status": "公開状況",
+    "draft": "下書き（未公開）",
+    "published": "{date} から公開中",
+    "unpublished": "公開を停止しています",
+    "publishedNote": "イベントと設定(返信期限、住所の入力欄、検索エンジンへの非表示)は保存するとすぐに反映されます。内容とテンプレートは「再公開」を押すまでゲストに反映されません。"
+  },
+  "setup": {
+    "heading": "結婚式を作成",
+    "intro": "形式と公開URLを決めてください。形式によって選べる式とテンプレートが決まり、あとから変更できません。",
+    "market": "形式",
+    "title": "管理用の名前",
+    "titleHint": "お二人だけに表示され、ゲストには表示されません。",
+    "slug": "公開URL",
+    "slugHint": "半角英小文字・数字・ハイフンで3〜60文字。",
+    "submit": "作成する",
+    "noPermission": "まだ結婚式がありません。管理者に作成を依頼してください。"
+  },
+  "settings": {
+    "heading": "設定",
+    "title": "管理用の名前",
+    "defaultLocale": "既定の言語",
+    "rsvpDeadline": "出欠の返信期限",
+    "rsvpAskAddress": "返信時にゲストの住所を尋ねる",
+    "noindex": "検索エンジンに表示しない",
+    "saved": "設定を保存しました。"
+  },
+  "publish": {
+    "publish": "招待状を公開",
+    "republish": "再公開",
+    "unpublish": "公開を停止",
+    "confirmUnpublish": "公開を停止しますか？ゲストはURLを開けなくなります。",
+    "published": "招待状を公開しました。",
+    "unpublished": "公開を停止しました。"
+  },
+  "events": {
+    "heading": "式・パーティー",
+    "intro": "時刻は {tz} のタイムゾーンで入力します。",
+    "empty": "まだ登録がありません。",
+    "add": "追加",
+    "kind": "種類",
+    "eventTitle": "表示名",
+    "eventTitleHint": "空欄の場合は種類名を表示します。",
+    "startsAt": "開始",
+    "doorsAt": "受付",
+    "venueName": "会場",
+    "address": "住所",
+    "mapUrl": "地図のURL",
+    "notes": "備考",
+    "sort": "表示順",
+    "rsvpEnabled": "出欠を受け付ける",
+    "familyOnly": "親族のみ",
+    "delete": "削除",
+    "confirmDelete": "削除しますか？この式へのゲストの招待と回答も削除されます。",
+    "saved": "保存しました。",
+    "created": "追加しました。",
+    "deleted": "削除しました。"
+  },
+  "kinds": {
+    "vn_an_hoi": "結納（アンホイ）",
+    "vn_vu_quy": "嫁入りの儀（ヴークイ）",
+    "vn_thanh_hon": "結婚の儀（タインホン）",
+    "vn_tiec_cuoi": "披露宴",
+    "jp_kyoshiki": "挙式",
+    "jp_hiroen": "披露宴",
+    "jp_nijikai": "二次会",
+    "other": "その他"
+  },
+  "template": {
+    "heading": "テンプレート",
+    "intro": "テンプレートを変えても入力済みの内容は残ります。不足している文言は新しいテンプレートの既定値で補います。",
+    "current": "使用中",
+    "choose": "このテンプレートにする",
+    "chosen": "テンプレートを選択しました。"
+  },
+  "sampleLeft": {
+    "title": "サンプルのままの項目: {items}",
+    "hint": "テンプレートの見本の文章です。そのままだとゲストに表示されます。公開は可能です。",
+    "edit": "招待状の内容を編集",
+    "imagesTitle": "サンプル画像が残っています: {items}",
+    "imagesTitleCount": "サンプル画像が{count}件残っています",
+    "imagesHint": "テンプレートのサンプル画像のままです。差し替えないとゲストに表示されます（共有リンクのプレビュー画像を含みます）。このまま公開することもできます。",
+    "paths": {
+      "groomName": "新郎の名前",
+      "groomFullName": "新郎のフルネーム",
+      "brideName": "新婦の名前",
+      "brideFullName": "新婦のフルネーム",
+      "families": "両家の情報",
+      "shareTitle": "共有時のタイトル",
+      "shareDescription": "共有時の説明",
+      "message": "メッセージ",
+      "closing": "結びの言葉",
+      "giftAccounts": "ご祝儀の振込先"
+    }
+  },
+  "content": {
+    "heading": "招待状の内容",
+    "noTemplate": "内容を入力する前にテンプレートを選んでください。",
+    "chooseTemplate": "テンプレートを選ぶ",
+    "locale": "招待状の言語",
+    "saved": "内容を保存しました。",
+    "preview": "下書きのプレビュー",
+    "openPreview": "新しいタブでプレビューを開く",
+    "addItem": "追加",
+    "removeItem": "この項目を削除",
+    "imageUrl": "画像のURL",
+    "upload": "画像をアップロード",
+    "uploading": "アップロード中…",
+    "uploaded": "アップロード済みの画像",
+    "removeImage": "画像を外す",
+    "changeImage": "画像を変更",
+    "orPasteLink": "または画像のリンクを貼り付け",
+    "sampleImage": "テンプレートのサンプル画像のままです。ご自身の画像をアップロードしてください。",
+    "uploadFailed": "画像をアップロードできませんでした。もう一度お試しください。",
+    "readOnly": "閲覧のみ：内容を編集する権限がありません。"
+  },
+  "options": {
+    "groom": "新郎側",
+    "bride": "新婦側",
+    "both": "両家"
+  },
+  "errors": {
+    "check": "入力内容をご確認ください。",
+    "required": "入力してください。",
+    "too_long": "文字数が多すぎます。",
+    "invalid": "値が正しくありません。",
+    "unknown": "選択中のテンプレートにない項目です。",
+    "family_mismatch": "この結婚式の形式では使えないテンプレートです。",
+    "slug_taken": "このURLはすでに使われています。",
+    "slug_invalid": "URLは半角英小文字・数字・ハイフンで3〜60文字にしてください。",
+    "wedding_exists": "この組織にはすでに結婚式があります。",
+    "after_start": "受付時刻は開始時刻より前にしてください。",
+    "no_template": "テンプレートが選ばれていません。",
+    "no_content": "招待状の内容がありません。",
+    "no_events": "公開するには式・パーティーを1つ以上登録してください。"
+  }
+}

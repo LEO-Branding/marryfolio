@@ -1,0 +1,153 @@
+{
+  "$schema": "./content.schema.json",
+  "template": "jp-yui",
+  "locale": "ja",
+  "share": {
+    "title": "健太と美咲 結婚式のご案内",
+    "description": "2027年4月17日（土）挙式・披露宴のご案内です",
+    "image": "assets/share.jpg"
+  },
+  "couple": {
+    "groom": { "name": "健太", "fullName": "佐藤 健太", "reading": "さとう けんた", "role": "長男" },
+    "bride": { "name": "美咲", "fullName": "高橋 美咲", "reading": "たかはし みさき", "role": "長女" }
+  },
+  "families": [
+    {
+      "side": "groom",
+      "label": "佐藤家",
+      "members": [
+        { "prefix": "父", "name": "佐藤 誠", "reading": "さとう まこと", "deceased": false },
+        { "prefix": "母", "name": "佐藤 由美子", "reading": "さとう ゆみこ", "deceased": false }
+      ],
+      "address": "神奈川県鎌倉市雪ノ下 八丁目"
+    },
+    {
+      "side": "bride",
+      "label": "高橋家",
+      "members": [
+        { "prefix": "父", "name": "高橋 浩", "reading": "たかはし ひろし", "deceased": true },
+        { "prefix": "母", "name": "高橋 恵子", "reading": "たかはし けいこ", "deceased": false }
+      ],
+      "address": "京都府京都市左京区 下鴨"
+    }
+  ],
+  "letter": {
+    "opening": "謹啓",
+    "season": "春暖の候",
+    "body": "皆様には ご清祥のこととお慶び申し上げます\nこのたび 私たちは結婚式を挙げることとなりました\nつきましては 日頃お世話になっております皆様に\n感謝の気持ちを込めて ささやかな披露宴を催したく存じます\nご多用中 誠に恐縮ではございますが\nぜひご出席くださいますよう ご案内申し上げます",
+    "closing": "謹白",
+    "dateline": "令和九年二月吉日"
+  },
+  "message": {
+    "title": "ふたりから",
+    "body": "大学の茶道部で出会ってから七年\nお世話になった皆様に 晴れの日の姿を見ていただけたら嬉しいです\n当日は 美咲の祖母が仕立ててくれた白無垢で お迎えいたします"
+  },
+  "gallery": [
+    { "image": "assets/sample/sakura.jpg", "alt": "満開の桜の下を歩くふたり", "caption": "出会った春" },
+    { "image": "assets/sample/orizuru.jpg", "alt": "紅白の折り鶴を折るふたりの手", "caption": "千羽鶴を折りました" },
+    { "image": "assets/sample/seigaiha.jpg", "alt": "朝日の海辺に立つ紋付袴と白無垢のふたり", "caption": "ふたりの門出" }
+  ],
+  "gift": {
+    "enabled": false,
+    "declined": false,
+    "note": "",
+    "accounts": []
+  },
+  "countdown": { "enabled": true },
+  "music": { "src": "" },
+  "labels": {
+    "coverKicker": "御招待",
+    "openCard": "招待状をひらく",
+    "greetingFallback": "皆様へ",
+    "groomTitle": "新郎",
+    "brideTitle": "新婦",
+    "deceased": "故",
+    "noticeTitle": "記",
+    "doorsOpen": "受付",
+    "directions": "地図を見る",
+    "addToCalendar": "カレンダーに追加",
+    "countdownBefore": "当日まで あと",
+    "countdownAfter": "日",
+    "galleryTitle": "ふたりの写真",
+    "rsvpNeedsLink": "ご返信は 個別にお送りしたリンクからお願いいたします",
+    "giftTitle": "ご祝儀について",
+    "qrAlt": "振込用QRコード",
+    "copyNumber": "口座番号をコピー",
+    "giftDeclined": "ご祝儀は辞退させていただきます",
+    "closing": "当日 皆様にお会いできますことを 心より楽しみにしております",
+    "musicOn": "BGMを再生"
+  },
+
+  "events": [
+    {
+      "id": "kyoshiki",
+      "kind": "jp_kyoshiki",
+      "kindLabel": "挙式",
+      "title": "挙式",
+      "startsAt": "2027-04-17T11:00:00+09:00",
+      "doorsAt": "2027-04-17T10:30:00+09:00",
+      "venueName": "ガーデンテラス 柊 チャペル",
+      "address": "東京都港区白金台九丁目 二番地",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B8%AF%E5%8C%BA%E7%99%BD%E9%87%91%E5%8F%B0",
+      "notes": "人前式にて執り行います",
+      "rsvpEnabled": true,
+      "display": { "day": "17", "month": "4月", "year": "2027", "weekday": "土曜日", "date": "2027年4月17日", "time": "11:00", "doorsTime": "10:30", "startLabel": "開式" },
+      "lunar": null,
+      "rokuyo": "先勝"
+    },
+    {
+      "id": "hiroen",
+      "kind": "jp_hiroen",
+      "kindLabel": "披露宴",
+      "title": "披露宴",
+      "startsAt": "2027-04-17T12:00:00+09:00",
+      "doorsAt": "2027-04-17T11:30:00+09:00",
+      "venueName": "ガーデンテラス 柊 二階 桜の間",
+      "address": "東京都港区白金台九丁目 二番地",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B8%AF%E5%8C%BA%E7%99%BD%E9%87%91%E5%8F%B0",
+      "notes": "お車でお越しの際は 会場の駐車場をご利用いただけます",
+      "rsvpEnabled": true,
+      "display": { "day": "17", "month": "4月", "year": "2027", "weekday": "土曜日", "date": "2027年4月17日", "time": "12:00", "doorsTime": "11:30", "startLabel": "開宴" },
+      "lunar": null,
+      "rokuyo": "先勝"
+    }
+  ],
+  "guest": {
+    "name": "山田 太郎",
+    "greeting": "山田 太郎 様",
+    "partyCap": 2
+  },
+  "rsvp": {
+    "enabled": true,
+    "askAddress": true,
+    "deadline": "2027-03-17",
+    "deadlineLabel": "2027年3月17日",
+    "closed": false,
+    "submitted": false,
+    "status": null,
+    "statusMessage": null
+  },
+  "ui": {
+    "rsvp": {
+      "title": "ご出欠のご返信",
+      "attending": "ご出欠",
+      "attendingYes": "ご出席",
+      "attendingNo": "ご欠席",
+      "events": "ご出席いただく式",
+      "adults": "大人",
+      "children": "お子さま",
+      "dietary": "アレルギー・苦手な食材",
+      "message": "メッセージ",
+      "contact": "電話番号（任意）",
+      "furigana": "ふりがな",
+      "postalCode": "郵便番号",
+      "address": "ご住所",
+      "submit": "送信する",
+      "thanks": "ご返信ありがとうございました",
+      "closed": "返信期限を過ぎました 恐れ入りますが 新郎新婦へ直接ご連絡ください",
+      "invalid": "入力内容をご確認ください",
+      "networkError": "送信できませんでした 通信環境をご確認のうえ もう一度お試しください",
+      "deadline": "返信期限"
+    }
+  }
+}

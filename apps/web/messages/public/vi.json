@@ -1,0 +1,28 @@
+{
+  "title": "Thiệp mời",
+  "rsvp": {
+    "title": "Xác nhận tham dự",
+    "attending": "Anh chị sẽ đến chứ?",
+    "attendingYes": "Tôi sẽ đến",
+    "attendingNo": "Rất tiếc, tôi không đến được",
+    "events": "Anh chị dự phần nào?",
+    "adults": "Người lớn",
+    "children": "Trẻ em",
+    "dietary": "Ăn chay hoặc kiêng món gì không?",
+    "message": "Lời nhắn cho cô dâu chú rể",
+    "contact": "Số điện thoại (không bắt buộc)",
+    "furigana": "Cách đọc tên",
+    "postalCode": "Mã bưu chính",
+    "address": "Địa chỉ",
+    "submit": "Gửi xác nhận",
+    "thanks": "Cảm ơn anh chị, gia đình đã nhận được xác nhận.",
+    "closed": "Đã hết hạn xác nhận tham dự. Anh chị vui lòng báo trực tiếp với gia đình.",
+    "invalid": "Thông tin chưa hợp lệ. Anh chị kiểm tra lại rồi gửi lại.",
+    "networkError": "Chưa gửi được. Anh chị kiểm tra kết nối mạng rồi bấm gửi lại.",
+    "deadline": "Mong nhận được hồi âm trước ngày"
+  },
+  "errors": {
+    "notFound": "Không tìm thấy thiệp mời. Đường dẫn có thể đã hết hiệu lực.",
+    "rateLimited": "Anh chị gửi quá nhiều lần. Vui lòng thử lại sau ít phút."
+  }
+}

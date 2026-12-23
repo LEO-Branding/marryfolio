@@ -1,0 +1,156 @@
+{
+  "title": "Đám cưới",
+  "saving": "Đang lưu...",
+  "back": "← Về trang đám cưới",
+  "nav": {
+    "events": "Các lễ",
+    "template": "Mẫu thiệp",
+    "content": "Nội dung thiệp",
+    "preview": "Xem trước"
+  },
+  "markets": {
+    "vn": "Việt Nam",
+    "jp": "Nhật Bản"
+  },
+  "overview": {
+    "market": "Kiểu đám cưới",
+    "slug": "Đường dẫn công khai",
+    "template": "Mẫu thiệp",
+    "noTemplate": "Chưa chọn mẫu thiệp",
+    "events": "Số lễ",
+    "status": "Trạng thái",
+    "draft": "Bản nháp, chưa đăng",
+    "published": "Đang đăng từ {date}",
+    "unpublished": "Đã gỡ khỏi trang công khai",
+    "publishedNote": "Sự kiện và cài đặt (hạn RSVP, hỏi địa chỉ, ẩn khỏi tìm kiếm) có hiệu lực ngay khi lưu. Nội dung và mẫu thiệp chỉ cập nhật cho khách khi bấm Đăng lại."
+  },
+  "setup": {
+    "heading": "Tạo đám cưới",
+    "intro": "Chọn kiểu đám cưới và đặt đường dẫn công khai. Kiểu đám cưới quyết định các lễ và mẫu thiệp có thể chọn, sau này không đổi được.",
+    "market": "Kiểu đám cưới",
+    "title": "Tên gọi trong không gian làm việc",
+    "titleHint": "Chỉ hai bạn thấy, khách mời không thấy.",
+    "slug": "Đường dẫn công khai",
+    "slugHint": "3 đến 60 ký tự: chữ thường không dấu, số và dấu gạch ngang.",
+    "submit": "Tạo đám cưới",
+    "noPermission": "Chưa có đám cưới nào. Hãy nhờ quản trị viên tạo đám cưới."
+  },
+  "settings": {
+    "heading": "Cài đặt",
+    "title": "Tên gọi",
+    "defaultLocale": "Ngôn ngữ mặc định",
+    "rsvpDeadline": "Hạn xác nhận tham dự",
+    "rsvpAskAddress": "Hỏi địa chỉ khách khi xác nhận",
+    "noindex": "Ẩn thiệp khỏi công cụ tìm kiếm",
+    "saved": "Đã lưu cài đặt."
+  },
+  "publish": {
+    "publish": "Đăng thiệp",
+    "republish": "Đăng lại",
+    "unpublish": "Gỡ thiệp",
+    "confirmUnpublish": "Gỡ thiệp khỏi trang công khai? Khách sẽ không mở được đường dẫn nữa.",
+    "published": "Đã đăng thiệp.",
+    "unpublished": "Đã gỡ thiệp."
+  },
+  "events": {
+    "heading": "Các lễ",
+    "intro": "Giờ nhập theo múi giờ {tz}.",
+    "empty": "Chưa có lễ nào.",
+    "add": "Thêm lễ",
+    "kind": "Loại lễ",
+    "eventTitle": "Tên hiển thị",
+    "eventTitleHint": "Để trống sẽ dùng tên loại lễ.",
+    "startsAt": "Bắt đầu",
+    "doorsAt": "Đón khách",
+    "venueName": "Địa điểm",
+    "address": "Địa chỉ",
+    "mapUrl": "Đường dẫn bản đồ",
+    "notes": "Ghi chú",
+    "sort": "Thứ tự",
+    "rsvpEnabled": "Nhận xác nhận tham dự",
+    "familyOnly": "Chỉ gia đình",
+    "delete": "Xoá lễ",
+    "confirmDelete": "Xoá lễ này? Lời mời và câu trả lời của khách cho lễ này cũng bị xoá.",
+    "saved": "Đã lưu lễ.",
+    "created": "Đã thêm lễ.",
+    "deleted": "Đã xoá lễ."
+  },
+  "kinds": {
+    "vn_an_hoi": "Lễ ăn hỏi",
+    "vn_vu_quy": "Lễ vu quy",
+    "vn_thanh_hon": "Lễ thành hôn",
+    "vn_tiec_cuoi": "Tiệc cưới",
+    "jp_kyoshiki": "Lễ cưới (挙式)",
+    "jp_hiroen": "Tiệc cưới (披露宴)",
+    "jp_nijikai": "Tiệc sau cưới (二次会)",
+    "other": "Sự kiện khác"
+  },
+  "template": {
+    "heading": "Mẫu thiệp",
+    "intro": "Đổi mẫu vẫn giữ nội dung đã nhập; câu chữ trên thiệp lấy theo mẫu mới ở những chỗ còn thiếu.",
+    "current": "Đang dùng",
+    "choose": "Chọn mẫu này",
+    "chosen": "Đã chọn mẫu thiệp."
+  },
+  "sampleLeft": {
+    "title": "Còn nội dung mẫu: {items}",
+    "hint": "Đây là chữ của mẫu thiệp, khách sẽ thấy nếu bạn không sửa. Bạn vẫn có thể đăng.",
+    "edit": "Sửa nội dung thiệp",
+    "imagesTitle": "Còn ảnh mẫu: {items}",
+    "imagesTitleCount": "Còn {count} ảnh mẫu",
+    "imagesHint": "Đây là ảnh của mẫu thiệp; khách sẽ thấy nếu bạn không thay (ảnh xem trước còn hiện khi chia sẻ liên kết). Bạn vẫn có thể đăng.",
+    "paths": {
+      "groomName": "tên chú rể",
+      "groomFullName": "họ tên chú rể",
+      "brideName": "tên cô dâu",
+      "brideFullName": "họ tên cô dâu",
+      "families": "thông tin hai họ",
+      "shareTitle": "tiêu đề khi chia sẻ",
+      "shareDescription": "mô tả khi chia sẻ",
+      "message": "lời nhắn",
+      "closing": "câu kết",
+      "giftAccounts": "tài khoản mừng cưới"
+    }
+  },
+  "content": {
+    "heading": "Nội dung thiệp",
+    "noTemplate": "Hãy chọn mẫu thiệp trước khi nhập nội dung.",
+    "chooseTemplate": "Chọn mẫu thiệp",
+    "locale": "Ngôn ngữ của thiệp",
+    "saved": "Đã lưu nội dung.",
+    "preview": "Xem trước bản nháp",
+    "openPreview": "Mở xem trước trong thẻ mới",
+    "addItem": "Thêm",
+    "removeItem": "Xoá mục này",
+    "imageUrl": "Đường dẫn ảnh",
+    "upload": "Tải ảnh lên",
+    "uploading": "Đang tải lên...",
+    "uploaded": "Ảnh đã tải lên",
+    "removeImage": "Bỏ ảnh",
+    "changeImage": "Đổi ảnh",
+    "orPasteLink": "hoặc dán liên kết ảnh",
+    "sampleImage": "Đây vẫn là ảnh mẫu của thiệp. Hãy tải ảnh của bạn lên.",
+    "uploadFailed": "Không tải lên được ảnh, vui lòng thử lại.",
+    "readOnly": "Chỉ xem: bạn không có quyền sửa nội dung."
+  },
+  "options": {
+    "groom": "Nhà trai",
+    "bride": "Nhà gái",
+    "both": "Cả hai bên"
+  },
+  "errors": {
+    "check": "Vui lòng kiểm tra lại các trường.",
+    "required": "Vui lòng nhập trường này.",
+    "too_long": "Nội dung quá dài.",
+    "invalid": "Giá trị không hợp lệ.",
+    "unknown": "Trường này không thuộc mẫu thiệp đang chọn.",
+    "family_mismatch": "Mẫu thiệp này không dành cho thị trường của đám cưới.",
+    "slug_taken": "Đường dẫn này đã có người dùng.",
+    "slug_invalid": "Đường dẫn chỉ gồm 3 đến 60 ký tự: chữ thường không dấu, số và dấu gạch ngang.",
+    "wedding_exists": "Đơn vị này đã có đám cưới.",
+    "after_start": "Giờ đón khách phải trước giờ bắt đầu.",
+    "no_template": "Chưa chọn mẫu thiệp.",
+    "no_content": "Chưa có nội dung thiệp.",
+    "no_events": "Cần ít nhất một lễ trước khi đăng."
+  }
+}

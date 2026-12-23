@@ -1,0 +1,17 @@
+{
+  "guest": {
+    "code": "M3QH7",
+    "qr": "https://thiep.example/g/mau-kenta-misaki"
+  },
+  "gift": {
+    "qr": ""
+  },
+  "ui": {
+    "print": {
+      "code": "招待コード",
+      "inviteQr": "地図のご確認とご出欠のご返信はこちらから",
+      "giftQr": "お祝いのお振込",
+      "giftQrNote": "振込内容に招待コードが入っています"
+    }
+  }
+}

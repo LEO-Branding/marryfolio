@@ -1,0 +1,17 @@
+{
+  "save": "Lưu",
+  "cancel": "Hủy",
+  "language": "Ngôn ngữ",
+  "languageVi": "Tiếng Việt",
+  "languageJa": "日本語",
+  "openMenu": "Mở menu",
+  "closeMenu": "Đóng menu",
+  "theme": {
+    "toggle": "Đổi giao diện sáng/tối",
+    "dark": "Tối",
+    "light": "Sáng"
+  },
+  "skipToContent": "Chuyển tới nội dung chính",
+  "more": "Thêm",
+  "sourceCode": "Mã nguồn (AGPL-3.0)"
+}

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ja" data-template="jp-yui">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-field="share.title">健太と美咲 結婚式のご案内</title>
+  <meta name="description" data-field-content="share.description" content="">
+  <meta property="og:type" content="website">
+  <meta property="og:title" data-field-content="share.title" content="">
+  <meta property="og:description" data-field-content="share.description" content="">
+  <meta property="og:image" data-field-content="share.image" content="">
+  <meta name="theme-color" content="#F4F2EE">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="invite.js" defer></script>
+</head>
+<body>
+
+<section class="cover" id="cover" aria-label="招待状">
+  <div class="cover-sheet">
+    <svg class="knot" viewBox="0 0 200 150" aria-hidden="true">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path pathLength="1" class="cord cord-red" d="M70 140C70 106 22 98 26 66 30 34 76 40 100 72 124 104 142 82 132 52 122 22 78 22 68 52 58 82 76 104 100 72 124 40 170 34 174 66 178 98 130 106 130 140"/>
+        <path pathLength="1" class="cord cord-white" d="M70 140C70 106 22 98 26 66 30 34 76 40 100 72 124 104 142 82 132 52 122 22 78 22 68 52 58 82 76 104 100 72 124 40 170 34 174 66 178 98 130 106 130 140"/>
+        <path pathLength="1" class="cord cord-gold" d="M70 140C70 106 22 98 26 66 30 34 76 40 100 72 124 104 142 82 132 52 122 22 78 22 68 52 58 82 76 104 100 72 124 40 170 34 174 66 178 98 130 106 130 140"/>
+      </g>
+    </svg>
+    <p class="cover-kicker" data-field="labels.coverKicker">御招待</p>
+    <p class="cover-names">
+      <span data-field="couple.groom.name">健太</span>
+      <span class="cover-dot" aria-hidden="true"></span>
+      <span data-field="couple.bride.name">美咲</span>
+    </p>
+    <p class="cover-greeting" data-if="guest.greeting" data-field="guest.greeting">山田 太郎 様</p>
+    <p class="cover-greeting" data-if="!guest.greeting" data-field="labels.greetingFallback">皆様へ</p>
+    <a class="cover-open" href="#letter" data-field="labels.openCard">招待状をひらく</a>
+  </div>
+</section>
+
+<main class="washi" id="letter" tabindex="-1">
+
+  <section class="letter-wrap" aria-label="ご挨拶">
+    <div class="letter" lang="ja">
+      <p class="l-open" data-field="letter.opening">謹啓</p>
+      <p class="l-season" data-field="letter.season">春暖の候</p>
+      <p class="l-body" data-field="letter.body">皆様には ご清祥のこととお慶び申し上げます</p>
+      <p class="l-close" data-field="letter.closing">謹白</p>
+      <p class="l-date" data-field="letter.dateline">令和九年二月吉日</p>
+      <p class="l-senders">
+        <span data-field="couple.groom.fullName">佐藤 健太</span>
+        <span data-field="couple.bride.fullName">高橋 美咲</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="couple" aria-label="新郎新婦">
+    <div class="person">
+      <p class="person-title" data-field="labels.groomTitle">新郎</p>
+      <p class="person-name"><ruby><span data-field="couple.groom.fullName">佐藤 健太</span><rt data-if="couple.groom.reading" data-field="couple.groom.reading">さとう けんた</rt></ruby></p>
+      <p class="person-role" data-if="couple.groom.role" data-field="couple.groom.role">長男</p>
+    </div>
+    <div class="person">
+      <p class="person-title" data-field="labels.brideTitle">新婦</p>
+      <p class="person-name"><ruby><span data-field="couple.bride.fullName">高橋 美咲</span><rt data-if="couple.bride.reading" data-field="couple.bride.reading">たかはし みさき</rt></ruby></p>
+      <p class="person-role" data-if="couple.bride.role" data-field="couple.bride.role">長女</p>
+    </div>
+  </section>
+
+  <section class="families" aria-label="両家" data-repeat="families">
+    <div class="family" data-repeat-item>
+      <h2 data-field="@.label">佐藤家</h2>
+      <ul data-repeat="@.members">
+        <li data-repeat-item><span class="member-prefix" data-field="@.prefix">父</span><span class="member-deceased" data-if="@.deceased" data-field="labels.deceased">故</span><ruby><span data-field="@.name">佐藤 誠</span><rt data-if="@.reading" data-field="@.reading"></rt></ruby></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notice-title">
+    <h2 class="notice-title" id="notice-title" data-field="labels.noticeTitle">記</h2>
+
+    <div class="tanzaku-list" data-repeat="events">
+      <article class="tanzaku" data-repeat-item>
+        <div class="tanzaku-strip">
+          <h3 class="tanzaku-kind" data-field="@.title">挙式</h3>
+          <p class="rokuyo" data-if="@.rokuyo"><span data-field="@.rokuyo">先勝</span></p>
+        </div>
+        <div class="tanzaku-body">
+          <p class="t-date"><time data-field="@.display.date" data-field-datetime="@.startsAt" datetime="2027-04-17T11:00:00+09:00">2027年4月17日</time><span class="t-weekday" data-field="@.display.weekday">土曜日</span></p>
+          <dl class="t-times">
+            <div data-if="@.doorsAt"><dt data-field="labels.doorsOpen">受付</dt><dd><time data-field="@.display.doorsTime" data-field-datetime="@.doorsAt">10:30</time></dd></div>
+            <div><dt data-field="@.display.startLabel">開式</dt><dd><time data-field="@.display.time" data-field-datetime="@.startsAt">11:00</time></dd></div>
+          </dl>
+          <p class="t-venue" data-field="@.venueName">ガーデンテラス 柊</p>
+          <p class="t-address" data-field="@.address">東京都港区白金台九丁目</p>
+          <p class="t-note" data-if="@.notes" data-field="@.notes"></p>
+          <p class="t-actions">
+            <a class="t-map" data-if="@.mapUrl" data-field-href="@.mapUrl" href="#" target="_blank" rel="noopener" data-field="labels.directions">地図を見る</a>
+            <a class="t-ics" href="#" hidden data-ics data-field="labels.addToCalendar">カレンダーに追加</a>
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <p class="countdown" data-if="countdown.enabled" hidden>
+      <span data-field="labels.countdownBefore">当日まで あと</span>
+      <strong class="countdown-days">0</strong>
+      <span data-field="labels.countdownAfter">日</span>
+    </p>
+  </section>
+
+  <section class="message" data-if="message.body" aria-labelledby="message-title">
+    <h2 id="message-title" data-field="message.title">ふたりから</h2>
+    <p class="message-body" data-field="message.body">大学の茶道部で出会って七年</p>
+  </section>
+
+  <section class="gallery" data-if="gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title" data-field="labels.galleryTitle">ふたりの写真</h2>
+    <div class="gallery-grid" data-repeat="gallery">
+      <figure data-repeat-item>
+        <img data-field-src="@.image" data-field-alt="@.alt" src="assets/sample/sakura.jpg" alt="" loading="lazy" width="600" height="800">
+        <figcaption data-if="@.caption" data-field="@.caption">桜</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="rsvp" data-if="rsvp.enabled" id="rsvp" aria-labelledby="rsvp-title">
+    <h2 id="rsvp-title" data-field="ui.rsvp.title">ご出欠のご返信</h2>
+    <p class="rsvp-deadline" data-if="rsvp.deadline"><span data-field="ui.rsvp.deadline">返信期限</span> <time data-field="rsvp.deadlineLabel" data-field-datetime="rsvp.deadline">2027年3月17日</time></p>
+    <p class="rsvp-public" data-if="!guest" data-field="labels.rsvpNeedsLink">ご返信は 個別にお送りしたリンクからお願いいたします</p>
+    <p class="rsvp-closed" data-if="rsvp.closed" data-field="ui.rsvp.closed">返信期限を過ぎました</p>
+    <p class="rsvp-result" data-if="rsvp.statusMessage" data-field="rsvp.statusMessage" role="status"></p>
+    <form class="rsvp-form" data-if="guest" data-action="rsvp" method="post" action="">
+      <div data-if="!rsvp.closed">
+        <fieldset class="field attend">
+          <legend data-field="ui.rsvp.attending">ご出欠</legend>
+          <label class="attend-option"><input type="radio" name="attending" value="yes" required checked><span data-field="ui.rsvp.attendingYes">ご出席</span></label>
+          <label class="attend-option"><input type="radio" name="attending" value="no"><span data-field="ui.rsvp.attendingNo">ご欠席</span></label>
+        </fieldset>
+        <div class="rsvp-details">
+          <fieldset class="field choice">
+            <legend data-field="ui.rsvp.events">ご出席いただく式</legend>
+            <div data-repeat="events">
+              <label data-repeat-item data-if="@.rsvpEnabled"><input type="checkbox" name="events" data-field-value="@.id" value="kyoshiki" checked> <span data-field="@.title">挙式</span></label>
+            </div>
+          </fieldset>
+          <div class="field-row">
+            <label class="field">
+              <span data-field="ui.rsvp.adults">大人</span>
+              <input type="number" name="adults" min="1" max="10" value="1" inputmode="numeric" data-field-max="guest.partyCap">
+            </label>
+            <label class="field">
+              <span data-field="ui.rsvp.children">お子さま</span>
+              <input type="number" name="children" min="0" max="10" value="0" inputmode="numeric">
+            </label>
+          </div>
+          <label class="field">
+            <span data-field="ui.rsvp.dietary">アレルギー・苦手な食材</span>
+            <input type="text" name="dietary" maxlength="200">
+          </label>
+        </div>
+        <div class="rsvp-address" data-if="rsvp.askAddress">
+          <label class="field">
+            <span data-field="ui.rsvp.furigana">ふりがな</span>
+            <input type="text" name="furigana" maxlength="100">
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span data-field="ui.rsvp.postalCode">郵便番号</span>
+              <input type="text" name="postalCode" autocomplete="postal-code" inputmode="numeric" maxlength="8">
+            </label>
+          </div>
+          <label class="field">
+            <span data-field="ui.rsvp.address">ご住所</span>
+            <input type="text" name="address" autocomplete="street-address" maxlength="200">
+          </label>
+        </div>
+        <label class="field">
+          <span data-field="ui.rsvp.contact">電話番号（任意）</span>
+          <input type="tel" name="contact" autocomplete="tel" maxlength="40">
+        </label>
+        <label class="field">
+          <span data-field="ui.rsvp.message">メッセージ</span>
+          <textarea name="message" rows="3" maxlength="500"></textarea>
+        </label>
+        <button type="submit" class="btn" data-field="ui.rsvp.submit">送信する</button>
+        <p class="rsvp-status" role="status" aria-live="polite"></p>
+        <div class="rsvp-strings" hidden><span data-key="thanks" data-field="ui.rsvp.thanks">ご返信ありがとうございました</span><span data-key="networkError" data-field="ui.rsvp.networkError">送信できませんでした</span></div>
+      </div>
+    </form>
+  </section>
+
+  <section class="gift" data-if="gift.enabled" aria-labelledby="gift-title">
+    <h2 id="gift-title" data-field="labels.giftTitle">ご祝儀について</h2>
+    <p class="gift-note" data-if="gift.note" data-field="gift.note"></p>
+    <div class="gift-accounts" data-repeat="gift.accounts">
+      <div class="account" data-repeat-item>
+        <p class="account-label" data-field="@.label">新郎 健太</p>
+        <img class="account-qr" data-if="@.qr" data-field-src="@.qr" data-field-alt="labels.qrAlt" src="" alt="" width="200" height="200" loading="lazy">
+        <p class="account-bank" data-field="@.bankName">銀行</p>
+        <p class="account-number"><span class="account-number-value" data-field="@.accountNumber">0000000</span> <button type="button" class="copy" data-copy data-done="コピーしました" data-field="labels.copyNumber">口座番号をコピー</button></p>
+        <p class="account-holder" data-field="@.accountName">サトウ ケンタ</p>
+      </div>
+    </div>
+  </section>
+  <p class="gift-declined" data-if="gift.declined" data-field="labels.giftDeclined">ご祝儀は辞退させていただきます</p>
+
+  <footer class="closing">
+    <p class="closing-line" data-field="labels.closing">当日 皆様にお会いできますことを 心より楽しみにしております</p>
+    <p class="closing-names"><span data-field="couple.groom.name">健太</span><span class="cover-dot" aria-hidden="true"></span><span data-field="couple.bride.name">美咲</span></p>
+  </footer>
+</main>
+
+<div class="music" data-if="music.src">
+  <audio data-field-src="music.src" preload="none" loop></audio>
+  <button type="button" class="music-toggle" aria-pressed="false" data-on="BGMを止める" data-field="labels.musicOn">BGMを再生</button>
+</div>
+
+</body>
+</html>

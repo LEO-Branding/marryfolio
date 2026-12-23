@@ -1,0 +1,75 @@
+{
+  "generic": "Đã có lỗi, vui lòng thử lại.",
+  "forbidden": "Bạn không có quyền thực hiện thao tác này.",
+  "featureNotInPlan": "Tính năng này thuộc gói Pro.",
+  "notFound": "Không tìm thấy dữ liệu.",
+  "check": "Vui lòng kiểm tra lại các trường.",
+  "invalidValue": "Giá trị không hợp lệ.",
+  "unknownPlaceholders": "Biến không hợp lệ: {names}.",
+  "config": "Máy chủ chưa cấu hình đúng biến {variable}.",
+  "invalidSettings": "Cài đặt không hợp lệ.",
+  "settings": {
+    "mailFromName": "Tên người gửi không hợp lệ.",
+    "mailReplyTo": "Địa chỉ nhận phản hồi không hợp lệ.",
+    "digestEnabled": "Giá trị bật hoặc tắt tổng hợp không hợp lệ."
+  },
+  "invalidState": {
+    "last_admin": "Không thể thay đổi quản trị viên cuối cùng của tổ chức.",
+    "cannot_disable_self": "Bạn không thể vô hiệu hoá chính mình.",
+    "invite_invalid": "Liên kết mời không hợp lệ.",
+    "invite_expired": "Liên kết mời đã hết hạn. Vui lòng xin liên kết mới.",
+    "invite_used": "Liên kết mời đã được sử dụng.",
+    "invite_signin_required": "Hãy đăng nhập bằng email được mời để chấp nhận lời mời.",
+    "invite_wrong_account": "Lời mời này dành cho một email khác. Hãy đăng xuất và đăng nhập bằng email được mời.",
+    "email_taken": "Email này đã được sử dụng.",
+    "tenant_has_admin": "Tổ chức này đã có quản trị viên.",
+    "mail_not_configured": "Máy chủ chưa cấu hình gửi email (RESEND_API_KEY).",
+    "mail_from_domain": "Địa chỉ gửi phải thuộc tên miền đã xác minh.",
+    "unknown_role": "Vai trò này không còn được hỗ trợ.",
+    "role_not_allowed": "Vai trò này không được phép với thao tác đã chọn.",
+    "slug_taken": "Mã định danh này đã được dùng cho một tổ chức khác.",
+    "cannot_ban_self": "Bạn không thể tự khoá chính mình.",
+    "import_already_committed": "Tệp này đã được nhập trước đó."
+  },
+  "mail": {
+    "auth": "Resend từ chối: khoá API sai hoặc thiếu quyền, hoặc tên miền gửi chưa được xác minh.",
+    "permanent": "Resend từ chối thư này.",
+    "transient": "Resend tạm thời không gửi được, thử lại sau."
+  },
+  "login": {
+    "invalid": "Email hoặc mật khẩu không đúng.",
+    "locked": "Tài khoản đã bị khoá. Vui lòng liên hệ quản trị.",
+    "rateLimited": "Thử lại sau ít phút.",
+    "failed": "Đăng nhập thất bại. Vui lòng thử lại."
+  },
+  "upload": {
+    "quota": "Đơn vị đã dùng hết dung lượng lưu trữ.",
+    "tooLarge": "Tệp quá lớn",
+    "unsupported": "Định dạng tệp không được hỗ trợ",
+    "failed": "Không tải lên được tệp, vui lòng thử lại.",
+    "demo": "Bản demo không nhận tệp tải lên."
+  },
+  "fields": {
+    "tenantNameRequired": "Vui lòng nhập tên tổ chức.",
+    "nameTooLong": "Tên tối đa 200 ký tự.",
+    "roleInvalid": "Vai trò không hợp lệ.",
+    "emailInvalid": "Email không hợp lệ.",
+    "timezoneInvalid": "Múi giờ không hợp lệ.",
+    "slugRequired": "Vui lòng nhập mã định danh.",
+    "slugTooLong": "Mã tối đa 63 ký tự.",
+    "slugFormat": "Chỉ dùng chữ thường, số và dấu gạch ngang.",
+    "reasonRequired": "Vui lòng nhập lý do.",
+    "reasonTooLong": "Lý do tối đa 500 ký tự.",
+    "personNameRequired": "Vui lòng nhập họ tên",
+    "passwordTooShort": "Mật khẩu tối thiểu 10 ký tự",
+    "passwordTooLong": "Mật khẩu tối đa 128 ký tự"
+  },
+  "demo": {
+    "blocked": "Bản demo không hỗ trợ thao tác này.",
+    "busy": "Bản demo đang nhận quá nhiều thao tác. Vui lòng thử lại sau một phút.",
+    "links": "Bản demo không nhận liên kết ngoài trong thiệp.",
+    "sampleGuest": "Khách này dùng cho đường dẫn trả lời mẫu nên không sửa được trên bản demo. Hãy thử với khách khác.",
+    "keepEvents": "Trên bản demo, khách phải giữ các lễ đã được mời. Bạn vẫn có thể mời thêm lễ khác.",
+    "full": "Bản demo đã đủ số dòng cho phần này. Hãy sửa một dòng có sẵn, hoặc quay lại sau khi dữ liệu được đặt lại vào ban đêm."
+  }
+}

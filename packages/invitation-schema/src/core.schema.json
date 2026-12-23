@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wedding-invite.local/schemas/core.schema.json",
+  "title": "Invitation render root: shared core",
+  "description": "Fields every template family shares. A template schema references this file with allOf and adds only template, locale, labels and family-only fields, closing the object with unevaluatedProperties: false. Keys with x-source: app are injected at render time; the couple's draft is validated with them removed from properties and required. x-title holds editor labels per admin locale, x-widget an editor hint (multiline | image).",
+  "type": "object",
+  "required": ["template", "share", "couple", "families", "events", "rsvp", "ui"],
+  "properties": {
+    "template": { "x-source": "app", "type": "string", "description": "Set by the app from the chosen template id." },
+    "share": {
+      "x-title": { "vi": "Xem trước khi chia sẻ link", "ja": "リンク共有時のプレビュー" },
+      "description": "Link preview for Zalo, Messenger, LINE (og:* tags).",
+      "type": "object",
+      "required": ["title", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "x-title": { "vi": "Tiêu đề", "ja": "タイトル" }, "type": "string", "maxLength": 90 },
+        "description": { "x-title": { "vi": "Mô tả ngắn", "ja": "説明文" }, "type": "string", "maxLength": 200 },
+        "image": { "x-title": { "vi": "Ảnh xem trước", "ja": "プレビュー画像" }, "$ref": "#/$defs/image" }
+      }
+    },
+    "couple": {
+      "x-title": { "vi": "Cô dâu và chú rể", "ja": "新郎新婦" },
+      "type": "object",
+      "required": ["groom", "bride"],
+      "additionalProperties": false,
+      "properties": {
+        "groom": { "x-title": { "vi": "Chú rể", "ja": "新郎" }, "$ref": "#/$defs/person" },
+        "bride": { "x-title": { "vi": "Cô dâu", "ja": "新婦" }, "$ref": "#/$defs/person" }
+      }
+    },
+    "families": {
+      "x-title": { "vi": "Gia đình hai bên", "ja": "両家" },
+      "description": "Host families, usually one block per side. Order is display order.",
+      "type": "array",
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/family" }
+    },
+    "message": {
+      "x-title": { "vi": "Lời nhắn", "ja": "メッセージ" },
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": { "x-title": { "vi": "Tiêu đề", "ja": "見出し" }, "type": "string" },
+        "body": { "x-title": { "vi": "Nội dung", "ja": "本文" }, "type": "string", "maxLength": 1200, "x-widget": "multiline", "description": "Line breaks are kept. Empty hides the section." }
+      }
+    },
+    "gallery": {
+      "x-title": { "vi": "Album ảnh", "ja": "ギャラリー" },
+      "description": "Empty array hides the section.",
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "x-title": { "vi": "Ảnh", "ja": "写真" },
+        "required": ["image", "alt"],
+        "additionalProperties": false,
+        "properties": {
+          "image": { "x-title": { "vi": "Ảnh", "ja": "画像" }, "$ref": "#/$defs/image" },
+          "alt": { "x-title": { "vi": "Mô tả ảnh (cho người khiếm thị)", "ja": "代替テキスト" }, "type": "string" },
+          "caption": { "x-title": { "vi": "Chú thích", "ja": "キャプション" }, "type": "string" }
+        }
+      }
+    },
+    "gift": {
+      "x-title": { "vi": "Quà mừng", "ja": "ご祝儀" },
+      "type": "object",
+      "required": ["enabled"],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "x-title": { "vi": "Hiện tài khoản nhận quà mừng", "ja": "振込先を表示" }, "type": "boolean" },
+        "declined": { "x-title": { "vi": "Miễn nhận quà mừng", "ja": "ご祝儀辞退" }, "type": "boolean", "default": false, "description": "Shows the template's declined-gifts wording." },
+        "note": { "x-title": { "vi": "Lời nhắn kèm", "ja": "案内文" }, "type": "string", "x-widget": "multiline" },
+        "accounts": {
+          "x-title": { "vi": "Tài khoản", "ja": "口座" },
+          "type": "array",
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/account" }
+        },
+        "qr": { "x-source": "app", "type": "string", "description": "Per-guest VietQR (EMVCo) payload whose transfer note carries guest.code; \"\" when there is none. Set at print render time, never by the couple." }
+      }
+    },
+    "countdown": {
+      "x-title": { "vi": "Đếm ngược", "ja": "カウントダウン" },
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "enabled": { "x-title": { "vi": "Hiện số ngày còn lại", "ja": "残り日数を表示" }, "type": "boolean" } }
+    },
+    "music": {
+      "x-title": { "vi": "Nhạc nền", "ja": "BGM" },
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "src": { "x-title": { "vi": "Đường dẫn file nhạc", "ja": "音声ファイルURL" }, "type": "string", "description": "Empty hides the music button. Starts on the guest's open tap, never on load." } }
+    },
+
+    "events": {
+      "x-source": "app",
+      "description": "From wedding_events, sorted, display strings formatted in the wedding's locale and timezone.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/event" }
+    },
+    "guest": {
+      "x-source": "app",
+      "description": "Present only on the personalised /g/<token> page.",
+      "type": "object",
+      "required": ["name", "greeting"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "greeting": { "type": "string", "description": "Composed from honorific + display name, or greeting_override." },
+        "partyCap": { "type": "integer", "minimum": 1 },
+        "code": { "type": "string", "description": "Human-typeable invitation code, printed on the card and carried in the gift transfer note." },
+        "qr": { "type": "string", "description": "Absolute personal-link URL (https://<host>/g/<token>), encoded by data-qr on print templates." }
+      }
+    },
+    "rsvp": {
+      "x-source": "app",
+      "type": "object",
+      "required": ["enabled"],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "askAddress": { "type": "boolean", "description": "Wedding setting; shows furigana, postal code and address fields (default true on jp weddings)." },
+        "deadline": { "type": ["string", "null"], "format": "date" },
+        "deadlineLabel": { "type": ["string", "null"] },
+        "closed": { "type": "boolean" },
+        "submitted": { "type": "boolean" },
+        "status": { "enum": ["ok", "closed", "invalid", null] },
+        "statusMessage": { "type": ["string", "null"] }
+      }
+    },
+    "ui": {
+      "x-source": "app",
+      "description": "Form chrome in the guest's locale.",
+      "type": "object",
+      "required": ["rsvp"],
+      "additionalProperties": false,
+      "properties": {
+        "rsvp": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["title", "attending", "attendingYes", "attendingNo", "events", "adults", "children", "dietary", "message", "contact", "furigana", "postalCode", "address", "submit", "thanks", "closed", "invalid", "networkError", "deadline"],
+          "properties": {
+            "title": { "type": "string" },
+            "attending": { "type": "string" },
+            "attendingYes": { "type": "string" },
+            "attendingNo": { "type": "string" },
+            "events": { "type": "string" },
+            "adults": { "type": "string" },
+            "children": { "type": "string" },
+            "dietary": { "type": "string" },
+            "message": { "type": "string" },
+            "contact": { "type": "string" },
+            "furigana": { "type": "string" },
+            "postalCode": { "type": "string" },
+            "address": { "type": "string" },
+            "submit": { "type": "string" },
+            "thanks": { "type": "string" },
+            "closed": { "type": "string" },
+            "invalid": { "type": "string" },
+            "networkError": { "type": "string" },
+            "deadline": { "type": "string" }
+          }
+        },
+        "print": {
+          "description": "Print-card chrome in the invitation's own locale (content.locale). Present only when rendering print.html.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "inviteQr", "giftQr", "giftQrNote"],
+          "properties": {
+            "code": { "type": "string", "description": "Label before guest.code." },
+            "inviteQr": { "type": "string", "description": "Caption under the personal-link QR." },
+            "giftQr": { "type": "string", "description": "Caption under the gift QR." },
+            "giftQrNote": { "type": "string", "description": "Small print: the transfer note already carries the code." }
+          }
+        }
+      }
+    }
+  },
+
+  "$defs": {
+    "image": {
+      "description": "Uploaded file ({ fileId } → /api/public/files/<id>) or a URL/relative path that passes the URL allowlist.",
+      "x-widget": "image",
+      "oneOf": [
+        { "type": "string" },
+        { "type": "object", "required": ["fileId"], "additionalProperties": false, "properties": { "fileId": { "type": "string" } } }
+      ]
+    },
+    "person": {
+      "type": "object",
+      "required": ["name", "fullName"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "x-title": { "vi": "Tên gọi", "ja": "表示名" }, "type": "string", "description": "Short display name, e.g. \"Minh Khoa\" / 健太." },
+        "fullName": { "x-title": { "vi": "Họ và tên", "ja": "氏名" }, "type": "string" },
+        "reading": { "x-title": { "vi": "Cách đọc", "ja": "ふりがな" }, "type": "string", "description": "Furigana for JP; ignored by VN templates." },
+        "role": { "x-title": { "vi": "Thứ bậc trong nhà", "ja": "続柄" }, "type": "string", "description": "e.g. \"Trưởng nam\", \"Thứ nữ\" / 長男, 長女." }
+      }
+    },
+    "family": {
+      "type": "object",
+      "x-title": { "vi": "Gia đình", "ja": "家" },
+      "required": ["side", "label", "members"],
+      "additionalProperties": false,
+      "properties": {
+        "side": { "x-title": { "vi": "Bên", "ja": "側" }, "enum": ["groom", "bride", "both"] },
+        "label": { "x-title": { "vi": "Tên hiển thị", "ja": "表示名" }, "type": "string", "description": "e.g. \"Nhà trai\" / 新郎側." },
+        "members": {
+          "x-title": { "vi": "Thành viên", "ja": "家族" },
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "x-title": { "vi": "Người", "ja": "人物" },
+            "required": ["prefix", "name"],
+            "additionalProperties": false,
+            "properties": {
+              "prefix": { "x-title": { "vi": "Danh xưng", "ja": "続柄" }, "type": "string", "description": "e.g. \"Ông\", \"Bà\" / 父, 母." },
+              "name": { "x-title": { "vi": "Họ tên", "ja": "氏名" }, "type": "string" },
+              "reading": { "x-title": { "vi": "Cách đọc", "ja": "ふりがな" }, "type": "string" },
+              "deceased": { "x-title": { "vi": "Đã khuất", "ja": "故人" }, "type": "boolean", "default": false }
+            }
+          }
+        },
+        "address": { "x-title": { "vi": "Địa chỉ", "ja": "住所" }, "type": "string", "x-widget": "multiline" }
+      }
+    },
+    "account": {
+      "type": "object",
+      "x-title": { "vi": "Tài khoản", "ja": "口座" },
+      "required": ["label", "bankName", "accountNumber", "accountName"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "x-title": { "vi": "Của ai", "ja": "名義の説明" }, "type": "string" },
+        "bankName": { "x-title": { "vi": "Ngân hàng", "ja": "銀行名" }, "type": "string" },
+        "accountNumber": { "x-title": { "vi": "Số tài khoản", "ja": "口座番号" }, "type": "string", "maxLength": 40 },
+        "accountName": { "x-title": { "vi": "Chủ tài khoản", "ja": "口座名義" }, "type": "string" },
+        "qr": { "x-title": { "vi": "Ảnh mã QR", "ja": "QRコード画像" }, "$ref": "#/$defs/image" },
+        "bankBin": { "x-title": { "vi": "Mã BIN ngân hàng (NAPAS)", "ja": "銀行BIN（NAPAS）" }, "type": "string", "pattern": "^[0-9]{6}$", "description": "NAPAS bank BIN used to build the per-guest VietQR; templates do not render it." },
+        "side": { "x-title": { "vi": "Bên", "ja": "側" }, "enum": ["groom", "bride", "both"], "description": "Whose account this is; picks the account for a guest's gift QR." }
+      }
+    },
+    "eventDisplay": {
+      "type": "object",
+      "required": ["day", "month", "year", "weekday", "date", "time", "doorsTime", "startLabel"],
+      "additionalProperties": false,
+      "properties": {
+        "day": { "type": "string" },
+        "month": { "type": "string" },
+        "year": { "type": "string" },
+        "weekday": { "type": "string" },
+        "date": { "type": "string" },
+        "dd": { "type": "string", "pattern": "^[0-9]{2}$", "description": "Optional, from the app: two-digit day of the event date in the event's timezone (\"09\"). Templates fall back to date when absent." },
+        "mm": { "type": "string", "pattern": "^[0-9]{2}$", "description": "Optional, from the app: two-digit month of the event date in the event's timezone (\"04\"). Templates fall back to date when absent." },
+        "time": { "type": "string" },
+        "doorsTime": { "type": "string", "description": "\"\" when doorsAt is null." },
+        "startLabel": { "type": "string", "description": "Localized start label from kind, in the wedding display locale: jp_kyoshiki 開式, jp_hiroen 開宴, jp_nijikai/other 開始; VN \"Khai tiệc\" with doorsAt, else \"Vào lúc\"." }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": ["id", "kind", "kindLabel", "title", "startsAt", "doorsAt", "venueName", "address", "rsvpEnabled", "display", "lunar", "rokuyo"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "enum": ["vn_an_hoi", "vn_vu_quy", "vn_thanh_hon", "vn_tiec_cuoi", "jp_kyoshiki", "jp_hiroen", "jp_nijikai", "other"] },
+        "kindLabel": { "type": "string" },
+        "title": { "type": "string" },
+        "startsAt": { "type": "string", "format": "date-time" },
+        "doorsAt": { "type": ["string", "null"], "format": "date-time" },
+        "venueName": { "type": "string" },
+        "address": { "type": "string" },
+        "mapUrl": { "type": "string" },
+        "notes": { "type": "string" },
+        "rsvpEnabled": { "type": "boolean" },
+        "display": { "$ref": "#/$defs/eventDisplay" },
+        "alt": {
+          "x-source": "app",
+          "description": "Same event in the wedding's secondary locale (meta.secondaryLocale); null when the template or wedding has none. Used by bilingual print copy.",
+          "type": ["object", "null"],
+          "required": ["locale", "kindLabel", "display"],
+          "additionalProperties": false,
+          "properties": {
+            "locale": { "enum": ["vi", "ja"] },
+            "kindLabel": { "type": "string" },
+            "display": { "$ref": "#/$defs/eventDisplay" }
+          }
+        },
+        "lunar": {
+          "description": "VN only.",
+          "type": ["object", "null"],
+          "required": ["day", "month", "yearName", "leap", "label"],
+          "additionalProperties": false,
+          "properties": {
+            "day": { "type": "string" },
+            "month": { "type": "string" },
+            "yearName": { "type": "string" },
+            "leap": { "type": "boolean" },
+            "label": { "type": "string" }
+          }
+        },
+        "rokuyo": { "description": "JP only.", "type": ["string", "null"] }
+      }
+    }
+  }
+}

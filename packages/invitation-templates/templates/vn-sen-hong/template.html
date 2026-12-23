@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="vi" data-template="vn-sen-hong">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-field="share.title">Hữu Phước và Bảo Ngọc báo hỷ</title>
+  <meta name="description" data-field-content="share.description" content="">
+  <meta property="og:type" content="website">
+  <meta property="og:title" data-field-content="share.title" content="">
+  <meta property="og:description" data-field-content="share.description" content="">
+  <meta property="og:image" data-field-content="share.image" content="">
+  <meta name="theme-color" content="#F8E5E8">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="invite.js" defer></script>
+</head>
+<body>
+
+<section class="cover" id="cover" aria-label="Thiệp mời">
+  <div class="envelope" aria-hidden="true">
+    <div class="env-back"></div>
+    <div class="env-card">
+      <p class="env-card-names"><span data-field="couple.groom.name">Hữu Phước</span> &amp; <span data-field="couple.bride.name">Bảo Ngọc</span></p>
+    </div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <svg class="env-seal" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="#c4a062"/>
+      <circle cx="50" cy="50" r="38" fill="none" stroke="#f3e3c4" stroke-width="2"/>
+      <g fill="#f8e5e8"><path d="M50 72C40 62 38 48 50 30 62 48 60 62 50 72Z"/><path d="M50 72C36 70 26 60 26 44 40 48 48 58 50 72Z"/><path d="M50 72C64 70 74 60 74 44 60 48 52 58 50 72Z"/></g>
+    </svg>
+  </div>
+  <div class="cover-text">
+    <p class="cover-to" data-if="guest.greeting" data-field="guest.greeting">Kính mời anh Huy và gia đình</p>
+    <p class="cover-to" data-if="!guest.greeting" data-field="labels.greetingFallback">Trân trọng kính mời quý khách</p>
+    <a class="cover-open" href="#thiep" data-field="labels.openCard">Mở thiệp</a>
+  </div>
+</section>
+
+<main class="card" id="thiep" tabindex="-1">
+
+  <section class="announce">
+    <svg class="lotus-line" viewBox="0 0 240 60" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M120 54C108 42 106 26 120 8 134 26 132 42 120 54Z"/>
+        <path d="M120 54C102 52 90 40 90 24 106 28 116 40 120 54Z"/>
+        <path d="M120 54C138 52 150 40 150 24 134 28 124 40 120 54Z"/>
+        <path d="M2 54h100M138 54h100"/>
+      </g>
+    </svg>
+    <p class="lead" data-field="labels.announceLead">Trân trọng báo tin Lễ Thành Hôn của con chúng tôi</p>
+    <div class="couple">
+      <div class="person">
+        <p class="person-name" data-field="couple.groom.name">Hữu Phước</p>
+        <p class="person-full" data-field="couple.groom.fullName">Nguyễn Hữu Phước</p>
+        <p class="person-role" data-if="couple.groom.role" data-field="couple.groom.role">Trưởng nam</p>
+      </div>
+      <p class="couple-amp" aria-hidden="true">&amp;</p>
+      <div class="person">
+        <p class="person-name" data-field="couple.bride.name">Bảo Ngọc</p>
+        <p class="person-full" data-field="couple.bride.fullName">Tôn Nữ Bảo Ngọc</p>
+        <p class="person-role" data-if="couple.bride.role" data-field="couple.bride.role">Út nữ</p>
+      </div>
+    </div>
+    <div class="families" data-repeat="families">
+      <div class="family" data-repeat-item>
+        <h2 data-field="@.label">Nhà trai</h2>
+        <ul data-repeat="@.members">
+          <li data-repeat-item><span data-field="@.prefix">Ông</span> <span data-field="@.name">Nguyễn Hữu Lộc</span><span class="deceased" data-if="@.deceased"> <span data-field="labels.deceased">(đã khuất)</span></span></li>
+        </ul>
+        <p class="family-address" data-field="@.address">Phường Kim Long, TP Huế</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="events" aria-labelledby="events-title">
+    <p class="invite-line" id="events-title">
+      <span class="invite-guest" data-if="guest.greeting" data-field="guest.greeting">Kính mời anh Huy và gia đình</span>
+      <span class="invite-guest" data-if="!guest.greeting" data-field="labels.greetingFallback">Trân trọng kính mời quý khách</span>
+      <span class="invite-rest" data-field="labels.inviteRest">đến dự buổi lễ và chung vui cùng gia đình chúng tôi</span>
+    </p>
+    <div class="tickets" data-repeat="events">
+      <article class="ticket" data-repeat-item>
+        <div class="ticket-stub">
+          <p class="stub-month" data-field="@.display.month">Tháng 5</p>
+          <time class="stub-day" data-field="@.display.day" data-field-datetime="@.startsAt" datetime="2027-05-22T08:00:00+07:00">22</time>
+          <p class="stub-weekday" data-field="@.display.weekday">Thứ Bảy</p>
+          <p class="stub-lunar" data-if="@.lunar"><span data-field="@.lunar.day">17</span>/<span data-field="@.lunar.month">4</span> <span data-field="labels.lunarShort">âm lịch</span></p>
+        </div>
+        <div class="ticket-main">
+          <h3 data-field="@.title">Lễ Vu Quy</h3>
+          <p class="ticket-times">
+            <span data-if="@.doorsAt"><span data-field="labels.doorsOpen">Đón khách</span> <time data-field="@.display.doorsTime" data-field-datetime="@.doorsAt"></time></span>
+            <span><span data-field="@.display.startLabel">Vào lúc</span> <time data-field="@.display.time" data-field-datetime="@.startsAt">08:00</time></span>
+          </p>
+          <p class="ticket-venue" data-field="@.venueName">Tư gia nhà gái</p>
+          <p class="ticket-address" data-field="@.address">Phường Vĩ Dạ, TP Huế</p>
+          <p class="ticket-note" data-if="@.notes" data-field="@.notes"></p>
+          <p class="ticket-actions">
+            <a data-if="@.mapUrl" data-field-href="@.mapUrl" href="#" target="_blank" rel="noopener" data-field="labels.directions">Chỉ đường</a>
+            <a href="#" hidden data-ics data-field="labels.addToCalendar">Lưu vào lịch</a>
+          </p>
+        </div>
+      </article>
+    </div>
+    <p class="countdown" data-if="countdown.enabled" hidden><span data-field="labels.countdownBefore">Còn</span> <strong class="countdown-days">0</strong> <span data-field="labels.countdownAfter">ngày nữa là đến ngày vui</span></p>
+  </section>
+
+  <section class="message" data-if="message.body" aria-labelledby="message-title">
+    <h2 id="message-title" data-field="message.title">Lời cảm ơn</h2>
+    <p class="message-body" data-field="message.body">Cảm ơn mọi người đã thương chúng con.</p>
+  </section>
+
+  <section class="gallery" data-if="gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title" data-field="labels.galleryTitle">Album</h2>
+    <div class="gallery-grid" data-repeat="gallery">
+      <figure data-repeat-item>
+        <img data-field-src="@.image" data-field-alt="@.alt" src="assets/sample/ho-sen.jpg" alt="" loading="lazy" width="600" height="800">
+        <figcaption data-if="@.caption" data-field="@.caption">Hồ sen Tịnh Tâm</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="rsvp" data-if="rsvp.enabled" id="rsvp" aria-labelledby="rsvp-title">
+    <h2 id="rsvp-title" data-field="ui.rsvp.title">Xác nhận tham dự</h2>
+    <p class="rsvp-deadline" data-if="rsvp.deadline"><span data-field="ui.rsvp.deadline">Mong nhận được hồi âm trước ngày</span> <time data-field="rsvp.deadlineLabel" data-field-datetime="rsvp.deadline">10/05/2027</time></p>
+    <p class="rsvp-public" data-if="!guest" data-field="labels.rsvpNeedsLink">Gia đình sẽ gửi đường dẫn xác nhận riêng cho từng khách mời.</p>
+    <p class="rsvp-closed" data-if="rsvp.closed" data-field="ui.rsvp.closed">Đã hết hạn xác nhận tham dự.</p>
+    <p class="rsvp-result" data-if="rsvp.statusMessage" data-field="rsvp.statusMessage" role="status"></p>
+    <form class="rsvp-form" data-if="guest" data-action="rsvp" method="post" action="">
+      <div data-if="!rsvp.closed">
+        <fieldset class="field pills">
+          <legend data-field="ui.rsvp.attending">Anh chị sẽ đến chứ?</legend>
+          <label><input type="radio" name="attending" value="yes" required checked><span data-field="ui.rsvp.attendingYes">Tôi sẽ đến</span></label>
+          <label><input type="radio" name="attending" value="no"><span data-field="ui.rsvp.attendingNo">Rất tiếc, tôi không đến được</span></label>
+        </fieldset>
+        <div class="rsvp-details">
+          <fieldset class="field choice">
+            <legend data-field="ui.rsvp.events">Anh chị dự phần nào?</legend>
+            <div data-repeat="events">
+              <label data-repeat-item data-if="@.rsvpEnabled"><input type="checkbox" name="events" data-field-value="@.id" value="vu-quy" checked> <span data-field="@.title">Lễ Vu Quy</span></label>
+            </div>
+          </fieldset>
+          <div class="field-row">
+            <label class="field"><span data-field="ui.rsvp.adults">Người lớn</span><input type="number" name="adults" min="1" max="10" value="1" inputmode="numeric" data-field-max="guest.partyCap"></label>
+            <label class="field"><span data-field="ui.rsvp.children">Trẻ em</span><input type="number" name="children" min="0" max="10" value="0" inputmode="numeric"></label>
+          </div>
+          <label class="field"><span data-field="ui.rsvp.dietary">Ăn chay hoặc kiêng món gì không?</span><input type="text" name="dietary" maxlength="200"></label>
+        </div>
+        <div class="rsvp-address" data-if="rsvp.askAddress">
+          <label class="field"><span data-field="ui.rsvp.furigana">Cách đọc tên</span><input type="text" name="furigana" maxlength="100"></label>
+          <label class="field"><span data-field="ui.rsvp.postalCode">Mã bưu chính</span><input type="text" name="postalCode" autocomplete="postal-code" maxlength="8"></label>
+          <label class="field"><span data-field="ui.rsvp.address">Địa chỉ</span><input type="text" name="address" autocomplete="street-address" maxlength="200"></label>
+        </div>
+        <label class="field"><span data-field="ui.rsvp.message">Lời nhắn cho cô dâu chú rể</span><textarea name="message" rows="3" maxlength="500"></textarea></label>
+        <label class="field"><span data-field="ui.rsvp.contact">Số điện thoại (không bắt buộc)</span><input type="tel" name="contact" autocomplete="tel" maxlength="40"></label>
+        <button type="submit" class="btn" data-field="ui.rsvp.submit">Gửi xác nhận</button>
+        <p class="rsvp-status" role="status" aria-live="polite"></p>
+        <div class="rsvp-strings" hidden><span data-key="thanks" data-field="ui.rsvp.thanks">Cảm ơn anh chị.</span><span data-key="networkError" data-field="ui.rsvp.networkError">Chưa gửi được.</span></div>
+      </div>
+    </form>
+  </section>
+
+  <section class="gift" data-if="gift.enabled" aria-labelledby="gift-title">
+    <h2 id="gift-title" data-field="labels.giftTitle">Hộp mừng cưới</h2>
+    <p class="gift-note" data-if="gift.note" data-field="gift.note">Lời chúc của anh chị là món quà quý nhất với chúng tôi.</p>
+    <div class="gift-accounts" data-repeat="gift.accounts">
+      <div class="account" data-repeat-item>
+        <p class="account-label" data-field="@.label">Chú rể Hữu Phước</p>
+        <img class="account-qr" data-if="@.qr" data-field-src="@.qr" data-field-alt="labels.qrAlt" src="assets/sample/qr-mau.svg" alt="" width="200" height="200" loading="lazy">
+        <p class="account-bank" data-field="@.bankName">Ngân hàng Sen Việt</p>
+        <p class="account-number"><span class="account-number-value" data-field="@.accountNumber">0123 4567 890</span> <button type="button" class="copy" data-copy data-done="Đã chép" data-field="labels.copyNumber">Chép số</button></p>
+        <p class="account-holder" data-field="@.accountName">NGUYEN HUU PHUOC</p>
+      </div>
+    </div>
+  </section>
+  <p class="gift-declined" data-if="gift.declined" data-field="labels.giftDeclined">Gia đình xin phép được miễn nhận quà mừng.</p>
+
+  <footer class="closing">
+    <p class="closing-line" data-field="labels.closing">Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi.</p>
+    <p class="closing-names"><span data-field="couple.groom.name">Hữu Phước</span> <span class="amp" aria-hidden="true">&amp;</span> <span data-field="couple.bride.name">Bảo Ngọc</span></p>
+  </footer>
+</main>
+
+<div class="music" data-if="music.src">
+  <audio data-field-src="music.src" preload="none" loop></audio>
+  <button type="button" class="music-toggle" aria-pressed="false" data-on="Tắt nhạc" data-field="labels.musicOn">Bật nhạc</button>
+</div>
+
+</body>
+</html>

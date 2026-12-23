@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><link rel="stylesheet" href="print.css"></head>
+<body>
+<section class="sheet sheet-outside">
+  <h1 data-field="couple.groom.name"></h1>
+  <p class="greeting" data-field="guest.greeting"></p>
+  <form data-action="rsvp" method="post"><button>x</button></form>
+</section>
+<section class="sheet sheet-inside">
+  <p class="code"><span data-field="ui.print.code"></span> <b data-field="guest.code"></b></p>
+  <div class="invite-qr" data-qr="guest.qr"></div>
+  <div class="gift" data-if="gift.qr"><div class="gift-qr" data-qr="gift.qr"></div><p data-field="ui.print.giftQr"></p></div>
+</section>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "id": "vn-print",
+  "family": "vn",
+  "name": { "vi": "Thử in", "ja": "印刷テスト" },
+  "locales": ["vi"],
+  "preview": { "desktop": "assets/share.jpg" },
+  "entry": "template.html",
+  "print": { "entry": "print.html", "formats": ["a5", "a6"] },
+  "version": "0.0.0"
+}

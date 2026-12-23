@@ -1,0 +1,75 @@
+{
+  "layout": {
+    "title": "プラットフォーム",
+    "backToApp": "← アプリに戻る",
+    "tabs": {
+      "tenants": "ワークスペース",
+      "users": "ユーザー",
+      "ops": "運用"
+    }
+  },
+  "actions": {
+    "mailFailed": "メールを送信できませんでした。リンクを手動でお送りください。",
+    "mailNotConfigured": "メール送信が設定されていません。リンクを手動でお送りください。",
+    "tenantRenamed": "ワークスペース名を変更しました。",
+    "userBanned": "アカウントをロックしました。",
+    "userUnbanned": "アカウントのロックを解除しました。"
+  },
+  "forms": {
+    "createTenant": {
+      "name": "ワークスペース名",
+      "slug": "識別子（slug）",
+      "slugPlaceholder": "workspace-example",
+      "timezone": "タイムゾーン",
+      "adminEmail": "最初の管理者のメールアドレス",
+      "submit": "ワークスペースを作成",
+      "submitting": "作成中...",
+      "created": "ワークスペースを作成しました。",
+      "linkHint": "このリンクは一度しか表示されず、7日後に無効になります。今すぐコピーしてください。",
+      "copied": "コピーしました",
+      "copy": "コピー"
+    },
+    "reinvite": {
+      "language": "メールの言語",
+      "languageVi": "ベトナム語",
+      "languageJa": "日本語",
+      "submit": "管理者への招待を再送",
+      "submitting": "送信中...",
+      "confirm": "新しいリンクを発行しますか？以前のリンクは無効になります。",
+      "issued": "{email} 宛ての新しい招待リンクを発行しました。以前のリンクは無効です。"
+    },
+    "rename": {
+      "name": "ワークスペース名",
+      "submit": "名前を変更",
+      "submitting": "保存中..."
+    },
+    "ban": {
+      "confirmUnban": "このアカウントのロックを解除しますか？",
+      "confirmBan": "このアカウントをロックしますか？すべてのログインセッションが無効になります。",
+      "reasonPlaceholder": "理由（必須）",
+      "reason": "理由",
+      "unban": "ロック解除",
+      "ban": "アカウントをロック",
+      "submitting": "処理中..."
+    }
+  },
+  "tenants": {
+    "title": "ワークスペース（{count}）",
+    "create": "ワークスペースを作成",
+    "created": "作成日",
+    "members": "メンバー {count} 名"
+  },
+  "tenantsNew": {
+    "title": "ワークスペースを作成"
+  },
+  "users": {
+    "title": "ユーザー",
+    "searchByEmail": "メールアドレスで検索",
+    "search": "検索",
+    "noResults": "該当する結果がありません。",
+    "platformAdmin": "（プラットフォーム管理者）",
+    "banned": "（ロック中）",
+    "noMemberships": "どのワークスペースにも所属していません。",
+    "membershipDisabled": "（ロック中）"
+  }
+}

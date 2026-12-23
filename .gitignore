@@ -1,0 +1,19 @@
+node_modules/
+dist/
+build/
+coverage/
+*.log
+.env
+.env.local
+.DS_Store
+*.backup
+
+.next/
+.turbo/
+/data/
+# Runtime data của app (DATA_DIR — file uploads), không commit.
+apps/*/data/
+# Template assets copied at build/dev time from packages/invitation-templates/templates (fonts live in git once).
+/apps/web/public/t/
+*.tsbuildinfo
+

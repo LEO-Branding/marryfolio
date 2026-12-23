@@ -1,0 +1,209 @@
+{
+  "title": "Quà mừng",
+  "accountsHint": "Tài khoản nhận mừng và mã QR: cài ở trang <link>Đám cưới › Nội dung thiệp › Quà mừng › Tài khoản</link>.",
+  "back": "← Về quà mừng",
+  "add": "Thêm quà mừng",
+  "importStatement": "Nhập sao kê",
+  "reception": "Bàn tiếp tân",
+  "review": "Cần xem lại",
+  "exportMenu": "Xuất file",
+  "exportCsv": "Xuất CSV",
+  "exportXlsx": "Xuất Excel",
+  "exportLedger": "Sổ quà mừng (Excel)",
+  "created": "Đã thêm quà mừng.",
+  "saved": "Đã lưu quà mừng.",
+  "deleted": "Đã xoá quà mừng.",
+  "confirmDelete": "Xoá khoản quà mừng này?",
+  "delete": "Xoá",
+  "edit": "Sửa",
+  "empty": "Chưa có khoản quà mừng nào.",
+  "importedNote": "Khoản này nhập từ sao kê nên không sửa số tiền hay xoá được. Hãy bỏ qua hoặc huỷ cả lần nhập.",
+  "reopen": "Đưa lại vào hàng chờ duyệt",
+  "summary": {
+    "total": "Tổng quà mừng ({currency})",
+    "noTotal": "Chưa có khoản nào được xác nhận",
+    "invited": "Đã mời",
+    "rsvpYes": "Báo sẽ đến",
+    "attended": "Đã đến",
+    "gifted": "Đã mừng",
+    "unknownGiver": "Chưa rõ người mừng"
+  },
+  "tables": {
+    "bySide": "Theo bên",
+    "byGroup": "Theo nhóm",
+    "key": "Nhóm",
+    "totals": "Tổng tiền",
+    "noGroup": "Chưa có nhóm"
+  },
+  "filters": {
+    "status": "Trạng thái",
+    "all": "Tất cả",
+    "apply": "Lọc"
+  },
+  "status": {
+    "confirmed": "Đã xác nhận",
+    "needs_review": "Cần xem lại",
+    "ignored": "Đã bỏ qua"
+  },
+  "method": {
+    "cash": "Tiền mặt",
+    "transfer": "Chuyển khoản",
+    "other": "Khác"
+  },
+  "source": {
+    "manual": "Nhập tay",
+    "import": "Sao kê"
+  },
+  "columns": {
+    "date": "Ngày",
+    "guest": "Khách",
+    "payer": "Người gửi",
+    "amount": "Số tiền",
+    "method": "Hình thức",
+    "status": "Trạng thái",
+    "source": "Nguồn"
+  },
+  "form": {
+    "newHeading": "Thêm quà mừng",
+    "editHeading": "Sửa quà mừng",
+    "guest": "Khách mời",
+    "noGuest": "Không rõ khách",
+    "amount": "Số tiền",
+    "amountHint": "Ví dụ: 500.000",
+    "currency": "Loại tiền",
+    "method": "Hình thức",
+    "receivedOn": "Ngày nhận",
+    "side": "Bên",
+    "sideAuto": "Theo khách",
+    "payerName": "Tên người gửi",
+    "note": "Ghi chú",
+    "submitNew": "Thêm quà mừng",
+    "readOnly": "Chỉ xem: bạn không có quyền sửa quà mừng."
+  },
+  "errors": {
+    "imported": "Khoản nhập từ sao kê không xoá được. Hãy bỏ qua hoặc huỷ cả lần nhập.",
+    "alreadyImported": "Tệp sao kê này đã được nhập trước đó.",
+    "notInReview": "Khoản này không còn ở trạng thái cần xem lại. Hãy tải lại trang.",
+    "headerNotFound": "Không tìm thấy dòng tiêu đề của sao kê. Tệp cần có các cột ngày, số tiền và nội dung (xem danh sách tiêu đề được hỗ trợ).",
+    "notFound": "Không tìm thấy dữ liệu. Hãy tải lại trang."
+  },
+  "import": {
+    "title": "Nhập sao kê ngân hàng",
+    "intro": "Tải lên sao kê tài khoản nhận quà mừng (.xlsx hoặc .csv). Khoản có nội dung «MUNGCUOI '<'mã khách'>'» được xác nhận tự động; khoản chỉ ghi mã, ghi gần đúng mã hoặc khớp theo tên người chuyển sẽ được gợi ý trong hàng chờ xem lại.",
+    "xlsNote": "Chưa hỗ trợ tệp .xls (Excel 97). Nếu sao kê là tệp .xls, hãy lưu lại thành .xlsx hoặc .csv.",
+    "sideLabel": "Sao kê tài khoản của",
+    "sideGroom": "Nhà trai",
+    "sideBride": "Nhà gái",
+    "sideBoth": "Chung",
+    "fileLabel": "Tệp sao kê",
+    "chooseFile": "Vui lòng chọn tệp.",
+    "upload": "Tải lên và xem trước",
+    "uploading": "Đang tải lên...",
+    "headersTitle": "Tiêu đề cột được nhận diện",
+    "headersHint": "Dòng tiêu đề có thể nằm trong 30 dòng đầu. Không phân biệt hoa thường và dấu.",
+    "header": {
+      "date": "Ngày giao dịch",
+      "credit": "Tiền vào (ghi có)",
+      "debit": "Tiền ra (ghi nợ)",
+      "amount": "Số tiền",
+      "direction": "Chiều giao dịch (C/D, Nợ/Có)",
+      "note": "Nội dung",
+      "ref": "Số tham chiếu",
+      "payer": "Người chuyển"
+    },
+    "previewTitle": "Xem trước: {file}",
+    "unreadable": "Không đọc được tệp này. Hãy tải lên lại.",
+    "count": {
+      "matched": "Khớp mã",
+      "review": "Cần xem lại",
+      "duplicates": "Trùng, bỏ qua",
+      "skipped": "Không phải tiền vào",
+      "errors": "Dòng lỗi"
+    },
+    "errorsTitle": "Dòng không đọc được",
+    "errorLine": "Dòng {line}: {reason}",
+    "error": {
+      "bad_date": "ngày không hợp lệ",
+      "bad_amount": "số tiền không hợp lệ",
+      "bad_direction": "không xác định được tiền vào hay tiền ra (cột C/D)",
+      "empty_note": "nội dung trống"
+    },
+    "columns": {
+      "date": "Ngày",
+      "amount": "Số tiền",
+      "payer": "Người chuyển",
+      "note": "Nội dung",
+      "guest": "Khách",
+      "status": "Kết quả"
+    },
+    "rowStatus": {
+      "matched": "Khớp mã",
+      "review": "Cần xem lại",
+      "duplicate": "Trùng"
+    },
+    "shown": "Hiển thị {shown} trên {total} dòng.",
+    "willSkip": "{count} dòng sẽ bị bỏ qua (không phải tiền vào hoặc không đọc được); {duplicates} dòng trùng với lần nhập trước.",
+    "confirm": "Xác nhận nhập",
+    "importing": "Đang nhập...",
+    "history": "Các lần nhập",
+    "historyEmpty": "Chưa nhập sao kê nào.",
+    "batch": {
+      "file": "Tệp",
+      "date": "Ngày nhập",
+      "entries": "Số khoản",
+      "confirmed": "Đã xác nhận",
+      "review": "Cần xem lại"
+    },
+    "undo": "Hoàn tác",
+    "confirmUndo": "Hoàn tác cả lần nhập này? Mọi khoản của lần nhập, kể cả khoản đã xem lại, sẽ bị xoá.",
+    "undone": "Đã hoàn tác lần nhập."
+  },
+  "queue": {
+    "title": "Khoản cần xem lại",
+    "back": "← Về quà mừng",
+    "empty": "Không còn khoản nào cần xem lại.",
+    "bankNote": "Nội dung chuyển khoản",
+    "noNote": "(trống)",
+    "reason": {
+      "none": "Nội dung không có mã khách.",
+      "unknown_code": "Mã {code} không thuộc khách nào.",
+      "suggested": "Có thể là mã {code} (gõ sai hoặc dính liền).",
+      "ambiguous": "Nội dung có nhiều mã khách: {codes}.",
+      "code": "Mã {code} khớp, nhưng khoản này chưa được xác nhận."
+    },
+    "suggestion": "Xác nhận {guest}",
+    "suggestionByName": "Gợi ý theo tên người chuyển",
+    "suggestionByCode": "Theo mã trong nội dung",
+    "pick": "Chọn khách",
+    "assign": "Gán",
+    "unknownPayer": "Không rõ người gửi",
+    "ignore": "Bỏ qua",
+    "resolved": "Đã xử lý khoản này."
+  },
+  "desk": {
+    "title": "Bàn tiếp tân",
+    "event": "Sự kiện",
+    "noEvents": "Chưa có sự kiện nào.",
+    "code": "Mã khách",
+    "codeHint": "Nhập mã 5 ký tự trên thiệp",
+    "find": "Tìm",
+    "unknownCode": "Không tìm thấy mã",
+    "notFoundGuest": "Không tìm thấy khách này.",
+    "side": "Bên",
+    "group": "Nhóm",
+    "party": "Số người tối đa",
+    "rsvp": "Trả lời",
+    "attended": "Đã đến",
+    "notInvited": "Khách không được mời sự kiện này.",
+    "checkedIn": "Đã ghi nhận khách đến.",
+    "checkInCleared": "Đã bỏ ghi nhận khách đến.",
+    "envelope": "Phong bì",
+    "amount": "Số tiền",
+    "save": "Lưu phong bì",
+    "envelopeSaved": "Đã ghi nhận phong bì {amount}.",
+    "todayEnvelopes": "Phong bì hôm nay",
+    "noEnvelopes": "Chưa có phong bì nào hôm nay.",
+    "next": "Khách tiếp theo",
+    "needWedding": "Chưa tạo thiệp cưới."
+  }
+}

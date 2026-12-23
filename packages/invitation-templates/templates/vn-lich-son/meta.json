@@ -1,0 +1,14 @@
+{
+  "id": "vn-lich-son",
+  "family": "vn",
+  "name": { "vi": "Lịch Son", "ja": "リッチ・ソン（朱の暦）" },
+  "description": {
+    "vi": "Thiệp đỏ son truyền thống: cổng sơn mài mở ra, mỗi lễ là một tờ lịch bloc có ngày âm lịch.",
+    "ja": "朱漆の門が開く伝統的なベトナム式招待状。各式典を旧暦付きの日めくりカレンダーで表示。"
+  },
+  "locales": ["vi"],
+  "preview": { "desktop": "assets/share.jpg" },
+  "entry": "template.html",
+  "print": { "entry": "print.html", "formats": ["a5", "a6", "a5-fold"] },
+  "version": "0.1.0"
+}

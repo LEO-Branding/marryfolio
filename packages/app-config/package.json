@@ -1,0 +1,24 @@
+{
+  "name": "@app/app-config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@app/core": "workspace:^",
+    "@app/module-wedding": "workspace:^"
+  },
+  "devDependencies": {
+    "@app/shared": "workspace:^",
+    "@types/node": "^26.6.5",
+    "tsx": "^4.23.15",
+    "vitest": "^4.1.11"
+  }
+}

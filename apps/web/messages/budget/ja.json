@@ -1,0 +1,55 @@
+{
+  "title": "予算",
+  "intro": "見積・実費・支払済みを管理します（{currency}）。",
+  "empty": "予算の項目はまだありません。",
+  "seedDefaults": "サンプル項目を作成",
+  "seeded": "サンプル項目を作成しました。",
+  "addCategory": "項目を追加",
+  "categoryName": "項目名",
+  "addItem": "費用を追加",
+  "noItems": "費用はまだありません。",
+  "edit": "編集",
+  "delete": "削除",
+  "deleteConfirm": "この内容を予算から削除しますか？",
+  "save": "保存",
+  "saving": "保存中...",
+  "saved": "保存しました。",
+  "deleted": "削除しました。",
+  "exportCsv": "CSVをダウンロード",
+  "exportXlsx": "XLSXをダウンロード",
+  "cards": {
+    "estimate": "見積",
+    "actual": "実費",
+    "paid": "支払済",
+    "outstanding": "未払"
+  },
+  "bySide": "負担別",
+  "sides": {
+    "groom": "新郎側",
+    "bride": "新婦側",
+    "both": "両家"
+  },
+  "over": "見積超過",
+  "dueOn": "期日 {date}",
+  "amountHint": "金額を入力してください（例: 300,000）。実費が未定なら空欄のままにします。",
+  "fields": {
+    "title": "内容",
+    "vendor": "業者",
+    "estimateAmount": "見積",
+    "actualAmount": "実費",
+    "paidAmount": "支払済",
+    "dueDate": "支払期日",
+    "payerSide": "負担",
+    "notes": "備考",
+    "categoryId": "項目"
+  },
+  "errors": {
+    "check": "入力内容をご確認ください。",
+    "required": "この項目は必須です。",
+    "too_long": "内容が長すぎます。",
+    "invalid": "値が正しくありません。",
+    "taken": "この名前はすでに使われています。",
+    "not_empty": "この項目には費用が残っています。先に費用を削除してください。",
+    "seed_not_empty": "予算にはすでに項目があります。"
+  }
+}

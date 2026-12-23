@@ -1,0 +1,42 @@
+{
+  "title": "In thiệp mời",
+  "printLink": "In thiệp",
+  "printOne": "In thiệp cho khách này",
+  "back": "← Về danh sách khách mời",
+  "intro": "Mỗi thiệp in có mã thiệp của khách, mã QR mở thiệp online riêng của khách và mã QR mừng cưới (nếu có tài khoản ngân hàng hỗ trợ VietQR).",
+  "notPublished": "Thiệp chưa được đăng. Mã QR trên thiệp in chỉ mở được khi thiệp đang được đăng, nên hãy đăng thiệp trước khi in.",
+  "goToWedding": "Đến trang đám cưới",
+  "noPrintTemplate": "Mẫu thiệp đang dùng chưa có bản in. Các mẫu có bản in: {templates}.",
+  "noGuests": "Không có khách nào để in (khách đã thu hồi không được in).",
+  "format": {
+    "label": "Khổ giấy",
+    "a5": "A5 (148 × 210 mm)",
+    "a6": "A6 (105 × 148 mm)",
+    "a5-fold": "A5 gấp đôi (in trên A4 ngang)",
+    "lg2": "Thiệp gập LG2 (khổ mở 236 × 174 mm)",
+    "envelope": "Bao thư 125 × 185 mm (khuôn mở)"
+  },
+  "copy": {
+    "label": "Loại bản in",
+    "guest": "In cho từng khách",
+    "shared": "Bản in chung (offset)"
+  },
+  "bleed": "Gửi nhà in (thêm 3 mm lề cắt)",
+  "bleedDie": "Gửi nhà in (thêm 2 mm lề cắt theo khuôn)",
+  "sharedIntro": "Một bản chung cho mọi khách: không in tên, mã thiệp hay QR; tên khách viết tay vào dòng «Kính mời» và «Kính gửi».",
+  "offsetHint": "PDF dùng màu RGB: nhờ nhà in in thử một tờ để duyệt màu trước khi in hàng loạt.",
+  "sharedUnsupported": "Mẫu thiệp đang dùng không có bản in chung.",
+  "show": "Xem bản in",
+  "summary": "{cards} thiệp, chia thành {parts} phần.",
+  "withoutCode": "{count} khách chưa có mã thiệp: thiệp của họ sẽ để trống mã và không có QR mừng cưới.",
+  "part": "Phần {part}: khách {from}–{to}",
+  "print": "In / Lưu PDF",
+  "pdfHint": "Để có tệp PDF gửi nhà in: bấm «In / Lưu PDF», chọn máy in «Lưu dưới dạng PDF», lề «Không», bật «Đồ họa nền».",
+  "frameTitle": "Bản xem trước thiệp in",
+  "card": {
+    "code": "Mã thiệp",
+    "inviteQr": "Quét mã để xem thiệp, chỉ đường và xác nhận tham dự",
+    "giftQr": "Mừng cưới qua chuyển khoản",
+    "giftQrNote": "Nội dung chuyển khoản đã có sẵn mã thiệp"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "vn-sen-hong",
+  "family": "vn",
+  "name": { "vi": "Sen Hồng", "ja": "セン・ホン（蓮）" },
+  "description": {
+    "vi": "Thiệp pastel hồng sen kiểu Huế: phong bì có dấu sáp hoa sen mở ra, tên viết tay, mỗi lễ là một tấm vé có cuống ngày âm lịch.",
+    "ja": "蓮の封蝋付き封筒が開くパステル調のベトナム式招待状。手書き風の名前、旧暦付きチケット型の式案内。"
+  },
+  "locales": ["vi"],
+  "preview": { "desktop": "assets/share.jpg" },
+  "entry": "template.html",
+  "print": { "entry": "print.html", "formats": ["a5", "a6", "a5-fold"] },
+  "version": "0.1.0"
+}

@@ -1,0 +1,23 @@
+# Ở REPO ROOT vì build context là repo root.
+# QUAN TRỌNG: node_modules phải bị loại — COPY . . trong stage build không được
+# ghi đè node_modules đã pnpm install trong image (symlink pnpm của host sẽ hỏng).
+node_modules
+**/node_modules
+.next
+**/.next
+.git
+.turbo
+**/.turbo
+# Data runtime (DATA_DIR uploads): chỉ anchor ở root và apps/* — KHÔNG dùng **/data
+# để thư mục nguồn tương lai kiểu src/data/ không âm thầm biến mất khỏi context
+# (cùng logic anchor với /data/ trong .gitignore).
+data
+apps/*/data
+*.log
+**/*.log
+.env
+.env.*
+**/.env
+**/.env.*
+**/*.tsbuildinfo
+docs

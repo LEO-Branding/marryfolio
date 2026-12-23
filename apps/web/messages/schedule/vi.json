@@ -1,0 +1,50 @@
+{
+  "title": "Lịch trình ngày cưới",
+  "intro": "Lịch trình chi tiết trong ngày ({tz}). Gia đình và người phụ giúp có thể xem và in.",
+  "filterEvent": "Lễ",
+  "filter": "Lọc",
+  "filterSide": "Bên",
+  "allEvents": "Tất cả các lễ",
+  "allSides": "Tất cả các bên",
+  "noEvent": "Không gắn lễ",
+  "empty": "Chưa có mốc nào trong lịch trình.",
+  "add": "Thêm mốc",
+  "edit": "Sửa",
+  "delete": "Xoá",
+  "deleteConfirm": "Xoá mốc này khỏi lịch trình?",
+  "save": "Lưu",
+  "print": "In lịch trình",
+  "exportCsv": "Tải CSV",
+  "exportXlsx": "Tải XLSX",
+  "applyPreset": "Thêm mốc mẫu",
+  "presetDone": "Đã thêm các mốc mẫu.",
+  "saved": "Đã lưu mốc.",
+  "deleted": "Đã xoá mốc.",
+  "saving": "Đang lưu...",
+  "fields": {
+    "startsAt": "Bắt đầu",
+    "endsAt": "Kết thúc",
+    "eventId": "Lễ",
+    "title": "Việc",
+    "place": "Địa điểm",
+    "owners": "Phụ trách",
+    "side": "Bên",
+    "auspiciousNote": "Giờ đẹp",
+    "notes": "Ghi chú"
+  },
+  "sides": {
+    "groom": "Nhà trai",
+    "bride": "Nhà gái",
+    "both": "Chung"
+  },
+  "taian": "Đại an",
+  "readOnly": "Bạn chỉ có quyền xem lịch trình.",
+  "errors": {
+    "check": "Vui lòng kiểm tra lại các trường.",
+    "required": "Vui lòng nhập trường này.",
+    "too_long": "Nội dung quá dài.",
+    "invalid": "Giá trị không hợp lệ.",
+    "before_start": "Giờ kết thúc phải sau giờ bắt đầu.",
+    "not_empty": "Lễ này đã có mốc trong lịch trình."
+  }
+}

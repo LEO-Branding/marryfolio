@@ -1,0 +1,19 @@
+{
+  "title": "Xác nhận tham dự",
+  "exportCsv": "Xuất CSV",
+  "exportXlsx": "Xuất Excel",
+  "noEvents": "Chưa có lễ nào nhận xác nhận tham dự.",
+  "cards": {
+    "attending": "Sẽ đến",
+    "declined": "Không đến",
+    "pending": "Chưa trả lời",
+    "headcount": "Số người dự kiến (người lớn + trẻ em)"
+  },
+  "pendingHeading": "Khách chưa trả lời",
+  "pendingEmpty": "Tất cả khách đã trả lời.",
+  "pendingNote": "Không tính khách đã bị thu hồi đường dẫn.",
+  "columns": {
+    "guest": "Khách",
+    "events": "Chưa trả lời cho"
+  }
+}

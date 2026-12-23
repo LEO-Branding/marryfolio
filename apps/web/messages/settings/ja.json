@@ -1,0 +1,169 @@
+{
+  "roles": {
+    "admin": "管理者",
+    "member": "メンバー",
+    "viewer": "閲覧者"
+  },
+  "title": "設定",
+  "save": "保存",
+  "saving": "保存中...",
+  "general": {
+    "title": "基本情報",
+    "name": "ワークスペース名",
+    "timezone": "タイムゾーン",
+    "saved": "基本情報を保存しました。"
+  },
+  "moduleSaved": "設定を保存しました。",
+  "mailSettings": {
+    "title": "送信メール",
+    "fromName": "送信者名",
+    "replyTo": "返信先アドレス"
+  },
+  "staff": {
+    "title": "メンバー",
+    "disabled": "（無効）",
+    "invite": "メンバーを招待",
+    "roleChanged": "ロールを変更しました。",
+    "locked": "メンバーをロックしました。",
+    "unlocked": "メンバーのロックを解除しました。",
+    "changeRole": "ロールを変更",
+    "role": "ロール",
+    "lock": "ロック",
+    "unlock": "ロック解除",
+    "confirmLock": "ロックを確定",
+    "confirmUnlock": "ロック解除を確定",
+    "processing": "処理中...",
+    "cancel": "キャンセル",
+    "email": "メールアドレス",
+    "emailPlaceholder": "招待するメールアドレス",
+    "creating": "作成中...",
+    "createLink": "招待リンクを作成",
+    "linkOnce": "このリンクは一度しか表示されず、7日後に有効期限が切れます。今すぐコピーしてください。",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "mailFailed": "メールを送信できませんでした。リンクを手動でお送りください。",
+    "mailNotConfigured": "メール送信が設定されていません。リンクを手動でお送りください。"
+  },
+  "audit": {
+    "title": "操作ログ",
+    "action": "操作",
+    "all": "すべて",
+    "actor": "実行者",
+    "from": "開始日",
+    "to": "終了日",
+    "filter": "絞り込む",
+    "empty": "操作履歴はまだありません。",
+    "time": "日時",
+    "target": "対象",
+    "system": "システム",
+    "prev": "前のページ",
+    "next": "次のページ",
+    "events": {
+      "invite": {
+        "create": "招待の作成",
+        "accept": "招待の承諾"
+      },
+      "member": {
+        "role": "ロールの変更",
+        "disable": "メンバーの無効化",
+        "enable": "メンバーの再有効化"
+      },
+      "settings": {
+        "update": "設定の更新"
+      },
+      "tenant": {
+        "profile": "基本情報の更新",
+        "create": "ワークスペースの作成",
+        "rename": "ワークスペース名の変更",
+        "reinvite": "管理者への招待の再送"
+      },
+      "template": {
+        "save": "メールテンプレートの保存",
+        "reset": "メールテンプレートの初期化"
+      },
+      "user": {
+        "ban": "アカウントのロック",
+        "unban": "アカウントのロック解除"
+      },
+      "import": {
+        "commit": "データの取り込み"
+      },
+      "file": {
+        "delete": "ファイルの削除"
+      },
+      "wedding": {
+        "create": "結婚式の作成",
+        "settings": "結婚式の設定の更新",
+        "content": "招待状の内容の保存",
+        "template": "招待状テンプレートの選択",
+        "publish": "招待状の公開",
+        "unpublish": "招待状の公開停止"
+      },
+      "event": {
+        "create": "イベントの追加",
+        "update": "イベントの編集",
+        "delete": "イベントの削除"
+      },
+      "guest": {
+        "create": "ゲストの追加",
+        "update": "ゲストの編集",
+        "revoke": "ゲストのリンクの無効化",
+        "rotateToken": "ゲストの新しいリンクの発行"
+      },
+      "rsvp": {
+        "submit": "ゲストの出欠回答"
+      }
+    }
+  },
+  "mailTemplates": {
+    "title": "メールテンプレート",
+    "customized": "カスタマイズ済み",
+    "defaultInUse": "標準のテンプレートを使用中",
+    "systemTemplate": "システムテンプレートのため編集できません",
+    "edit": "編集",
+    "variables": "使用できる変数",
+    "preview": "プレビュー（保存済みの内容）",
+    "staleVariables": "テンプレートに存在しない変数が使われています。内容を修正するか、標準に戻してください。",
+    "saved": "メールテンプレートを保存しました。",
+    "resetDone": "標準のテンプレートに戻しました。",
+    "subject": "件名",
+    "body": "本文",
+    "reset": "標準に戻す",
+    "resetConfirm": "標準のテンプレートに戻しますか？編集した内容は削除されます。",
+    "localeNames": {
+      "vi": "Tiếng Việt",
+      "ja": "日本語"
+    }
+  },
+  "import": {
+    "title": "データの取り込み：{name}",
+    "backToOverview": "← 概要に戻る",
+    "toOverview": "概要に戻る",
+    "preview": "プレビュー",
+    "summary": "合計行数：{total}。有効：{valid}。エラー：{errors}。",
+    "rowError": "{row}行目：{messages}",
+    "onlyFirstErrors": "最初の{count}件のエラーのみ表示しています。",
+    "fixAndReupload": "エラーの行を修正して、もう一度アップロードしてください。エラーが残っている間は、どの行も取り込まれません。",
+    "fileLabel": "Excel（.xlsx）またはCSVファイル",
+    "chooseFile": "ファイルを選択してください。",
+    "uploading": "アップロード中...",
+    "uploadAndPreview": "アップロードしてプレビュー",
+    "importing": "取り込み中...",
+    "confirm": "取り込みを確定",
+    "done": "取り込みが完了しました：新規{created}行、更新{updated}行。",
+    "failure": {
+      "notFound": "ファイルが見つかりません。もう一度アップロードしてください。",
+      "tooManyRows": "ファイルのデータ行が{max}行を超えています。",
+      "tooManyColumns": "ファイルの列数が多すぎます（最大{max}列）。",
+      "missingColumns": "ファイルに次の列がありません：{columns}。",
+      "unsupported": "このファイル形式には対応していません。"
+    },
+    "issues": {
+      "required": "未入力です",
+      "tooShort": "短すぎます",
+      "tooLong": "長すぎます",
+      "wrongType": "データの形式が正しくありません",
+      "invalid": "値が正しくありません"
+    }
+  }
+}

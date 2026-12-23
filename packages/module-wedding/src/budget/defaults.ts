@@ -1,0 +1,31 @@
+/** Starter categories seeded per wedding default locale. */
+export const DEFAULT_BUDGET_CATEGORIES = {
+  vi: [
+    "Tiệc cưới",
+    "Trang trí & sân khấu",
+    "Trang phục (váy cưới, áo dài, vest)",
+    "Trang điểm",
+    "Ảnh & phim cưới",
+    "Tráp lễ ăn hỏi",
+    "Nhẫn & vàng cưới",
+    "MC & âm nhạc",
+    "Xe hoa",
+    "Thiệp mời",
+    "Quà cảm ơn",
+    "Khác",
+  ],
+  ja: [
+    "挙式",
+    "披露宴（料理・飲物）",
+    "衣装",
+    "ヘアメイク",
+    "写真・映像",
+    "会場装花",
+    "ペーパーアイテム",
+    "引出物・引菓子",
+    "結納・顔合わせ",
+    "指輪",
+    "二次会",
+    "その他",
+  ],
+} as const satisfies Record<"vi" | "ja", readonly string[]>;

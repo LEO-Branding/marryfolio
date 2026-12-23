@@ -1,0 +1,29 @@
+{
+  "name": "@app/jobs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/cli.ts",
+    "bundle": "esbuild src/cli.ts --bundle --platform=node --target=node22 --format=esm --external:@aws-sdk/client-s3 --outfile=dist/app-job.mjs --banner:js=\"import{createRequire}from'module';const require=createRequire(import.meta.url);\"",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@app/app-config": "workspace:^",
+    "@app/auth": "workspace:^",
+    "@app/core": "workspace:^",
+    "@app/db": "workspace:^",
+    "@app/mail": "workspace:^",
+    "@app/module-wedding": "workspace:^",
+    "@app/shared": "workspace:^",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "vitest": "^4.1.11"
+  }
+}

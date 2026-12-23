@@ -1,0 +1,17 @@
+{
+  "guest": {
+    "code": "K7M4Q",
+    "qr": "https://thiep.example/g/mau-minh-khoa-thu-ha"
+  },
+  "gift": {
+    "qr": "MẪU - VietQR mừng cưới - MUNGCUOI K7M4Q"
+  },
+  "ui": {
+    "print": {
+      "code": "Mã thiệp",
+      "inviteQr": "Quét mã để xem thiệp, chỉ đường và xác nhận tham dự",
+      "giftQr": "Mừng cưới qua chuyển khoản",
+      "giftQrNote": "Nội dung chuyển khoản đã có sẵn mã thiệp"
+    }
+  }
+}
