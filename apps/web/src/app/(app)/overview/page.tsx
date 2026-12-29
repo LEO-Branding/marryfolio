@@ -4,8 +4,9 @@ import { AlertCircle, HeartHandshake } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { eventLabel, formatDateLabel, getWedding, listEvents, rsvpSummary } from "@app/module-wedding";
 import { getBudget } from "@app/module-wedding/budget";
-import { giftSummary } from "@app/module-wedding/gifts";
+import { GIFTS_RECORDS, giftSummary } from "@app/module-wedding/gifts";
 import { listScheduleItems } from "@app/module-wedding/schedule";
+import { hasFeature } from "@app/core";
 import { todayIn } from "@app/shared/dates";
 import { Forbidden } from "@/components/forbidden";
 import { EmptyState } from "@/components/patterns/empty-state";
@@ -88,7 +89,10 @@ export default async function OverviewPage() {
   const focusEvent = focus ? events.find((e) => e.id === focus.eventId) : undefined;
   const upcoming = scheduleItems ? upcomingItems(scheduleItems, now) : [];
 
-  const attention = attentionItems({ reviewCount: gifts?.reviewCount ?? null, pending: focus?.pending ?? null }, can);
+  const giftRecords = gifts !== null && (await hasFeature(ctx, GIFTS_RECORDS));
+  const attention = attentionItems({ reviewCount: gifts?.reviewCount ?? null, pending: focus?.pending ?? null }, can, {
+    giftRecords,
+  });
   const answered = focus ? focus.attending + focus.declined : 0;
   const total = focus ? answered + focus.pending : 0;
   const budgetShare = budget && budget.totals.total.estimate > 0 ? Math.min(1, budget.totals.total.paid / budget.totals.total.estimate) : 0;

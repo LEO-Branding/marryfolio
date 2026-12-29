@@ -5,9 +5,11 @@ import {
   actorOf,
   assertCan,
   audit,
+  requireFeature,
   type DbOrTx,
   type TenantContext,
 } from "@app/core";
+import { GIFTS_RECORDS } from "../features.js";
 import { GUEST_SIDES, type GuestSide } from "../guests.js";
 import { isUuid, text, throwIfAny, type Issue } from "../input.js";
 import { requireWedding } from "../weddings.js";
@@ -129,6 +131,13 @@ function toView(r: ViewRow): GiftEntryView {
 
 export async function createGiftEntry(ctx: TenantContext, input: GiftInput): Promise<GiftEntry> {
   assertCan(ctx, GIFTS_WRITE);
+  await requireFeature(ctx, GIFTS_RECORDS);
+  return recordGiftEntry(ctx, input);
+}
+
+/** Without the plan check, for the demo seed, which also runs where the workspace has no plan. Not exported from the package. */
+export async function recordGiftEntry(ctx: TenantContext, input: GiftInput): Promise<GiftEntry> {
+  assertCan(ctx, GIFTS_WRITE);
   return ctx.db.transaction(async (tx) => {
     const wedding = await requireWedding(tx, ctx.tenantId);
     const issues: Issue[] = [];
@@ -166,6 +175,7 @@ export async function createGiftEntry(ctx: TenantContext, input: GiftInput): Pro
 
 export async function updateGiftEntry(ctx: TenantContext, id: string, input: GiftInput): Promise<GiftEntry> {
   assertCan(ctx, GIFTS_WRITE);
+  await requireFeature(ctx, GIFTS_RECORDS);
   if (!isUuid(id)) throw new NotFoundError("gift");
   return ctx.db.transaction(async (tx) => {
     const [current] = await tx

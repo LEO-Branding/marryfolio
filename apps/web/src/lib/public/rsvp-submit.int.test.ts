@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { closeTestDb, testDb } from "@app/core/test";
 import { eq, schema } from "@app/db";
-import { revokeGuest, unpublish } from "@app/module-wedding";
+import { RSVP_MAILS_PER_DAY, revokeGuest, unpublish } from "@app/module-wedding";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { messagesFor } from "@/lib/i18n";
 import { MAX_RSVP_BODY_BYTES, handleRsvpPost, rsvpRequest } from "./rsvp-submit";
@@ -252,6 +252,50 @@ describe("rsvpRequest (route body handling)", () => {
     const res = await rsvpRequest(db, req, guest.token, reqOpts);
     expect(res.status).toBe(429);
     expect(req.bodyUsed).toBe(false);
+  });
+});
+
+describe("on any deployment", () => {
+  it("counts an IPv6 /64 as one address", async () => {
+    const net = `2001:db8:${randomUUID().slice(0, 4)}:${randomUUID().slice(0, 4)}`;
+    const unknown = "B".repeat(43);
+    const send = (ip: string) => rsvpRequest(db, post(unknown, "x=1", ip), unknown, reqOpts).then((r) => r.status);
+    for (let i = 0; i < 30; i++) expect(await send(`${net}::${i + 1}`)).toBe(404);
+    expect(await send(`${net}::ffff`)).toBe(429);
+  });
+});
+
+describe("the admins' mail", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it.each([
+    ["1", 0, true],
+    ["", 1, false],
+  ])("with APP_PUBLIC_SIGNUP=%j queues %i at the daily limit", async (flag, queued, capped) => {
+    vi.stubEnv("APP_PUBLIC_SIGNUP", flag);
+    const { admin, guest } = await publishedWedding(db);
+    await db.insert(schema.emailOutbox).values(
+      Array.from({ length: RSVP_MAILS_PER_DAY }, () => ({
+        tenantId: admin.tenantId,
+        kind: "wedding.rsvpReceived",
+        dedupeKey: randomUUID(),
+        toAddress: "a@example.test",
+        fromHeader: "f",
+        replyTo: "r",
+        subject: "s",
+        bodyText: "b",
+      })),
+    );
+    const onMailCapped = vi.fn();
+    const res = await rsvpRequest(db, post(guest.token, "attending=no", randomUUID()), guest.token, {
+      ...reqOpts,
+      mailDomain: "mail.example.test",
+      onMailCapped,
+    });
+    expect(res.headers.get("location")).toBe(`/g/${guest.token}?rsvp=ok#rsvp`);
+    const rows = await db.select().from(schema.emailOutbox).where(eq(schema.emailOutbox.tenantId, admin.tenantId));
+    expect(rows).toHaveLength(RSVP_MAILS_PER_DAY + queued);
+    expect(onMailCapped.mock.calls).toEqual(capped ? [[admin.tenantId]] : []);
   });
 });
 

@@ -37,6 +37,20 @@ describe("validateModules", () => {
     expect(() => validateModules([twice])).toThrow(/duplicate feature id: tasks\.pin/);
     expect(() => validateModules([defineModule({ id: "tasks", actions: [], features: ["tasks.pin"] })])).not.toThrow();
   });
+  it("rejects a file purpose whose feature its module does not declare", () => {
+    const purpose = {
+      id: "tasks.doc",
+      feature: "tasks.pin",
+      maxBytes: 1,
+      mimes: ["image/png"],
+      writeAction: "tasks.write",
+      readAction: "tasks.write",
+    };
+    const mod = (features?: string[]) =>
+      defineModule({ id: "tasks", actions: ["tasks.write"], features, filePurposes: [purpose] });
+    expect(() => validateModules([mod()])).toThrow(/tasks\.doc.*tasks\.pin/);
+    expect(() => validateModules([mod(["tasks.pin"])])).not.toThrow();
+  });
   it("rejects a duplicate job name", () => {
     const a = defineModule({ id: "a", actions: [], jobs: [job("sync")] });
     const b = defineModule({ id: "b", actions: [], jobs: [job("sync")] });
@@ -146,6 +160,8 @@ describe("coreModule", () => {
     expect(coreModule.mailTemplates?.map((t) => [t.key, t.scope])).toEqual([
       ["core.invite", "tenant"],
       ["core.resetPassword", "platform"],
+      ["core.signup", "platform"],
+      ["core.signupExisting", "platform"],
     ]);
     const s = coreModule.settings!;
     expect(s.defaults).toEqual({ mailFromName: "", mailReplyTo: "" });

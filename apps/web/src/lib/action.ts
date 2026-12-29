@@ -11,9 +11,12 @@ import { errorMessage } from "@/lib/errors";
 import { messagesFor, translatorFor } from "@/lib/i18n";
 import { db, logger } from "@/lib/server";
 
+/** How a form colours `notice`; without one it reports success. */
+export type NoticeTone = "warning" | "destructive";
+
 export type ActionState =
   | null
-  | { ok: true; message?: string; notice?: string; headline?: string }
+  | { ok: true; message?: string; notice?: string; noticeTone?: NoticeTone; headline?: string }
   | {
       ok: false;
       error: string;
@@ -41,7 +44,10 @@ export function schemaFailure(error: z.ZodError, locale: Locale): ActionState {
 }
 
 /** `notice` rides along with the message for text that is not the result itself (e.g. "mail skipped"). */
-export type ActionSuccess = string | { message: string; notice?: string; headline?: string } | void;
+export type ActionSuccess =
+  | string
+  | { message: string; notice?: string; noticeTone?: NoticeTone; headline?: string }
+  | void;
 
 export type RunOptions = {
   /** Turns a domain ValidationError into the form's state (localized, full-path field keys) instead of the default. */

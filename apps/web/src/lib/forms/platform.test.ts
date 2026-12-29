@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { inviteLocaleForTimezone, tenantCreateSchema, tenantReinviteSchema, userBanSchema } from "./platform";
+import { inviteLocaleForTimezone, tenantCreateSchema, tenantReinviteSchema, tenantSuspendSchema, userBanSchema } from "./platform";
 
 describe("tenantReinviteSchema", () => {
   const tenantId = "0b6f1c1e-5a0e-4e0a-9d33-1c5f2f1b7a10";
@@ -45,5 +45,15 @@ describe("userBanSchema", () => {
   it("requires a non-blank reason", () => {
     expect(userBanSchema.safeParse({ userId: "u", reason: "   " }).success).toBe(false);
     expect(userBanSchema.safeParse({ userId: "u", reason: "spam" }).success).toBe(true);
+  });
+});
+
+describe("tenantSuspendSchema", () => {
+  const tenantId = "0b6f1c1e-5a0e-4e0a-9d33-1c5f2f1b7a10";
+  it("requires a workspace id and a reason of 1 to 500 characters", () => {
+    expect(tenantSuspendSchema.safeParse({ tenantId, reason: "spam" }).success).toBe(true);
+    expect(tenantSuspendSchema.safeParse({ tenantId, reason: "   " }).success).toBe(false);
+    expect(tenantSuspendSchema.safeParse({ tenantId, reason: "x".repeat(501) }).success).toBe(false);
+    expect(tenantSuspendSchema.safeParse({ tenantId: "nope", reason: "spam" }).success).toBe(false);
   });
 });

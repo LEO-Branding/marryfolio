@@ -10,6 +10,7 @@
   "exportCsv": "Xuất CSV",
   "exportXlsx": "Xuất Excel",
   "exportLedger": "Sổ quà mừng (Excel)",
+  "exportLedgerCsv": "Sổ quà mừng (CSV)",
   "created": "Đã thêm quà mừng.",
   "saved": "Đã lưu quà mừng.",
   "deleted": "Đã xoá quà mừng.",
@@ -18,6 +19,7 @@
   "edit": "Sửa",
   "empty": "Chưa có khoản quà mừng nào.",
   "importedNote": "Khoản này nhập từ sao kê nên không sửa số tiền hay xoá được. Hãy bỏ qua hoặc huỷ cả lần nhập.",
+  "importedNoteLocked": "Khoản này nhập từ sao kê nên không sửa số tiền hay xoá được. Muốn bỏ khoản này thì hãy hoàn tác cả lần nhập.",
   "reopen": "Đưa lại vào hàng chờ duyệt",
   "summary": {
     "total": "Tổng quà mừng ({currency})",

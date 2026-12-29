@@ -63,6 +63,21 @@ describe("createUserWithPassword", () => {
     expect(persisted?.role).toBe("user");
   });
 
+  it.each([
+    ["true when the caller proved the address", true],
+    ["false by default", undefined],
+  ])("stores emailVerified %s", async (_label, emailVerified) => {
+    const email = `verified${Date.now()}${Math.random().toString(36).slice(2)}@example.com`;
+    const { userId } = await createUserWithPassword(auth, {
+      email,
+      password: PASSWORD,
+      name: "V",
+      ...(emailVerified === undefined ? {} : { emailVerified }),
+    });
+    const persisted = await db.query.user.findFirst({ where: (u, { eq }) => eq(u.id, userId) });
+    expect(persisted?.emailVerified).toBe(emailVerified ?? false);
+  });
+
   it("wrong password cannot sign in", async () => {
     const email = `wrong${Date.now()}@example.com`;
     await createUserWithPassword(auth, { email, password: PASSWORD, name: "W" });

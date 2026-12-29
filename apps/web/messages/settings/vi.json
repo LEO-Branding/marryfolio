@@ -38,6 +38,11 @@
     "emailPlaceholder": "Email người được mời",
     "creating": "Đang tạo...",
     "createLink": "Tạo link mời",
+    "send": "Gửi lời mời",
+    "sending": "Đang gửi...",
+    "inviteMailFailed": "Không gửi được email mời tới {email}. Hãy kiểm tra lại địa chỉ rồi mời lại.",
+    "inviteSent": "Đã gửi lời mời đến {email}.",
+    "inviteMailQueued": "Lời mời đến {email} đã được tạo nhưng email chưa gửi đi, đang chờ gửi lại.",
     "linkOnce": "Link chỉ hiện một lần và hết hạn sau 7 ngày. Hãy sao chép ngay.",
     "copy": "Sao chép",
     "copied": "Đã sao chép",
@@ -59,6 +64,9 @@
     "prev": "Trang trước",
     "next": "Trang sau",
     "events": {
+      "signup": {
+        "complete": "Đăng ký tài khoản"
+      },
       "invite": {
         "create": "Tạo lời mời",
         "accept": "Chấp nhận lời mời"
@@ -75,7 +83,9 @@
         "profile": "Cập nhật thông tin chung",
         "create": "Tạo tenant",
         "rename": "Đổi tên tenant",
-        "reinvite": "Gửi lại lời mời quản trị"
+        "reinvite": "Gửi lại lời mời quản trị",
+        "suspend": "Tạm ngưng tổ chức",
+        "unsuspend": "Bỏ tạm ngưng tổ chức"
       },
       "template": {
         "save": "Lưu mẫu email",

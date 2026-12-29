@@ -24,6 +24,7 @@ trả lời. Khách không cần tài khoản: họ chỉ mở link riêng của
 - **Tùy chọn: tài khoản [Resend](https://resend.com) để gửi email,** có tên miền gửi thư đã được xác minh.
   - Không có email, ứng dụng vẫn chạy và hiện mọi link mời trên màn hình để bạn tự gửi.
   - Hai việc bắt buộc phải có email: link «quên mật khẩu» và thông báo xác nhận tham dự gửi cho cô dâu chú rể.
+  - Đăng ký công khai (mục 5) cũng cần email, và khi đang mở thì lời mời của thành viên không hiện trên màn hình.
   - Hãy cấu hình email trước khi người dùng thật cần đến hai việc này.
 
 ## 2. Lấy mã nguồn
@@ -56,6 +57,8 @@ nó từ chối chạy và báo đúng tên biến đó, nên gõ nhầm sẽ l�
 | `APP_MAIL_DOMAIN` | nếu dùng email | Tên miền gửi thư đã xác minh trên Resend, viết thường (ví dụ `example.com`). |
 | `RESEND_API_KEY` | nếu dùng email | Khóa API Resend có quyền **full access**, vì job gửi thư cần đọc lại trạng thái giao thư. |
 | `APP_MAIL_DRY_RUN` | không | Chỉ giá trị `1` có tác dụng: thư được ghi nhận nhưng không gửi đi. Chỉ dùng cho máy chủ thử nghiệm, không bao giờ đặt ở production. |
+| `APP_PUBLIC_SIGNUP` | không | Chỉ giá trị `1` có tác dụng: khách tự tạo được không gian làm việc (mục 5, Đăng ký công khai). |
+| `LEGAL_SELLER_NAME`, `LEGAL_SELLER_ADDRESS`, `LEGAL_SELLER_EMAIL`, `LEGAL_EFFECTIVE_DATE` | khi bật đăng ký | Thông tin đơn vị vận hành, hiển thị trên trang điều khoản, quyền riêng tư và thông tin nhà cung cấp. Ngày ở dạng `YYYY-MM-DD`, cũng là phiên bản của điều khoản. `LEGAL_SELLER_PHONE` là tùy chọn. |
 | `APP_TENANT_UPLOAD_QUOTA_MB` | không | Dung lượng tải lên tối đa của mỗi không gian làm việc, tính bằng MB (mặc định 2048). |
 | `LOG_LEVEL` | không | `fatal`, `error`, `warn`, `info` (mặc định), `debug` hoặc `trace`. |
 | `APP_ENV` | không | Đặt `production` thì `/api/health` sẽ báo lỗi khi chưa cấu hình email. Chỉ bật sau khi đã cấu hình email. |
@@ -201,6 +204,46 @@ Trong một không gian làm việc, quản trị viên mời thành viên (cùn
 **Cài đặt → Thành viên**. Vai trò có ý nghĩa:
 - Chỉ quản trị viên được đăng thiệp và in thiệp.
 - Người xem không bao giờ thấy số tiền quà mừng hay ngân sách.
+
+### Đăng ký công khai (tùy chọn)
+
+Khi đặt `APP_PUBLIC_SIGNUP=1`, khách nhập email tại `/signup`, nhận một đường dẫn dùng được một lần trong 24 giờ rồi
+tự tạo tài khoản và không gian làm việc. Để trống nếu bạn muốn tự tạo không gian làm việc như trước.
+
+1. Các trang `/terms`, `/privacy` và `/legal` chỉ là bản nháp, không phải tư vấn pháp lý. Hãy kiểm tra trước khi mở đăng ký.
+2. Đặt `APP_TENANT_UPLOAD_QUOTA_MB` theo dung lượng đĩa còn trống. Nếu để trống, mỗi không gian làm việc do người lạ
+   tạo được lưu tới 2048 MB, tệp đã xóa vẫn được tính và vẫn nằm trên đĩa; đĩa đầy thì cả trang ngừng hoạt động. Giá
+   trị này dùng chung cho cả bản triển khai nên áp dụng cho cả các không gian làm việc đang có: hãy kiểm tra dung lượng
+   họ đang dùng trước khi chọn.
+3. Đặt `APP_PUBLIC_SIGNUP=1`, các biến `LEGAL_*`, `APP_MAIL_DOMAIN` và `RESEND_API_KEY`, rồi chạy
+   `docker compose up -d web`. Không dùng cùng bản demo.
+4. Ngay sau khi khởi động lại như trên, cho hết hạn mọi lời mời còn đang mở, để không ai còn giữ đường dẫn có thể chiếm
+   địa chỉ email của người khác. Đừng làm trước đó: khi bản web mới chưa chạy, đường dẫn vẫn có thể được tạo và xem.
+   Lời mời gửi trong khoảng này cũng bị hết hạn; hãy gửi lại.
+
+   ```sh
+   docker compose exec db psql -U app -d wedplan -c \
+     "update invites set expires_at = now() where used_at is null and expires_at > now();"
+   ```
+
+5. Thêm job hằng ngày xóa các yêu cầu đăng ký quá 30 ngày (trang quyền riêng tư cam kết việc này):
+
+   ```
+   30 18 * * * cd /srv/wedplan && docker compose run --rm -T web app-job signup-cleanup >> /var/log/wedplan-signup-cleanup.log 2>&1
+   ```
+
+Khi đăng ký đang mở, lời mời mà thành viên gửi ở **Cài đặt → Thành viên** chỉ được gửi qua email: đường dẫn không hiện
+trên màn hình, thư dùng nội dung mặc định, và mỗi không gian làm việc được 10 lời mời trong 24 giờ. Mỗi không gian làm
+việc cũng chỉ nhận tối đa 100 thư báo xác nhận tham dự trong 24 giờ; các câu trả lời vượt mức vẫn được lưu nhưng không
+gửi thư.
+
+Tại `/platform` bạn có thể **tạm ngưng** một không gian làm việc kèm lý do: thành viên mất quyền truy cập, thiệp và
+trang khách ngừng mở, dữ liệu được giữ nguyên và bạn có thể bỏ tạm ngưng. Thư đã vào hàng đợi vẫn được gửi. Không có
+chức năng tự xóa: khi ai đó gửi email yêu cầu xóa dữ liệu, hãy tạm ngưng trước, sao lưu, rồi xóa các dòng trong cơ sở
+dữ liệu và thư mục của họ trong `/data/uploads/`. Xóa các dòng của không gian làm việc chưa xóa được con người: hãy xóa
+cả những tài khoản người dùng chỉ thuộc không gian làm việc đó (không bao giờ xóa quản trị viên nền tảng), các dòng của
+họ trong bảng `signup_requests` và thư đã vào hàng đợi gửi tới địa chỉ của họ. Nếu việc tạo tài khoản bị ngắt giữa chừng khiến ai đó có tài khoản
+mà không có không gian làm việc, hãy xóa người dùng đó trong cơ sở dữ liệu để họ đăng ký lại.
 
 ## 6. Tạo đám cưới
 
@@ -382,7 +425,9 @@ cho từng migration, và phần lớn các cách đó làm mất dữ liệu th
 
 ## 12. Lưu ý bảo mật
 
-- **Chỉ chạy một container web.** Giới hạn tần suất đăng nhập và đặt lại mật khẩu được đếm trong bộ nhớ của từng
+- **Giới hạn tần suất.** Giới hạn đăng nhập và đặt lại mật khẩu được đếm trong cơ sở dữ liệu, theo địa chỉ của người
+  dùng, nên khởi động lại không xóa bộ đếm. Cơ sở dữ liệu có lưu các địa chỉ đó. Không có giới hạn riêng theo tài khoản.
+- **Chỉ chạy một container web.** Giới hạn gửi xác nhận tham dự và giới hạn của bản demo được đếm trong bộ nhớ của từng
   container. Hai container thì mỗi cái cho phép trọn giới hạn.
 - **Địa chỉ IP của người dùng phía sau proxy.** Giới hạn tần suất tính theo địa chỉ của người dùng, đọc từ
   `CF-Connecting-IP` trước, sau đó mới đến giá trị đầu tiên của `X-Forwarded-For`.

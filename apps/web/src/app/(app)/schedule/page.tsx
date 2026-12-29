@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { eventLabel, getWedding, listEvents, type EventKind, type Market } from "@app/module-wedding";
@@ -12,6 +13,7 @@ import {
 import { Forbidden } from "@/components/forbidden";
 import { appLocale } from "@/lib/app-locale";
 import { getContext } from "@/lib/context";
+import { xlsxLink } from "@/lib/export-links";
 import { toZonedInput } from "@/lib/zoned-time";
 import { PrintButton } from "./print-button";
 import { ApplyPresetForm, DeleteScheduleItemForm, ScheduleItemForm, type EventOption } from "./schedule-forms";
@@ -37,6 +39,8 @@ export default async function SchedulePage({
   if (!wedding) redirect("/wedding/setup");
   const locale = await appLocale();
   const t = await getTranslations({ locale, namespace: "schedule" });
+  const tc = await getTranslations({ locale, namespace: "common" });
+  const xlsx = await xlsxLink(ctx, "schedule.all");
   const canWrite = ctx.policy.can(ctx.role, SCHEDULE_WRITE);
 
   const events = await listEvents(ctx);
@@ -107,9 +111,16 @@ export default async function SchedulePage({
         <a href="/api/exports/schedule.all?format=csv" className="rounded border px-3 py-2 text-sm">
           {t("exportCsv")}
         </a>
-        <a href="/api/exports/schedule.all?format=xlsx" className="rounded border px-3 py-2 text-sm">
-          {t("exportXlsx")}
-        </a>
+        {xlsx &&
+          (xlsx.pro ? (
+            <Link href={xlsx.href} className="rounded border px-3 py-2 text-sm">
+              {tc("excelPro")}
+            </Link>
+          ) : (
+            <a href={xlsx.href} className="rounded border px-3 py-2 text-sm">
+              {t("exportXlsx")}
+            </a>
+          ))}
       </div>
 
       {!canWrite && <p className="text-sm text-zinc-500 print:hidden">{t("readOnly")}</p>}

@@ -25,6 +25,9 @@ export const ADMIN_DISABLED_PATHS = [
   "/admin/update-user",
 ];
 
+/** No limiter counter older than this is read again. Keep every window below at or under it. */
+export const LONGEST_RATE_LIMIT_WINDOW_SECONDS = 3600;
+
 export function createAuth(opts: {
   db: Db;
   secret: string;
@@ -50,21 +53,25 @@ export function createAuth(opts: {
           }
         : {}),
     },
-    // Verified against better-auth 1.7.11 (dist/api/rate-limiter/index.mjs):
+    // Verified against better-auth 1.7.31 (dist/api/rate-limiter/index.mjs):
     // - `enabled` defaults to production only, so it is set explicitly and tests exercise the real limiter.
     // - A rule in customRules replaces the built-in special rules (sign-in 3 per 10 s, reset 3 per 60 s).
     // - /get-session has no special rule, so the global rule would apply to it; every page load calls it,
     //   so `false` switches the limit off for that path.
-    // Memory storage is per web container (docs/INSTALL.md, Security notes).
+    // Counters live in the rate_limit table, so a restart or deploy does not reset them and every web container
+    // shares them (docs/INSTALL.md, Security notes).
     rateLimit: {
       enabled: true,
-      storage: "memory",
+      storage: "database",
       window: 60,
       max: 100,
       customRules: {
         // Per IP, and a center shares one NAT address like sign-in; the per-address hourly dedupe on the
         // reset mail (apps/web reset-mail) is what stops mail-bombing a victim.
-        "/request-password-reset": { window: 3600, max: 30 },
+        "/request-password-reset": { window: LONGEST_RATE_LIMIT_WINDOW_SECONDS, max: 30 },
+        // The emailed link carries its token in the path, and a counter's key is the path. The POSTs that request
+        // and perform a reset stay limited.
+        "/reset-password/*": false,
         // A class of up to 100 students signs in from one NAT address at test start.
         "/sign-in/email": { window: 60, max: 60 },
         "/get-session": false,
@@ -73,7 +80,7 @@ export function createAuth(opts: {
     advanced: {
       // Behind a reverse proxy, x-forwarded-for holds proxy hops and better-auth refuses a
       // multi-hop value, which would put every user in one shared bucket. Option name verified in
-      // @better-auth/core 1.7.11 utils/ip.mjs.
+      // @better-auth/core 1.7.31 utils/ip.mjs.
       ipAddress: { ipAddressHeaders: ["cf-connecting-ip", "x-forwarded-for"] },
     },
     session: {

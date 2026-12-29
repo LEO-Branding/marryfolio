@@ -19,7 +19,8 @@
     "password": "Mật khẩu",
     "submit": "Đăng nhập",
     "submitting": "Đang đăng nhập...",
-    "forgot": "Quên mật khẩu?"
+    "forgot": "Quên mật khẩu?",
+    "signup": "Chưa có tài khoản? Đăng ký"
   },
   "forgot": {
     "title": "Quên mật khẩu",
@@ -60,6 +61,8 @@
   "noAccess": {
     "title": "Chưa có quyền truy cập",
     "body": "Tài khoản của bạn chưa thuộc tổ chức nào hoặc quyền truy cập đã bị thu hồi. Hãy nhờ quản trị viên gửi cho bạn một liên kết mời.",
+    "bodyPublic": "Hiện tài khoản của bạn không vào được tổ chức nào: bạn chưa thuộc tổ chức nào, quyền truy cập đã bị thu hồi, hoặc tổ chức đang bị tạm ngưng. Nếu cần hỗ trợ, hãy liên hệ đơn vị vận hành.",
+    "contact": "Thông tin liên hệ",
     "platform": "Nền tảng"
   },
   "notFound": {
@@ -101,5 +104,29 @@
     "guestName": "Khách demo",
     "vietnam": "Đám cưới Việt Nam",
     "japan": "Đám cưới Nhật Bản"
+  },
+  "signup": {
+    "title": "Tạo tài khoản",
+    "intro": "Nhập email của bạn. Chúng tôi sẽ gửi đường dẫn để hoàn tất đăng ký.",
+    "email": "Email",
+    "terms": "Tôi đồng ý với <terms>Điều khoản sử dụng</terms> và <privacy>Chính sách quyền riêng tư</privacy>.",
+    "submit": "Gửi đường dẫn đăng ký",
+    "submitting": "Đang gửi...",
+    "sent": "Hãy kiểm tra hộp thư của bạn.",
+    "login": "Đã có tài khoản? Đăng nhập",
+    "completeTitle": "Hoàn tất đăng ký",
+    "completeEmail": "Email: <b>{email}</b>",
+    "name": "Họ tên",
+    "password": "Mật khẩu (tối thiểu 10 ký tự)",
+    "workspaceName": "Tên tổ chức (ví dụ: Đám cưới Minh và Lan)",
+    "country": "Nơi tổ chức đám cưới",
+    "countries": {
+      "vn": "Việt Nam",
+      "jp": "Nhật Bản"
+    },
+    "consent": "Khi tạo tài khoản, bạn đồng ý với <terms>Điều khoản sử dụng</terms> và <privacy>Chính sách quyền riêng tư</privacy>.",
+    "create": "Tạo tài khoản",
+    "creating": "Đang tạo tài khoản...",
+    "again": "Đăng ký lại"
   }
 }

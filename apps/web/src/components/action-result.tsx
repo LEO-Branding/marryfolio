@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ActionState } from "@/lib/action";
 
 export function Result({ state }: { state: ActionState }) {
@@ -11,4 +12,13 @@ export function Result({ state }: { state: ActionState }) {
       {state.error}
     </p>
   );
+}
+
+/** The way to the plan page beside a refusal for lack of it. */
+export function RefusalLink({ state }: { state: ActionState }) {
+  return state && !state.ok && state.link ? (
+    <Link href={state.link.href} className="text-sm underline">
+      {state.link.label}
+    </Link>
+  ) : null;
 }

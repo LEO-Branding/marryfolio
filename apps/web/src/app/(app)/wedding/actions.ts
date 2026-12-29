@@ -22,6 +22,7 @@ import { appLocale } from "@/lib/app-locale";
 import { demoDraft } from "@/lib/demo";
 import { demoMode } from "@/lib/demo-mode";
 import { translatorFor } from "@/lib/i18n";
+import { planGate } from "@/lib/plan";
 import { readForm, schemaToFields } from "@/lib/schema-form";
 import { weddingValidationState } from "@/lib/wedding-errors";
 import { fromZonedInput } from "@/lib/zoned-time";
@@ -138,17 +139,19 @@ export async function deleteEventAction(_prev: ActionState, formData: FormData):
 }
 
 export async function setTemplateAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  const { t, opts } = await ui();
-  return runAction(
+  const { locale, t, opts } = await ui();
+  const plan = planGate();
+  const state = await runAction(
     z.object({ templateId: z.string() }),
     formData,
     async ({ templateId }, ctx) => {
-      await setTemplate(ctx, templateId);
+      await plan.watch(ctx, setTemplate(ctx, templateId));
       revalidate();
       return t("template.chosen");
     },
     { ...opts, demo: "open" },
   );
+  return plan.link(state, translatorFor(locale, "errors")("upgrade"));
 }
 
 /**
@@ -181,17 +184,19 @@ export async function saveContentAction(_prev: ActionState, formData: FormData):
 }
 
 export async function publishAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  const { t, opts } = await ui();
-  return runAction(
+  const { locale, t, opts } = await ui();
+  const plan = planGate();
+  const state = await runAction(
     z.object({}),
     formData,
     async (_input, ctx) => {
-      await publish(ctx);
+      await plan.watch(ctx, publish(ctx));
       revalidate();
       return t("publish.published");
     },
     opts,
   );
+  return plan.link(state, translatorFor(locale, "errors")("upgrade"));
 }
 
 export async function unpublishAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

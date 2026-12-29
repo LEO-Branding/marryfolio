@@ -31,18 +31,32 @@ export function tlv(id: string, value: string): string {
 // EMVCo caps the additional-data purpose field at 25 characters, and banks show it as plain ASCII.
 const NOTE_MAX = 25;
 
-export function vietqrPayload(input: { bin: string; accountNumber: string; note: string }): string {
+// EMVCo gives the transaction amount (tag 54) at most 13 characters.
+const AMOUNT_MAX = 9_999_999_999_999;
+
+/** `amount` is in whole dong; without it the payer types their own. */
+export function vietqrPayload(input: { bin: string; accountNumber: string; note: string; amount?: number }): string {
   if (!/^[0-9]{6}$/.test(input.bin)) throw new Error("bin must be 6 digits");
   const account = input.accountNumber.replace(/[\s-]/g, "");
   if (!/^[A-Z0-9]{1,19}$/.test(account)) throw new Error("accountNumber must be 1-19 chars of A-Z0-9");
   if (!/^[\x20-\x7E]+$/.test(input.note) || input.note.length > NOTE_MAX) {
     throw new Error(`note must be 1-${NOTE_MAX} printable ASCII chars`);
   }
+  const { amount } = input;
+  if (amount !== undefined && (!Number.isInteger(amount) || amount < 1 || amount > AMOUNT_MAX)) {
+    throw new Error("amount must be a positive integer of at most 13 digits");
+  }
   const beneficiary = tlv("00", input.bin) + tlv("01", account);
   const merchant = tlv("00", "A000000727") + tlv("01", beneficiary) + tlv("02", "QRIBFTTA");
-  // Static QR (01=11) without an amount: the guest chooses it.
+  // Point of initiation: 11 is a static QR, 12 a dynamic one that carries its amount.
   const body =
-    tlv("00", "01") + tlv("01", "11") + tlv("38", merchant) + tlv("53", "704") + tlv("58", "VN") + tlv("62", tlv("08", input.note));
+    tlv("00", "01") +
+    tlv("01", amount === undefined ? "11" : "12") +
+    tlv("38", merchant) +
+    tlv("53", "704") +
+    (amount === undefined ? "" : tlv("54", String(amount))) +
+    tlv("58", "VN") +
+    tlv("62", tlv("08", input.note));
   return body + "6304" + crc16Ccitt(body + "6304");
 }
 
@@ -113,8 +127,11 @@ const SIDES: readonly string[] = ["groom", "bride", "both"];
 
 type GuestGiftInput = { content: unknown; guest: { inviteCode: string | null; side: GuestSide } };
 
-/** Never throws, because content is couple-entered. `index` is the account's position in `content.gift.accounts`. */
-function guestGift(input: GuestGiftInput): { payload: string; index: number } | null {
+/**
+ * Never throws, because content is couple-entered. `index` is the account's position in `content.gift.accounts`;
+ * `note` builds the transfer note from the guest's invitation code.
+ */
+function guestGift(input: GuestGiftInput, note: (code: string) => string = transferNote): { payload: string; index: number } | null {
   try {
     const gift = asRecord(asRecord(input.content)?.gift);
     if (!gift || gift.enabled !== true || gift.declined === true) return null;
@@ -136,7 +153,7 @@ function guestGift(input: GuestGiftInput): { payload: string; index: number } | 
     });
     const picked = pickGiftAccount(accounts, input.guest.side);
     if (!picked) return null;
-    const payload = vietqrPayload({ bin: picked.bin, accountNumber: picked.accountNumber!, note: transferNote(code) });
+    const payload = vietqrPayload({ bin: picked.bin, accountNumber: picked.accountNumber!, note: note(code) });
     return { payload, index: picked.index };
   } catch {
     return null;
@@ -217,6 +234,14 @@ export function sharedGiftQrIndexes(content: unknown): number[] {
 /** Null whenever no QR should show. */
 export function giftQrPayload(input: GuestGiftInput): string | null {
   return guestGift(input)?.payload ?? null;
+}
+
+/**
+ * The same account with the couple's shared note instead of the guest's code, even where that account has an
+ * uploaded QR image: for a workspace without the per-guest QR, whose already open guest pages still ask for one.
+ */
+export function giftQrPayloadWithoutCode(input: GuestGiftInput): string | null {
+  return guestGift(input, () => coupleTransferNote(input.content))?.payload ?? null;
 }
 
 /** Which of `content.gift.accounts` the guest's QR pays to; null exactly when `giftQrPayload` is null. */

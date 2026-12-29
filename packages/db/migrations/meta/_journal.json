@@ -43,6 +43,13 @@
       "when": 1796119464475,
       "tag": "0005_phase2_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798045618494,
+      "tag": "0006_tense_toro",
+      "breakpoints": true
     }
   ]
 }

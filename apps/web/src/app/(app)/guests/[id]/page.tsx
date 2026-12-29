@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { NotFoundError } from "@app/core";
+import { hasFeature, NotFoundError } from "@app/core";
 import { qrSvgMarkup } from "@app/invitation-templates";
-import { getGuest, type GuestSide } from "@app/module-wedding";
+import { getGuest, GIFTS_GUEST_QR, type GuestSide } from "@app/module-wedding";
 import { GUESTS_PRINT } from "@app/module-wedding/print";
 import { CopyLink } from "@/components/copy-link";
 import { PageHeader } from "@/components/patterns/page-header";
+import { PlanNotice } from "@/components/plan-notice";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Forbidden } from "@/components/forbidden";
@@ -36,6 +37,8 @@ export default async function GuestPage({ params }: { params: Promise<{ id: stri
   const content = wedding?.publishedContent ?? wedding?.content ?? null;
   const side = guest.side as GuestSide;
   const payload = giftQrPayload({ content, guest: { inviteCode: guest.inviteCode, side } });
+  // Asked only where a QR would show; a failed lookup is an error here, not a refusal.
+  const allowed = payload !== null && (await hasFeature(ctx, GIFTS_GUEST_QR));
   const qr = payload === null ? null : qrSvgMarkup(payload);
   const account = guestGiftAccount(content, side);
 
@@ -81,13 +84,17 @@ export default async function GuestPage({ params }: { params: Promise<{ id: stri
               <p className="font-mono text-3xl tracking-widest">{guest.inviteCode}</p>
               {qr !== null ? (
                 <div className="flex flex-wrap items-start gap-4">
-                  {/* QR modules need dark-on-white to scan in any theme, hence the fixed bg-white. Safe: qrSvgMarkup emits only path data built from the QR matrix; neither the payload text nor any user HTML is in it. */}
-                  <div
-                    role="img"
-                    aria-label={t("giftCard.qrAlt")}
-                    className="size-48 bg-white text-black"
-                    dangerouslySetInnerHTML={{ __html: qr }}
-                  />
+                  {allowed ? (
+                    // QR modules need dark-on-white to scan in any theme, hence the fixed bg-white. Safe: qrSvgMarkup emits only path data built from the QR matrix; neither the payload text nor any user HTML is in it.
+                    <div
+                      role="img"
+                      aria-label={t("giftCard.qrAlt")}
+                      className="size-48 bg-white text-black"
+                      dangerouslySetInnerHTML={{ __html: qr }}
+                    />
+                  ) : (
+                    <PlanNotice ctx={ctx} />
+                  )}
                   <dl className="flex flex-col gap-1 text-sm">
                     <dt className="text-xs text-muted-foreground">{t("giftCard.note")}</dt>
                     <dd className="font-mono">{`MUNGCUOI ${guest.inviteCode}`}</dd>

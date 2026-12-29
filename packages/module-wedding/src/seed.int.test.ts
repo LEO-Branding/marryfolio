@@ -169,13 +169,13 @@ describe("seedDemo", () => {
         market: "vn",
         locale: "vi",
       });
-      expect(days.map((d) => d.date)).toEqual(["2026-12-05", "2026-12-19", "2026-12-20"]);
+      expect(days.map((d) => d.date)).toEqual(["2027-12-04", "2027-12-18", "2027-12-19"]);
       expect(days.map((d) => d.lunarLabel)).toEqual([
-        formatAmLich(toLunar(2026, 12, 5, 7)),
-        formatAmLich(toLunar(2026, 12, 19, 7)),
-        formatAmLich(toLunar(2026, 12, 20, 7)),
+        formatAmLich(toLunar(2027, 12, 4, 7)),
+        formatAmLich(toLunar(2027, 12, 18, 7)),
+        formatAmLich(toLunar(2027, 12, 19, 7)),
       ]);
-      expect(days.map((d) => d.lunarLabel)).toEqual(["ngày 27 tháng 10 năm Bính Ngọ", "ngày 11 tháng 11 năm Bính Ngọ", "ngày 12 tháng 11 năm Bính Ngọ"]);
+      expect(days.map((d) => d.lunarLabel)).toEqual(["ngày 7 tháng 11 năm Đinh Mùi", "ngày 21 tháng 11 năm Đinh Mùi", "ngày 22 tháng 11 năm Đinh Mùi"]);
     });
   });
 

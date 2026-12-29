@@ -1,0 +1,108 @@
+{
+  "links": {
+    "nav": "Thông tin pháp lý",
+    "terms": "Điều khoản sử dụng",
+    "privacy": "Chính sách quyền riêng tư",
+    "operator": "Thông tin nhà cung cấp"
+  },
+  "details": {
+    "heading": "Liên hệ và thông tin nhà cung cấp",
+    "name": "Đơn vị vận hành",
+    "address": "Địa chỉ",
+    "email": "Email",
+    "phone": "Điện thoại",
+    "effectiveDate": "Ngày hiệu lực"
+  },
+  "terms": {
+    "title": "Điều khoản sử dụng",
+    "intro": "Điều khoản này áp dụng khi bạn đăng ký và sử dụng {app}. Bạn đồng ý với điều khoản khi tạo tài khoản.",
+    "sections": {
+      "service": {
+        "title": "Dịch vụ",
+        "body": "{app} là ứng dụng web để làm thiệp cưới trực tuyến, quản lý danh sách khách, nhận xác nhận tham dự, ghi chép quà mừng, lịch trình và ngân sách đám cưới."
+      },
+      "account": {
+        "title": "Tài khoản và không gian làm việc",
+        "body": "Bạn đăng ký bằng email qua một đường dẫn chúng tôi gửi tới hộp thư. Hãy giữ kín mật khẩu. Bạn chịu trách nhiệm về những gì diễn ra trong không gian làm việc của mình, kể cả của những người bạn mời vào."
+      },
+      "content": {
+        "title": "Nội dung của bạn",
+        "body": "Ảnh, chữ và dữ liệu bạn đưa lên vẫn thuộc về bạn. Bạn cho phép chúng tôi lưu trữ, xử lý và hiển thị chúng để cung cấp dịch vụ. Bạn cần có quyền sử dụng mọi nội dung mình đưa lên."
+      },
+      "guests": {
+        "title": "Dữ liệu khách mời",
+        "body": "Bạn là người nhập và quản lý thông tin của khách mời, và cần bảo đảm mình được phép dùng thông tin đó. Thiệp đã đăng và đường dẫn riêng của từng khách mở được với bất kỳ ai có đường dẫn, vì vậy hãy chỉ gửi cho đúng người."
+      },
+      "use": {
+        "title": "Việc không được làm",
+        "body": "Không đăng nội dung trái pháp luật hoặc xâm phạm quyền của người khác; không dùng thiệp hay thư mời để gửi thư rác hoặc lừa đảo; không tìm cách phá hoại dịch vụ hoặc truy cập dữ liệu của người khác."
+      },
+      "suspension": {
+        "title": "Tạm ngưng",
+        "body": "Chúng tôi có thể tạm ngưng không gian làm việc vi phạm điều khoản. Trong thời gian tạm ngưng, thành viên không dùng được không gian đó, thiệp và đường dẫn khách mời không mở được. Dữ liệu vẫn được giữ."
+      },
+      "closing": {
+        "title": "Ngừng sử dụng",
+        "body": "Muốn xoá tài khoản hoặc không gian làm việc, hãy gửi email tới địa chỉ liên hệ bên dưới. Việc xoá được thực hiện thủ công."
+      },
+      "availability": {
+        "title": "Tính sẵn sàng",
+        "body": "Dịch vụ được cung cấp theo hiện trạng, có thể gián đoạn, có lỗi hoặc thay đổi. Chúng tôi không bảo đảm dữ liệu không bao giờ bị mất; hãy tự giữ bản sao những thông tin quan trọng, ví dụ tải danh sách khách dạng CSV hoặc XLSX."
+      },
+      "changes": {
+        "title": "Thay đổi điều khoản",
+        "body": "Khi điều khoản thay đổi, bản mới được đăng tại trang này kèm ngày hiệu lực mới."
+      }
+    }
+  },
+  "privacy": {
+    "title": "Chính sách quyền riêng tư",
+    "intro": "Trang này cho biết {app} lưu dữ liệu gì, để làm gì và trong bao lâu.",
+    "sections": {
+      "account": {
+        "title": "Tài khoản",
+        "body": "Họ tên, email và mật khẩu (chỉ lưu dạng băm). Khi bạn mời người khác vào không gian làm việc, chúng tôi lưu email và vai trò của họ."
+      },
+      "signup": {
+        "title": "Yêu cầu đăng ký",
+        "body": "Email, ngôn ngữ, phiên bản điều khoản đã đồng ý, thời điểm, mã băm của đường dẫn đăng ký và mã băm có khoá của địa chỉ IP (để giới hạn số yêu cầu). Đường dẫn có hiệu lực 24 giờ. Bản ghi yêu cầu được xoá sau 30 ngày."
+      },
+      "sessions": {
+        "title": "Phiên đăng nhập và chống lạm dụng",
+        "body": "Mỗi phiên đăng nhập được lưu kèm địa chỉ IP và thông tin trình duyệt; đăng xuất thì bản ghi phiên đó bị xoá, còn phiên hết hạn mà không đăng xuất vẫn có thể được lưu lại cùng địa chỉ IP. Để hạn chế việc gọi lặp lại chức năng đăng nhập và tài khoản, chúng tôi lưu địa chỉ IP cùng tên chức năng được gọi và số lần gọi. Hai loại bản ghi này lưu địa chỉ IP ở dạng nguyên vẹn."
+      },
+      "wedding": {
+        "title": "Nội dung đám cưới",
+        "body": "Tên cô dâu chú rể, lịch lễ, địa điểm, lời mời, ảnh và tệp tải lên, thông tin tài khoản nhận quà mừng nếu bạn đưa vào thiệp, lịch trình và ngân sách."
+      },
+      "guests": {
+        "title": "Khách mời",
+        "body": "Người dùng nhập: tên, cách đọc tên, xưng hô, lời chào riêng, phía nhà trai hay nhà gái, nhóm, ngôn ngữ thiệp, số người tối đa, mã mời, đường dẫn riêng và các lễ được mời. Khách tự gửi khi xác nhận tham dự: có đến từng lễ hay không, số người lớn và trẻ em, món kiêng, lời nhắn, số điện thoại, cách đọc tên, mã bưu chính và địa chỉ (tuỳ theo các ô trên biểu mẫu), cùng thời điểm gửi. Người dùng cũng có thể ghi nhận khách có mặt và quà mừng, gồm tên người chuyển, số tiền, nội dung chuyển khoản và tệp sao kê ngân hàng đã tải lên. Khách muốn xem, sửa hoặc xoá thông tin hãy liên hệ cô dâu chú rể, hoặc gửi email cho chúng tôi."
+      },
+      "access": {
+        "title": "Ai xem được",
+        "body": "Thành viên trong không gian làm việc xem được dữ liệu theo vai trò của họ. Đơn vị vận hành quản lý máy chủ nên có thể truy cập dữ liệu đã lưu. Thiệp đã đăng và trang riêng của khách mở được với ai có đường dẫn; thiệp đã đăng mặc định yêu cầu công cụ tìm kiếm không lập chỉ mục."
+      },
+      "mail": {
+        "title": "Email",
+        "body": "Email được gửi qua dịch vụ Resend, nên Resend nhận địa chỉ người nhận và nội dung thư. Chúng tôi giữ bản ghi của mỗi email đã xếp hàng gửi (địa chỉ nhận, tiêu đề, trạng thái gửi) và hiện không tự động xoá. Nội dung thư bị xoá khỏi bản ghi sau khi gửi đi; thư còn chờ gửi hoặc gửi không được thì vẫn giữ nội dung."
+      },
+      "cookies": {
+        "title": "Cookie",
+        "body": "Chúng tôi dùng cookie để duy trì đăng nhập, nhớ ngôn ngữ và nhớ giao diện sáng hoặc tối (hai cookie sau lưu tối đa một năm). Ứng dụng không dùng cookie quảng cáo hay phân tích."
+      },
+      "retention": {
+        "title": "Lưu giữ và xoá",
+        "body": "Ngoài những thời hạn nêu trên, dữ liệu được giữ cho đến khi bạn xoá trong ứng dụng hoặc yêu cầu chúng tôi xoá. Ảnh hoặc tệp đã gỡ không còn hiển thị nhưng bản lưu vẫn nằm trên máy chủ. Khách bị thu hồi đường dẫn vẫn còn trong danh sách cùng câu trả lời. Nhật ký thao tác trong không gian làm việc không tự động xoá. Bản sao lưu dự phòng, nếu có, có thể còn giữ dữ liệu sau khi đã xoá."
+      },
+      "rights": {
+        "title": "Yêu cầu của bạn",
+        "body": "Để xem, sửa hoặc xoá dữ liệu cá nhân, hoặc xoá tài khoản và không gian làm việc, hãy gửi email tới địa chỉ liên hệ bên dưới. Việc xoá được thực hiện thủ công."
+      }
+    }
+  },
+  "operator": {
+    "title": "Thông tin nhà cung cấp",
+    "intro": "Thông tin về đơn vị vận hành {app}."
+  }
+}

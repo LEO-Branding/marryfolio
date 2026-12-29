@@ -1,10 +1,18 @@
+import { randomUUID } from "node:crypto";
 import { and, eq, schema } from "@app/db";
 import { NotFoundError, ValidationError } from "@app/core";
 import { addMember, closeTestDb, testDb } from "@app/core/test";
 import { afterAll, describe, expect, it } from "vitest";
 import { upsertEvent } from "./events.js";
 import { createGuest, revokeGuest } from "./guests.js";
-import { guestRsvpStatuses, rsvpAnsweredEvents, rsvpSummary, submitRsvp, type RsvpInput } from "./rsvp.js";
+import {
+  guestRsvpStatuses,
+  RSVP_MAILS_PER_DAY,
+  rsvpAnsweredEvents,
+  rsvpSummary,
+  submitRsvp,
+  type RsvpInput,
+} from "./rsvp.js";
 import { publishedWithGuest } from "./test-support.js";
 import { unpublish, updateWeddingSettings } from "./weddings.js";
 
@@ -150,6 +158,19 @@ describe("submitRsvp", () => {
     ).rejects.toBeInstanceOf(NotFoundError);
   });
 
+  it("a suspended workspace takes no answer until the suspension is lifted", async () => {
+    const { admin, event, guest } = await publishedWithGuest(db);
+    const suspend = (at: Date | null) =>
+      db.update(schema.tenants).set({ suspendedAt: at }).where(eq(schema.tenants.id, admin.tenantId));
+    const input = { answers: [{ eventId: event.id, attending: true, adults: 1, children: 0 }] };
+
+    await suspend(new Date());
+    await expect(submitRsvp(db, guest.token, input, { now, ...NO_MAIL })).rejects.toBeInstanceOf(NotFoundError);
+    expect(await responsesOf(guest.id)).toEqual([]);
+    await suspend(null);
+    await expect(submitRsvp(db, guest.token, input, { now, ...NO_MAIL })).resolves.toMatchObject({ guestId: guest.id });
+  });
+
   it("rejects over-long free text", async () => {
     const { event, guest } = await publishedWithGuest(db);
     expect(
@@ -216,6 +237,59 @@ describe("RSVP mail", () => {
       { now, ...NO_MAIL },
     );
     expect(await outboxOf(admin.tenantId)).toEqual([]);
+  });
+});
+
+describe("RSVP mail daily limit", () => {
+  const seed = (tenantId: string, n: number, hoursAgo = 0) =>
+    db.insert(schema.emailOutbox).values(
+      Array.from({ length: n }, () => ({
+        tenantId,
+        kind: "wedding.rsvpReceived",
+        dedupeKey: randomUUID(),
+        toAddress: "a@example.test",
+        fromHeader: "f",
+        replyTo: "r",
+        subject: "s",
+        bodyText: "b",
+        createdAt: new Date(Date.now() - hoursAgo * 3_600_000),
+      })),
+    );
+  const answer = async (capMail: boolean, seeded: number, hoursAgo = 0) => {
+    const { admin, event, guest } = await publishedWithGuest(db, "vn");
+    await addMember(admin, "admin");
+    await seed(admin.tenantId, seeded, hoursAgo);
+    const input = { answers: [{ eventId: event.id, attending: true, adults: 1, children: 0 }] };
+    const out = await submitRsvp(db, guest.token, input, { now, ...MAIL, capMail });
+    expect(await answersOf(guest.id)).toHaveLength(1);
+    return { out, queued: (await outboxOf(admin.tenantId)).length - seeded, tenantId: admin.tenantId };
+  };
+
+  it("is 100 per workspace", () => {
+    expect(RSVP_MAILS_PER_DAY).toBe(100);
+  });
+
+  it("saves the answer but queues nothing at the limit, and names the workspace", async () => {
+    const r = await answer(true, RSVP_MAILS_PER_DAY);
+    expect(r.queued).toBe(0);
+    expect(r.out.cappedTenantId).toBe(r.tenantId);
+  });
+
+  it("queues only what is left under the limit", async () => {
+    const r = await answer(true, RSVP_MAILS_PER_DAY - 1);
+    expect(r.queued).toBe(1);
+    expect(r.out.cappedTenantId).toBe(r.tenantId);
+  });
+
+  it("stops counting a mail after 24 hours", async () => {
+    const r = await answer(true, RSVP_MAILS_PER_DAY, 25);
+    expect(r.queued).toBe(2);
+    expect(r.out.cappedTenantId).toBeUndefined();
+  });
+
+  it("has no limit unless the caller asks for one", async () => {
+    const r = await answer(false, RSVP_MAILS_PER_DAY);
+    expect(r.queued).toBe(2);
   });
 });
 

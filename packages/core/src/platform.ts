@@ -17,8 +17,11 @@ export type PlatformActor = {
   readonly __platform: true;
 };
 
-/** Role and ban state come from the DB, never from a session: a revoked or banned admin loses reach at once. */
-async function assertPlatformAdmin(db: DbOrTx, userId: string): Promise<void> {
+/**
+ * Role and ban state come from the DB, never from a session: a revoked or banned admin loses reach at once.
+ * A platform change outside this file calls it inside its own transaction.
+ */
+export async function assertPlatformAdmin(db: DbOrTx, userId: string): Promise<void> {
   const [row] = await db
     .select({ role: schema.user.role, banned: schema.user.banned })
     .from(schema.user)
@@ -50,7 +53,15 @@ export function isUniqueViolation(e: unknown): boolean {
 }
 
 export async function listTenants(actor: PlatformActor): Promise<
-  { id: string; name: string; slug: string; timezone: string; memberCount: number; createdAt: Date }[]
+  {
+    id: string;
+    name: string;
+    slug: string;
+    timezone: string;
+    memberCount: number;
+    createdAt: Date;
+    suspendedAt: Date | null;
+  }[]
 > {
   await assertPlatformAdmin(actor.db, actor.userId);
   const t = schema.tenants;
@@ -63,6 +74,7 @@ export async function listTenants(actor: PlatformActor): Promise<
       timezone: t.timezone,
       memberCount: sql<number>`count(${m.id}) filter (where ${m.disabledAt} is null)`.mapWith(Number),
       createdAt: t.createdAt,
+      suspendedAt: t.suspendedAt,
     })
     .from(t)
     .leftJoin(m, eq(m.tenantId, t.id))
@@ -233,6 +245,49 @@ export async function renameTenant(
         summary: { from: current.name, to: name },
       },
     );
+  });
+}
+
+/**
+ * Takes a workspace offline: its members get no context, its public pages answer as if they did not exist
+ * and its open invites read as invalid. Data is kept. A platform event, so the workspace never sees the reason.
+ */
+export async function suspendTenant(
+  actor: PlatformActor,
+  input: { tenantId: string; reason: string },
+): Promise<void> {
+  const reason = requireText("reason", input.reason, REASON_MAX);
+  await actor.db.transaction(async (tx) => {
+    await assertPlatformAdmin(tx, actor.userId);
+    const updated = await tx
+      .update(schema.tenants)
+      .set({ suspendedAt: sql`now()`, suspendedReason: reason })
+      .where(eq(schema.tenants.id, input.tenantId))
+      .returning({ id: schema.tenants.id });
+    if (updated.length === 0) throw new NotFoundError("tenant");
+    await audit(tx, platformAudit(actor), {
+      action: "tenant.suspend",
+      targetType: "tenant",
+      targetId: input.tenantId,
+      summary: { reason },
+    });
+  });
+}
+
+export async function liftTenantSuspension(actor: PlatformActor, tenantId: string): Promise<void> {
+  await actor.db.transaction(async (tx) => {
+    await assertPlatformAdmin(tx, actor.userId);
+    const updated = await tx
+      .update(schema.tenants)
+      .set({ suspendedAt: null, suspendedReason: null })
+      .where(eq(schema.tenants.id, tenantId))
+      .returning({ id: schema.tenants.id });
+    if (updated.length === 0) throw new NotFoundError("tenant");
+    await audit(tx, platformAudit(actor), {
+      action: "tenant.unsuspend",
+      targetType: "tenant",
+      targetId: tenantId,
+    });
   });
 }
 

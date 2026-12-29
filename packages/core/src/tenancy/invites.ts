@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import { removeUserAfterFailure, type Auth } from "@app/auth";
-import { and, eq, isNull, or, schema, sql, type Db } from "@app/db";
+import { and, eq, inArray, isNull, or, schema, sql, type Db } from "@app/db";
 import { createAccount } from "../accounts.js";
 import { actorOf, audit } from "../audit.js";
 import { ForbiddenError, InvalidStateError, NotFoundError } from "../errors.js";
@@ -35,15 +35,18 @@ async function insertInvite(
   return { inviteId: row.id, token, expiresAt: row.expiresAt };
 }
 
+/** `dailyLimit` caps the invites of one workspace in 24 hours; without it there is no cap. */
 export async function createInvite(
   ctx: TenantContext,
   input: { email: string; role: string },
+  opts: { dailyLimit?: number } = {},
 ): Promise<{ inviteId: string; token: string; expiresAt: Date }> {
   assertCan(ctx, "staff.manage");
   if (!ctx.policy.isRole(input.role)) throw new InvalidStateError("role_not_allowed");
   // admin is the base-reserved role (spec D3): staff.manage alone must not mint admins.
   if (input.role === "admin" && ctx.role !== "admin") throw new ForbiddenError();
   return ctx.db.transaction(async (tx) => {
+    if (opts.dailyLimit !== undefined) await assertUnderDailyLimit(tx, ctx.tenantId, opts.dailyLimit);
     const invite = await insertInvite(tx, {
       tenantId: ctx.tenantId,
       email: input.email,
@@ -58,6 +61,18 @@ export async function createInvite(
     });
     return invite;
   });
+}
+
+async function assertUnderDailyLimit(tx: DbOrTx, tenantId: string, limit: number): Promise<void> {
+  // Counting and inserting must not interleave, or concurrent invites all pass the same count.
+  await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`invites:${tenantId}`}, 0))`);
+  const [row] = await tx
+    .select({ n: sql<number>`count(*)`.mapWith(Number) })
+    .from(schema.invites)
+    .where(
+      and(eq(schema.invites.tenantId, tenantId), sql`${schema.invites.createdAt} > now() - interval '24 hours'`),
+    );
+  if ((row?.n ?? 0) >= limit) throw new InvalidStateError("invite_limit");
 }
 
 /**
@@ -113,7 +128,7 @@ export async function createBootstrapInvite(
 }
 
 /**
- * Classifies a token without consuming it. "Used" wins over "expired". Deliberately says nothing about
+ * Classifies a token without consuming it. An invite to a suspended workspace is invalid. "Used" wins over "expired". Deliberately says nothing about
  * whether the email already has an account (no enumeration through a link the inviter can mint).
  */
 export async function peekInvite(
@@ -130,7 +145,7 @@ export async function peekInvite(
     })
     .from(schema.invites)
     .innerJoin(schema.tenants, eq(schema.tenants.id, schema.invites.tenantId))
-    .where(eq(schema.invites.tokenHash, hashToken(token)));
+    .where(and(eq(schema.invites.tokenHash, hashToken(token)), isNull(schema.tenants.suspendedAt)));
   if (!row) throw new InvalidStateError("invite_invalid");
   if (row.used) throw new InvalidStateError("invite_used");
   if (row.expired) throw new InvalidStateError("invite_expired");
@@ -149,6 +164,10 @@ async function claimInvite(db: Db, token: string): Promise<Claim> {
         eq(schema.invites.tokenHash, hashToken(token)),
         isNull(schema.invites.usedAt),
         sql`${schema.invites.expiresAt} > now()`,
+        inArray(
+          schema.invites.tenantId,
+          db.select({ id: schema.tenants.id }).from(schema.tenants).where(isNull(schema.tenants.suspendedAt)),
+        ),
       ),
     )
     .returning({

@@ -254,7 +254,10 @@ async function processRow(deps: MailDeps, id: string, immediate = false): Promis
 export async function dispatchNow(deps: MailDeps, id: string): Promise<"sent" | "queued" | "failed"> {
   const r = await processRow(deps, id, true);
   if (r === "sent") return "sent";
-  return r === "final_failed" ? "failed" : "queued";
+  if (r !== "final_failed") return "queued";
+  // Nothing retries or counts this row again, so this line is the only trace. The id, never the address.
+  deps.log.error({ emailOutboxId: id }, "email not sent and will not be retried");
+  return "failed";
 }
 
 export async function deliverDueEmails(

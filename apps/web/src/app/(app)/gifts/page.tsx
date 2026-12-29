@@ -1,18 +1,22 @@
 import { Banknote, Download, Gift, Landmark } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { hasFeature } from "@app/core";
 import {
   GIFT_STATUSES,
   GIFTS_READ,
+  GIFTS_RECORDS,
   GIFTS_WRITE,
   giftSummary,
   listGiftEntries,
+  listImportBatches,
   type SummaryRow,
   type GiftStatus,
 } from "@app/module-wedding/gifts";
 import { Forbidden } from "@/components/forbidden";
 import { EmptyState } from "@/components/patterns/empty-state";
 import { PageHeader } from "@/components/patterns/page-header";
+import { PlanNotice } from "@/components/plan-notice";
 import { StatCard } from "@/components/patterns/stat-card";
 import { StatusBadge } from "@/components/patterns/status-badge";
 import { Toolbar } from "@/components/patterns/toolbar";
@@ -30,6 +34,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { appLocale } from "@/lib/app-locale";
 import { getContext } from "@/lib/context";
+import { xlsxLink } from "@/lib/export-links";
 import { formatDate, formatMoney } from "@/lib/format";
 
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
@@ -53,6 +58,7 @@ export default async function GiftsPage({
   const ctx = await getContext();
   if (!ctx.policy.can(ctx.role, GIFTS_READ)) return <Forbidden />;
   const canWrite = ctx.policy.can(ctx.role, GIFTS_WRITE);
+  const canRecord = canWrite && (await hasFeature(ctx, GIFTS_RECORDS));
   const locale = await appLocale();
   const t = await getTranslations({ locale, namespace: "gifts" });
   const tw = await getTranslations({ locale, namespace: "wedding" });
@@ -60,7 +66,16 @@ export default async function GiftsPage({
   const rawStatus = first(q.status);
   const status = (GIFT_STATUSES as readonly string[]).includes(rawStatus ?? "") ? (rawStatus as GiftStatus) : undefined;
 
-  const [summary, entries] = await Promise.all([giftSummary(ctx), listGiftEntries(ctx, { status })]);
+  const tc = await getTranslations({ locale, namespace: "common" });
+  // Undo is a delete, so without the plan the way to the import history stays.
+  const historyOnly = canWrite && !canRecord && (await listImportBatches(ctx)).length > 0;
+  const [summary, entries, xlsx, ledgerXlsx] = await Promise.all([
+    giftSummary(ctx),
+    listGiftEntries(ctx, { status }),
+    xlsxLink(ctx, "gifts.all"),
+    xlsxLink(ctx, "gifts.ledger"),
+  ]);
+  const ledgerDownload = ledgerXlsx && !ledgerXlsx.pro ? ledgerXlsx.href : null;
   const money = (totals: Record<string, number>) => {
     const parts = Object.entries(totals).map(([cur, amount]) => formatMoney(amount, cur));
     return parts.length > 0 ? parts.join(" + ") : "–";
@@ -159,7 +174,7 @@ export default async function GiftsPage({
         title={t("title")}
         description={accountsHint}
         primary={
-          canWrite && (
+          canRecord && (
             <Button asChild>
               <Link href="/gifts/new">{t("add")}</Link>
             </Button>
@@ -167,7 +182,12 @@ export default async function GiftsPage({
         }
         secondary={
           <>
-            {canWrite && (
+            {historyOnly && (
+              <Button asChild variant="outline">
+                <Link href="/gifts/import">{t("import.history")}</Link>
+              </Button>
+            )}
+            {canRecord && (
               <>
                 <Button asChild variant="outline">
                   <Link href="/gifts/reception">{t("reception")}</Link>
@@ -196,17 +216,33 @@ export default async function GiftsPage({
                 <DropdownMenuItem asChild>
                   <a href="/api/exports/gifts.all?format=csv">{t("exportCsv")}</a>
                 </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <a href="/api/exports/gifts.all?format=xlsx">{t("exportXlsx")}</a>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <a href="/api/exports/gifts.ledger?format=xlsx">{t("exportLedger")}</a>
-                </DropdownMenuItem>
+                {!ledgerDownload && (
+                  <DropdownMenuItem asChild>
+                    <a href="/api/exports/gifts.ledger?format=csv">{t("exportLedgerCsv")}</a>
+                  </DropdownMenuItem>
+                )}
+                {/* One "Excel (Pro)" entry stands for both downloads. */}
+                {xlsx && (
+                  <DropdownMenuItem asChild>
+                    {xlsx.pro ? (
+                      <Link href={xlsx.href}>{tc("excelPro")}</Link>
+                    ) : (
+                      <a href={xlsx.href}>{t("exportXlsx")}</a>
+                    )}
+                  </DropdownMenuItem>
+                )}
+                {ledgerDownload && (
+                  <DropdownMenuItem asChild>
+                    <a href={ledgerDownload}>{t("exportLedger")}</a>
+                  </DropdownMenuItem>
+                )}
               </DropdownMenuContent>
             </DropdownMenu>
           </>
         }
       />
+
+      {canWrite && !canRecord && <PlanNotice ctx={ctx} />}
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {currencies.length === 0 ? (

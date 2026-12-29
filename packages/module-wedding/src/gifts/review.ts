@@ -1,5 +1,6 @@
 import { and, eq, isNull, schema } from "@app/db";
-import { InvalidStateError, NotFoundError, actorOf, assertCan, audit, type TenantContext } from "@app/core";
+import { InvalidStateError, NotFoundError, actorOf, assertCan, audit, requireFeature, type TenantContext } from "@app/core";
+import { GIFTS_RECORDS } from "../features.js";
 import type { GuestSide } from "../guests.js";
 import { isUuid } from "../input.js";
 import { listGiftEntries, type GiftEntry, type GiftEntryView } from "./entries.js";
@@ -51,6 +52,7 @@ export async function resolveReviewItem(
   resolution: ReviewResolution,
 ): Promise<GiftEntry> {
   assertCan(ctx, GIFTS_WRITE);
+  await requireFeature(ctx, GIFTS_RECORDS);
   if (!isUuid(id)) throw new NotFoundError("gift");
   return ctx.db.transaction(async (tx) => {
     const [current] = await tx

@@ -4,7 +4,7 @@ import { isLocale, type Locale } from "@app/shared/locale";
 import { z } from "zod";
 import { eventLabel } from "./events.js";
 import { MAX_PARTY_CAP, lockInviteCodes, newInviteCodes, type GuestSide } from "./guests.js";
-import { WEDDING_PREMIUM_TEMPLATES } from "./features.js";
+import { GUESTS_PRINT_SETS, WEDDING_PREMIUM_TEMPLATES } from "./features.js";
 import { WEDDING_MAIL_TEMPLATES } from "./mail.js";
 import { newGuestToken } from "./token.js";
 import { budgetModule } from "./budget/module.js";
@@ -168,6 +168,7 @@ export const weddingModule = defineModule({
 export const guestsModule = defineModule({
   id: "guests",
   actions: ["guests.read", "guests.write", "guests.print"],
+  features: [GUESTS_PRINT_SETS],
   nav: [{ href: "/guests", label: { vi: "Khách mời", ja: "ゲスト" }, action: "guests.read", order: 20 }],
   exports: [
     {

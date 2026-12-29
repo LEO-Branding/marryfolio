@@ -6,12 +6,14 @@ import {
   actorOf,
   assertCan,
   audit,
+  requireFeature,
   softDeleteFileRow,
   type TenantContext,
 } from "@app/core";
 import { getFileForDownload, type FileDeps } from "@app/core/files";
 import { parseSpreadsheet } from "@app/core/import";
 import { and, desc, eq, inArray, isNotNull, schema, sql } from "@app/db";
+import { GIFTS_RECORDS } from "../features.js";
 import { GUEST_SIDES, type GuestSide } from "../guests.js";
 import { isUuid } from "../input.js";
 import { requireWedding } from "../weddings.js";
@@ -106,6 +108,7 @@ function guestOf(match: NoteMatch, guests: Map<string, KnownGuest>): KnownGuest 
 async function loadStatement(ctx: TenantContext, deps: FileDeps, fileId: string) {
   // getFileForDownload turns a refused action into NotFoundError, so the viewer's 403 is decided here.
   assertCan(ctx, GIFTS_WRITE);
+  await requireFeature(ctx, GIFTS_RECORDS);
   if (!isUuid(fileId)) throw new NotFoundError("file");
   const file = await getFileForDownload(ctx, deps, fileId);
   // Only the uploader works on a statement: it holds the couple's whole account activity.

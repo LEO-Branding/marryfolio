@@ -1,4 +1,4 @@
-import { and, asc, eq, isNull, schema, type Db } from "@app/db";
+import { and, asc, eq, gt, isNull, schema, sql, type Db } from "@app/db";
 import { NotFoundError, ValidationError, assertCan, audit, type DbOrTx, type TenantContext } from "@app/core";
 import { todayIn } from "@app/shared/dates";
 import { isLocale, type Locale } from "@app/shared/locale";
@@ -32,6 +32,8 @@ const a = schema.rsvpEventAnswers;
 const ge = schema.guestEvents;
 const ev = schema.weddingEvents;
 const MAX_ANSWERS = 50;
+/** RSVP mails one workspace gets per rolling 24 h when the limit is on: a stranger's guests must not spend the mail quota. */
+export const RSVP_MAILS_PER_DAY = 100;
 
 type CleanAnswer = { eventId: string; attending: boolean; adults: number; children: number; dietary: string | null };
 
@@ -41,14 +43,15 @@ const isCount = (n: unknown): n is number => Number.isInteger(n) && (n as number
  * Records a guest's answers (upsert, one row per invited event) before the deadline. The token is the
  * only credential: an unknown, revoked or not-live token is NotFound. With `mailDomain` set, each active
  * admin of the tenant gets a `wedding.rsvpReceived` mail in the wedding's default locale, enqueued in
- * the same transaction; `baseUrl` builds the dashboard link in it.
+ * the same transaction; `baseUrl` builds the dashboard link in it. With `capMail`, mails past
+ * RSVP_MAILS_PER_DAY are dropped and `cappedTenantId` is set; the answer is saved all the same.
  */
 export async function submitRsvp(
   db: Db,
   token: string,
   input: RsvpInput,
-  opts: { now: Date; mailDomain: string | null; baseUrl: string },
-): Promise<{ guestId: string; updatedAt: Date }> {
+  opts: { now: Date; mailDomain: string | null; baseUrl: string; capMail?: boolean },
+): Promise<{ guestId: string; updatedAt: Date; cappedTenantId?: string }> {
   return db.transaction(async (tx) => {
     const found = await liveGuestByToken(tx, token, { lock: true });
     if (!found) throw new NotFoundError("guest");
@@ -127,9 +130,11 @@ export async function submitRsvp(
     }
     await audit(tx, { tenantId, userId: null }, { action: "rsvp.submit", targetType: "guest", targetId: guest.id });
 
+    let capped = false;
     if (opts.mailDomain !== null) {
       const locale: Locale = isLocale(wedding.defaultLocale) ? wedding.defaultLocale : "vi";
-      await mailAdmins(tx, {
+      capped = await mailAdmins(tx, {
+        limit: opts.capMail ? await rsvpMailsLeft(tx, tenantId) : Infinity,
         tenantId,
         locale,
         mailDomain: opts.mailDomain,
@@ -142,7 +147,7 @@ export async function submitRsvp(
         },
       });
     }
-    return { guestId: guest.id, updatedAt: now };
+    return { guestId: guest.id, updatedAt: now, ...(capped ? { cappedTenantId: tenantId } : {}) };
   });
 }
 
@@ -167,10 +172,29 @@ function summaryText(
   return lines.join("\n");
 }
 
+// Counted without a lock: simultaneous answers can overshoot by a few mails, which costs less than making one wait
+// or fail. The database clock, because it also stamps created_at.
+async function rsvpMailsLeft(tx: DbOrTx, tenantId: string): Promise<number> {
+  const o = schema.emailOutbox;
+  const [row] = await tx
+    .select({ n: sql<number>`count(*)`.mapWith(Number) })
+    .from(o)
+    .where(and(eq(o.tenantId, tenantId), eq(o.kind, RSVP_RECEIVED), gt(o.createdAt, sql`now() - interval '24 hours'`)));
+  return Math.max(0, RSVP_MAILS_PER_DAY - (row?.n ?? 0));
+}
+
+/** True when the limit kept a mail from some admin. */
 async function mailAdmins(
   tx: DbOrTx,
-  m: { tenantId: string; locale: Locale; mailDomain: string; dedupeBase: string; vars: Record<string, string> },
-): Promise<void> {
+  m: {
+    tenantId: string;
+    locale: Locale;
+    mailDomain: string;
+    dedupeBase: string;
+    vars: Record<string, string>;
+    limit: number;
+  },
+): Promise<boolean> {
   const admins = await tx
     .select({ userId: schema.user.id, email: schema.user.email })
     .from(schema.memberships)
@@ -183,7 +207,7 @@ async function mailAdmins(
       ),
     );
   const templates = weddingMailTemplates();
-  for (const admin of admins) {
+  for (const admin of admins.slice(0, m.limit)) {
     // The outbox dedupes per (tenant, key), so the key carries the admin or only the first would be queued.
     await templates.send(tx, {
       tenantId: m.tenantId,
@@ -195,6 +219,7 @@ async function mailAdmins(
       vars: m.vars,
     });
   }
+  return admins.length > m.limit;
 }
 
 /** Per RSVP-enabled event in display order (the others cannot be answered): invited non-revoked guests by answer; head counts sum attending answers. */

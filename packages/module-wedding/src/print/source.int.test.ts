@@ -37,6 +37,21 @@ describe("loadPrintSource", () => {
     }
   });
 
+  it("needs guests.printSets, for the list and for one guest, before looking at the input", async () => {
+    const { admin, guest } = await publishedWithGuest(db);
+    const ctx = { ...admin, entitlements: { has: async () => false } };
+    for (const opts of [{}, { guestId: guest.id }, { guestId: "../x" }]) {
+      await expect(loadPrintSource(ctx, opts)).rejects.toMatchObject({ code: "feature_not_in_plan" });
+    }
+  });
+
+  it("gives a member the role refusal, not the plan one", async () => {
+    const { admin } = await publishedWithGuest(db);
+    const member = await addMember(admin, "member");
+    const ctx = { ...member, entitlements: { has: async () => false } };
+    await expect(loadPrintSource(ctx)).rejects.toMatchObject({ code: "forbidden" });
+  });
+
   it("never prints a revoked guest; one revoked guest by id is not found", async () => {
     const { admin, guest } = await publishedWithGuest(db);
     await revokeGuest(admin, guest.id);

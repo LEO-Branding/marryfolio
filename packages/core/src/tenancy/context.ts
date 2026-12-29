@@ -44,8 +44,8 @@ async function writeActiveTenant(db: Db, sessionId: string, tenantId: string): P
 }
 
 /**
- * The session's active tenant counts only while the user still has a non-disabled membership in it
- * (the join on tenants also drops a tenant that no longer exists). Otherwise the oldest such
+ * The session's active tenant counts only while the user still has a non-disabled membership in it and
+ * the tenant is not suspended (the join on tenants also drops a tenant that no longer exists). Otherwise the oldest such
  * membership wins and is written back, so a stale value never keeps access.
  */
 export async function resolveContext(
@@ -59,7 +59,7 @@ export async function resolveContext(
     .select({ tenantId: m.tenantId, role: m.role, timezone: schema.tenants.timezone })
     .from(m)
     .innerJoin(schema.tenants, eq(schema.tenants.id, m.tenantId))
-    .where(and(eq(m.userId, session.userId), isNull(m.disabledAt)))
+    .where(and(eq(m.userId, session.userId), isNull(m.disabledAt), isNull(schema.tenants.suspendedAt)))
     .orderBy(asc(m.createdAt), asc(m.id));
   const chosen = rows.find((r) => r.tenantId === session.activeTenantId) ?? rows[0];
   if (!chosen) throw new ForbiddenError("no_membership");
@@ -79,7 +79,7 @@ export async function listMyTenants(
     .select({ tenantId: m.tenantId, name: schema.tenants.name })
     .from(m)
     .innerJoin(schema.tenants, eq(schema.tenants.id, m.tenantId))
-    .where(and(eq(m.userId, userId), isNull(m.disabledAt)))
+    .where(and(eq(m.userId, userId), isNull(m.disabledAt), isNull(schema.tenants.suspendedAt)))
     .orderBy(asc(m.createdAt), asc(m.id));
 }
 
@@ -95,7 +95,14 @@ export async function switchTenant(
     .select({ tenantId: m.tenantId, role: m.role, timezone: schema.tenants.timezone })
     .from(m)
     .innerJoin(schema.tenants, eq(schema.tenants.id, m.tenantId))
-    .where(and(eq(m.userId, session.userId), eq(m.tenantId, tenantId), isNull(m.disabledAt)));
+    .where(
+      and(
+        eq(m.userId, session.userId),
+        eq(m.tenantId, tenantId),
+        isNull(m.disabledAt),
+        isNull(schema.tenants.suspendedAt),
+      ),
+    );
   if (!row) throw new ForbiddenError("no_membership");
   const ctx = toContext(db, policy, session.userId, row, entitlements);
   await writeActiveTenant(db, session.id, tenantId);

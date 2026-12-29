@@ -43,6 +43,13 @@ describe("apiErrorResponse", () => {
     expect((await body(apiErrorResponse(v("unknown_purpose")))).status).toBe(400);
   });
 
+  it("names a refusal for lack of plan, and no other", async () => {
+    const res = apiErrorResponse(new ForbiddenError("feature_not_in_plan"))!;
+    expect(res.status).toBe(403);
+    expect(await res.json()).toEqual({ error: "feature_not_in_plan" });
+    expect(await apiErrorResponse(new ForbiddenError("forbidden"))!.json()).toEqual({ error: "forbidden" });
+  });
+
   it("returns null for errors it does not own", () => {
     expect(apiErrorResponse(new Error("db down"))).toBeNull();
   });

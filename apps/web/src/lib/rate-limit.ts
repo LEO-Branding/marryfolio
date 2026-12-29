@@ -1,3 +1,5 @@
+import { createHmac } from "node:crypto";
+
 export type RateLimiter = {
   /** Counts one hit for `key`; true while the key is within `max` hits in its current window. */
   hit(key: string): boolean;
@@ -41,4 +43,22 @@ export function clientIp(headers: Headers): string {
   if (cf) return cf;
   const first = headers.get("x-forwarded-for")?.split(",")[0]?.trim();
   return first || "unknown";
+}
+
+/** One household or office owns a whole IPv6 /64, so counting single addresses would limit nobody. */
+export function clientKey(ip: string): string {
+  if (!ip.includes(":")) return ip;
+  // IPv4-mapped (::ffff:203.0.113.7): the IPv4 address is the caller.
+  if (ip.includes(".")) return ip.slice(ip.lastIndexOf(":") + 1);
+  const [head = "", tail] = ip.toLowerCase().split("::");
+  const left = head === "" ? [] : head.split(":");
+  const right = tail ? tail.split(":") : [];
+  const zeros = tail === undefined ? [] : Array<string>(Math.max(0, 8 - left.length - right.length)).fill("0");
+  const groups = [...left, ...zeros, ...right].slice(0, 4).map((g) => g.replace(/^0+(?=.)/, ""));
+  return `${groups.join(":")}::/64`;
+}
+
+/** The caller as stored with a request row: keyed, so a database dump does not give the addresses back. */
+export function clientIpHash(headers: Headers, secret: string): string {
+  return createHmac("sha256", secret).update(clientKey(clientIp(headers))).digest("hex");
 }

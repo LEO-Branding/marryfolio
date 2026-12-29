@@ -280,7 +280,7 @@ export async function rotateGuestToken(ctx: TenantContext, id: string): Promise<
 
 /**
  * Public lookup (no tenant context): null for a malformed or unknown token, a revoked guest, or a
- * wedding that is not live. `lock` row-locks the guest inside the caller's transaction.
+ * wedding that is not live or whose workspace is suspended. `lock` row-locks the guest inside the caller's transaction.
  */
 export async function liveGuestByToken(
   db: DbOrTx,
@@ -293,7 +293,16 @@ export async function liveGuestByToken(
     .select({ guest: g, wedding: w })
     .from(g)
     .innerJoin(w, and(eq(w.tenantId, g.tenantId), eq(w.id, g.weddingId)))
-    .where(and(eq(g.token, token), isNull(g.revokedAt), isNotNull(w.publishedAt), isNull(w.unpublishedAt)));
+    .innerJoin(schema.tenants, eq(schema.tenants.id, g.tenantId))
+    .where(
+      and(
+        eq(g.token, token),
+        isNull(g.revokedAt),
+        isNotNull(w.publishedAt),
+        isNull(w.unpublishedAt),
+        isNull(schema.tenants.suspendedAt),
+      ),
+    );
   const [row] = await (opts.lock ? query.for("update", { of: g }) : query);
   return row ?? null;
 }

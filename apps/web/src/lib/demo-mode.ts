@@ -1,5 +1,7 @@
 // Pure on purpose: proxy.ts imports it, and the proxy must not pull in @/lib/server.
-import { clientIp, createRateLimiter } from "./rate-limit";
+import { clientIp, clientKey, createRateLimiter } from "./rate-limit";
+
+export { clientKey };
 
 export const DEMO_PATH = "/demo";
 export const DEMO_SESSION_PATH = "/api/demo/session";
@@ -43,19 +45,6 @@ export function demoVerdict(method: string, rawPath: string): DemoVerdict {
   if (read) return pathname.startsWith("/api/exports/") ? "export" : "read";
   if (pathname.startsWith("/api")) return OPEN_WRITES[`${method} ${pathname}`] ?? "blocked";
   return "action";
-}
-
-/** One household or office owns a whole IPv6 /64, so counting single addresses would limit nobody. */
-export function clientKey(ip: string): string {
-  if (!ip.includes(":")) return ip;
-  // IPv4-mapped (::ffff:203.0.113.7): the IPv4 address is the caller.
-  if (ip.includes(".")) return ip.slice(ip.lastIndexOf(":") + 1);
-  const [head = "", tail] = ip.toLowerCase().split("::");
-  const left = head === "" ? [] : head.split(":");
-  const right = tail ? tail.split(":") : [];
-  const zeros = tail === undefined ? [] : Array<string>(Math.max(0, 8 - left.length - right.length)).fill("0");
-  const groups = [...left, ...zeros, ...right].slice(0, 4).map((g) => g.replace(/^0+(?=.)/, ""));
-  return `${groups.join(":")}::/64`;
 }
 
 /** Hits per minute, per caller and for everybody together (the app runs as one container). */

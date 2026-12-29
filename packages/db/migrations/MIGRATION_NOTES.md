@@ -126,3 +126,19 @@ ALTER TABLE "weddings" DROP CONSTRAINT "weddings_currency_check";
 ALTER TABLE "weddings" DROP COLUMN "currency";
 DELETE FROM drizzle.__drizzle_migrations WHERE created_at = (SELECT max(created_at) FROM drizzle.__drizzle_migrations);
 ```
+
+## 0006 public sign-up and suspension
+
+Adds `signup_requests` (non-tenant: a mailed sign-up token, stored hashed, with an HMAC of the visitor's IP),
+`rate_limit` (non-tenant: better-auth's limiter counters, holds raw client IPs) and the nullable
+`tenants.suspended_at` and `tenants.suspended_reason`. Purely additive.
+
+Rollback (pending sign-up links and suspensions are lost): deploy the previous version first, then
+
+```sql
+DROP TABLE "signup_requests";
+DROP TABLE "rate_limit";
+ALTER TABLE "tenants" DROP COLUMN "suspended_at";
+ALTER TABLE "tenants" DROP COLUMN "suspended_reason";
+DELETE FROM drizzle.__drizzle_migrations WHERE created_at = (SELECT max(created_at) FROM drizzle.__drizzle_migrations);
+```

@@ -39,6 +39,16 @@ export {
   peekInvite,
 } from "./tenancy/invites.js";
 export {
+  completeSignup,
+  peekSignup,
+  purgeSignupRequests,
+  requestSignup,
+  SIGNUP_COUNTRIES,
+  SIGNUP_LIMITS,
+  type SignupCountry,
+} from "./tenancy/signup.js";
+export { workspaceSlug } from "./tenancy/slug.js";
+export {
   AUDIT_PAGE_SIZE,
   actorOf,
   audit,
@@ -89,13 +99,16 @@ export {
 export { sendInviteMail, tryEnqueueInviteMail, type InviteMailInput } from "./mail/invite-mail.js";
 export {
   asPlatformActor,
+  assertPlatformAdmin,
   banUser,
   createTenantWithAdmin,
   findUsers,
   isUniqueViolation,
+  liftTenantSuspension,
   listTenants,
   reissueTenantAdminInvite,
   renameTenant,
+  suspendTenant,
   unbanUser,
   type CreateTenantWithAdminInput,
   type PlatformActor,

@@ -206,6 +206,7 @@ describe("main", () => {
     expect(out.join("\n").split("\n")).toEqual([
       "0 19 * * * cd /opt/demo && docker compose run --rm -T web app-job reset-demo >> /var/log/wedplan-reset-demo.log 2>&1",
       "*/5 * * * * cd /opt/demo && docker compose run --rm -T web app-job mail >> /var/log/wedplan-mail.log 2>&1",
+      "30 18 * * * cd /opt/demo && docker compose run --rm -T web app-job signup-cleanup >> /var/log/wedplan-signup-cleanup.log 2>&1",
     ]);
   });
 

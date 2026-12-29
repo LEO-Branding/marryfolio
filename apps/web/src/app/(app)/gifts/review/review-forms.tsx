@@ -1,6 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { Result } from "@/components/action-result";
+import { RefusalLink, Result } from "@/components/action-result";
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/native-select";
 import { useActionForm } from "@/lib/use-action-form";
@@ -37,6 +37,7 @@ export function ReviewControls({
             </Button>
           </div>
           <Result state={suggestState} />
+          <RefusalLink state={suggestState} />
         </form>
       )}
       <form {...formProps} className="flex flex-col gap-2">
@@ -64,6 +65,7 @@ export function ReviewControls({
           </Button>
         </fieldset>
         <Result state={state} />
+        <RefusalLink state={state} />
       </form>
     </div>
   );

@@ -1,8 +1,14 @@
 import { UnauthorizedError } from "@app/auth";
-import { ForbiddenError } from "@app/core";
+import { CORE_XLSX_EXPORT, ForbiddenError } from "@app/core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({ apiContext: vi.fn(), assertCan: vi.fn(), rows: vi.fn(), localeFor: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  apiContext: vi.fn(),
+  assertCan: vi.fn(),
+  has: vi.fn(),
+  rows: vi.fn(),
+  localeFor: vi.fn(),
+}));
 
 vi.mock("@/lib/api-context", () => ({ apiContext: mocks.apiContext }));
 vi.mock("@/lib/app-locale", () => ({ localeFor: mocks.localeFor }));
@@ -33,7 +39,12 @@ const call = (id: string, qs = "format=csv") =>
 
 beforeEach(() => {
   vi.clearAllMocks();
-  mocks.apiContext.mockResolvedValue({ tenantId: "t", timezone: "Asia/Ho_Chi_Minh" });
+  mocks.apiContext.mockResolvedValue({
+    tenantId: "t",
+    timezone: "Asia/Ho_Chi_Minh",
+    entitlements: { has: mocks.has },
+  });
+  mocks.has.mockResolvedValue(true);
   mocks.rows.mockResolvedValue([{ name: "=cmd", at: new Date("2026-01-31T17:30:00Z") }]);
   mocks.localeFor.mockResolvedValue("vi");
 });
@@ -94,5 +105,26 @@ describe("GET /api/exports/[id]", () => {
     expect(res.headers.get("Content-Disposition")).toMatch(/\.xlsx"$/);
     const bytes = new Uint8Array(await res.arrayBuffer());
     expect(String.fromCharCode(bytes[0]!, bytes[1]!)).toBe("PK");
+  });
+
+  it("without the feature: xlsx is refused before any row is read, csv still downloads", async () => {
+    mocks.has.mockResolvedValue(false);
+    const res = await call("test.people", "format=xlsx");
+    expect(res.status).toBe(403);
+    expect(await res.json()).toEqual({ error: "feature_not_in_plan" });
+    expect(mocks.has).toHaveBeenCalledWith({ db: undefined, tenantId: "t" }, CORE_XLSX_EXPORT);
+    expect(mocks.rows).not.toHaveBeenCalled();
+    expect((await call("test.people")).status).toBe(200);
+  });
+
+  it.each(["csv", "xlsx"])("a role without the export's action is told forbidden for %s, not the plan", async (format) => {
+    mocks.has.mockResolvedValue(false);
+    mocks.assertCan.mockImplementationOnce(() => {
+      throw new ForbiddenError("forbidden");
+    });
+    const res = await call("test.people", `format=${format}`);
+    expect(res.status).toBe(403);
+    expect(await res.json()).toEqual({ error: "forbidden" });
+    expect(mocks.rows).not.toHaveBeenCalled();
   });
 });

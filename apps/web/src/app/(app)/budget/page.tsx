@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { getWedding, GUEST_SIDES } from "@app/module-wedding";
@@ -6,6 +7,7 @@ import { formatMoney } from "@app/shared/format";
 import { Forbidden } from "@/components/forbidden";
 import { appLocale } from "@/lib/app-locale";
 import { getContext } from "@/lib/context";
+import { xlsxLink } from "@/lib/export-links";
 import { formatDate } from "@/lib/format";
 import {
   BudgetItemForm,
@@ -40,6 +42,8 @@ export default async function BudgetPage() {
   if (!wedding) redirect("/wedding/setup");
   const locale = await appLocale();
   const t = await getTranslations({ locale, namespace: "budget" });
+  const tc = await getTranslations({ locale, namespace: "common" });
+  const xlsx = await xlsxLink(ctx, "budget.all");
   const canWrite = ctx.policy.can(ctx.role, BUDGET_WRITE);
   const { currency, categories, totals } = await getBudget(ctx);
   const money = (n: number) => formatMoney(n, currency);
@@ -56,9 +60,16 @@ export default async function BudgetPage() {
         <a href="/api/exports/budget.all?format=csv" className="rounded border px-3 py-2 text-sm">
           {t("exportCsv")}
         </a>
-        <a href="/api/exports/budget.all?format=xlsx" className="rounded border px-3 py-2 text-sm">
-          {t("exportXlsx")}
-        </a>
+        {xlsx &&
+          (xlsx.pro ? (
+            <Link href={xlsx.href} className="rounded border px-3 py-2 text-sm">
+              {tc("excelPro")}
+            </Link>
+          ) : (
+            <a href={xlsx.href} className="rounded border px-3 py-2 text-sm">
+              {t("exportXlsx")}
+            </a>
+          ))}
       </div>
 
       <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3">

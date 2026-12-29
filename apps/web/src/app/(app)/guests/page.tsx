@@ -31,6 +31,7 @@ import { NativeSelect } from "@/components/ui/native-select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { appLocale } from "@/lib/app-locale";
 import { getContext } from "@/lib/context";
+import { xlsxLink } from "@/lib/export-links";
 import { filterGuests, STATUS_FILTERS } from "@/lib/guest-filter";
 import { guestLink } from "@/lib/guest-link";
 import { sortGuests } from "@/lib/guest-sort";
@@ -65,6 +66,7 @@ export default async function GuestsPage({
   const tp = await getTranslations({ locale, namespace: "print" });
   const tc = await getTranslations({ locale, namespace: "common" });
   const canPrint = ctx.policy.can(ctx.role, GUESTS_PRINT);
+  const xlsx = await xlsxLink(ctx, "guests.all");
   const q = await searchParams;
   const filter = {
     side: first(q.side),
@@ -125,9 +127,15 @@ export default async function GuestsPage({
               <DropdownMenuItem asChild>
                 <a href="/api/exports/guests.all?format=csv">{t("exportCsv")}</a>
               </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <a href="/api/exports/guests.all?format=xlsx">{t("exportXlsx")}</a>
-              </DropdownMenuItem>
+              {xlsx && (
+                <DropdownMenuItem asChild>
+                  {xlsx.pro ? (
+                    <Link href={xlsx.href}>{tc("excelPro")}</Link>
+                  ) : (
+                    <a href={xlsx.href}>{t("exportXlsx")}</a>
+                  )}
+                </DropdownMenuItem>
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
         }

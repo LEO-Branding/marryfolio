@@ -3,6 +3,7 @@ import type { z } from "zod";
 import { messagesFor } from "@/lib/i18n";
 import { inviteSchema } from "./invite";
 import { tenantCreateSchema, tenantRenameSchema, userBanSchema } from "./platform";
+import { signupCompleteSchema, signupRequestSchema } from "./signup";
 import { generalSchema, inviteCreateSchema, roleChangeSchema } from "./settings";
 
 // These schemas' messages are `errors.fields` keys that schemaFailure translates; a plain sentence would reach a
@@ -19,6 +20,13 @@ const bad: [string, z.ZodType, Record<string, unknown>][] = [
   ["general", generalSchema, { name: "", timezone: "Mars/Base" }],
   ["invite create", inviteCreateSchema, { email: "no", role: "root" }],
   ["role change", roleChangeSchema, { membershipId: "m", role: "owner" }],
+  ["signup request", signupRequestSchema, { email: "no" }],
+  ["signup", signupCompleteSchema, { token: "t", name: " ", password: "short", workspaceName: " ", country: "us" }],
+  [
+    "signup long",
+    signupCompleteSchema,
+    { token: "t", name: "x".repeat(201), password: "x".repeat(129), workspaceName: "x".repeat(81), country: "vn" },
+  ],
 ];
 
 describe("form schema messages", () => {

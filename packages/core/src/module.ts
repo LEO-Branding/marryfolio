@@ -69,6 +69,8 @@ export type FilePurposeDef<A extends string> = {
   mimes: readonly string[];
   writeAction: A;
   readAction: A;
+  /** A feature of the module; an upload needs the tenant to have it, reading a stored file does not. */
+  feature?: string;
   canRead?: (ctx: TenantContext, file: FileMeta) => Promise<boolean>;
 };
 
@@ -188,7 +190,12 @@ export function validateModules(mods: readonly ModuleDefinition<string>[]): void
     }
     for (const f of m.features ?? []) claim(m.id, "feature id", f);
     for (const t of m.mailTemplates ?? []) claim(m.id, "mail template key", t.key);
-    for (const p of m.filePurposes ?? []) claim(m.id, "file purpose id", p.id);
+    for (const p of m.filePurposes ?? []) {
+      claim(m.id, "file purpose id", p.id);
+      if (p.feature !== undefined && !(m.features ?? []).includes(p.feature)) {
+        throw new Error(`module ${m.id}: file purpose ${p.id} uses feature not in module: ${p.feature}`);
+      }
+    }
     for (const e of m.exports ?? []) claim(m.id, "export id", e.id);
     for (const i of m.imports ?? []) claim(m.id, "import id", i.id);
     for (const n of m.nav ?? []) {

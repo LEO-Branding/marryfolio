@@ -3,7 +3,7 @@ import { and, count, eq, schema } from "@app/db";
 import { addDays, daysBetween, todayIn } from "@app/shared/dates";
 import { assignMissingInviteCodes, lockInviteCodes, takenInviteCodes } from "../guests.js";
 import { getWedding } from "../weddings.js";
-import { createGiftEntry } from "./entries.js";
+import { recordGiftEntry } from "./entries.js";
 import { statementExternalRef } from "./statement-import.js";
 
 // Demo gift ledger of the sample wedding. Guests are matched by display name: the guest list is
@@ -50,10 +50,10 @@ const VN: Dataset = {
     "Lý Gia Bảo": "8W26P",
   },
   cash: [
-    { guest: "Nguyễn Văn Nam", amount: 1_000_000, receivedOn: "2026-12-20", note: "phong bì, mã K7M4Q" },
-    { guest: "Trần Văn Hải", amount: 2_000_000, receivedOn: "2026-12-20", note: "phong bì, mã V9N9R" },
-    { guest: "Phạm Đức Anh", amount: 500_000, receivedOn: "2026-12-20", note: "phong bì, mã VXTMB" },
-    { guest: "Nguyễn Hữu Thành", amount: 1_000_000, receivedOn: "2026-12-20", note: "phong bì, mã 3BJ7P" },
+    { guest: "Nguyễn Văn Nam", amount: 1_000_000, receivedOn: "2027-12-19", note: "phong bì, mã K7M4Q" },
+    { guest: "Trần Văn Hải", amount: 2_000_000, receivedOn: "2027-12-19", note: "phong bì, mã V9N9R" },
+    { guest: "Phạm Đức Anh", amount: 500_000, receivedOn: "2027-12-19", note: "phong bì, mã VXTMB" },
+    { guest: "Nguyễn Hữu Thành", amount: 1_000_000, receivedOn: "2027-12-19", note: "phong bì, mã 3BJ7P" },
   ],
 };
 
@@ -246,7 +246,7 @@ export async function seedGiftsDemo(ctx: TenantContext, opts?: { now?: Date }): 
       skip(`envelope of ${c.guest}`);
       continue;
     }
-    await createGiftEntry(ctx, { guestId: guest.id, amount: c.amount, method: "cash", receivedOn: c.receivedOn, note: c.note });
+    await recordGiftEntry(ctx, { guestId: guest.id, amount: c.amount, method: "cash", receivedOn: c.receivedOn, note: c.note });
   }
   if (data.batch) await seedBatch(ctx, wedding.id, data.batch);
 }

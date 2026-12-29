@@ -1,6 +1,7 @@
 // Public surface of the gifts module, imported as "@app/module-wedding/gifts".
 export { giftsModule } from "./module.js";
 export { GIFTS_READ, GIFTS_WRITE } from "./permissions.js";
+export { GIFTS_GUEST_QR, GIFTS_RECORDS } from "../features.js";
 export { assignMissingInviteCodes, findGuestByInviteCode } from "../guests.js";
 export {
   GIFT_METHODS,

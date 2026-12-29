@@ -10,6 +10,9 @@ export interface Entitlements {
   has(scope: { db: DbOrTx; tenantId: string }, feature: string): Promise<boolean>;
 }
 
+/** Downloading an export as XLSX; CSV never needs it. */
+export const CORE_XLSX_EXPORT = "core.xlsxExport";
+
 /** The default of a context built without a provider: fail closed. */
 export const DENY_ALL_ENTITLEMENTS: Entitlements = { has: async () => false };
 

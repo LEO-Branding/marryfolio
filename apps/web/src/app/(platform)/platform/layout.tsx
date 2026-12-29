@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { requirePlatformAdmin } from "@/lib/admin-guard";
 import { requestLocale } from "@/lib/app-locale";
+import { extraPlatformTabs } from "@/lib/edition-ui";
 import { Button } from "@/components/ui/button";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 
@@ -9,11 +10,13 @@ import { LocaleSwitcher } from "@/components/locale-switcher";
 // can skip layouts, and server actions are public endpoints).
 export default async function PlatformLayout({ children }: { children: React.ReactNode }) {
   await requirePlatformAdmin();
-  const t = await getTranslations({ locale: await requestLocale(), namespace: "platform" });
+  const locale = await requestLocale();
+  const t = await getTranslations({ locale, namespace: "platform" });
 
   const tabs = [
     { href: "/platform/tenants", label: t("layout.tabs.tenants") },
     { href: "/platform/users", label: t("layout.tabs.users") },
+    ...extraPlatformTabs.map((tab) => ({ href: tab.href, label: tab.label(locale) })),
     { href: "/admin/ops", label: t("layout.tabs.ops") },
   ];
 
@@ -28,7 +31,7 @@ export default async function PlatformLayout({ children }: { children: React.Rea
           </Button>
         </div>
       </div>
-      <nav className="flex gap-1 border-b border-border">
+      <nav className="flex flex-wrap gap-1 border-b border-border">
         {tabs.map((tab) => (
           <Button key={tab.href} asChild variant="ghost" className="h-11 rounded-b-none px-4 md:h-9">
             <Link href={tab.href}>{tab.label}</Link>

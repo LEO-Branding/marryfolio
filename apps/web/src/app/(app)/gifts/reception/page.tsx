@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { NotFoundError } from "@app/core";
+import { hasFeature, NotFoundError } from "@app/core";
 import { eventLabel, getGuest, getWedding, guestRsvpStatuses, listEvents, type GuestView } from "@app/module-wedding";
-import { GIFTS_WRITE, guestAttendance, listGiftEntries } from "@app/module-wedding/gifts";
+import { GIFTS_RECORDS, GIFTS_WRITE, guestAttendance, listGiftEntries } from "@app/module-wedding/gifts";
 import { todayIn } from "@app/shared/dates";
 import { Card, CardContent } from "@/components/ui/card";
 import { LabeledBadge } from "@/components/patterns/labeled-badge";
 import { PageHeader } from "@/components/patterns/page-header";
 import { StatusBadge } from "@/components/patterns/status-badge";
 import { Forbidden } from "@/components/forbidden";
+import { PlanNotice } from "@/components/plan-notice";
 import { appLocale } from "@/lib/app-locale";
 import { getContext } from "@/lib/context";
 import { formatMoney } from "@/lib/format";
@@ -24,6 +25,7 @@ export default async function ReceptionPage({
 }) {
   const ctx = await getContext();
   if (!ctx.policy.can(ctx.role, GIFTS_WRITE)) return <Forbidden />;
+  if (!(await hasFeature(ctx, GIFTS_RECORDS))) return <PlanNotice ctx={ctx} />;
   const locale = await appLocale();
   const t = await getTranslations({ locale, namespace: "gifts" });
   const tg = await getTranslations({ locale, namespace: "guests" });

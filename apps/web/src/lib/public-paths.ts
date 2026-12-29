@@ -14,6 +14,11 @@ export const PUBLIC_PATHS = [
   "/g/",
   "/t/",
   "/api/public/",
+  // 404 unless public sign-up is on.
+  "/terms",
+  "/privacy",
+  "/legal",
+  "/signup",
 ] as const;
 
 // A trailing-slash entry is a prefix; the others match exactly or as a directory ("/login/x").

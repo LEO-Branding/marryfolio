@@ -8,24 +8,30 @@ import { SLUG_RE, type Wedding } from "./weddings.js";
 export type PublicInvitation = { wedding: Wedding; events: WeddingEvent[]; timeZone: string };
 export type GuestInvitation = PublicInvitation & { guest: Guest; submitted: boolean };
 
+const t = schema.tenants;
 const w = schema.weddings;
 const ev = schema.weddingEvents;
 const ge = schema.guestEvents;
 const eventOrder = [asc(ev.sort), asc(ev.startsAt), asc(ev.id)];
 
 async function tenantTimeZone(db: Db, tenantId: string): Promise<string> {
-  const [row] = await db.select({ timezone: schema.tenants.timezone }).from(schema.tenants).where(eq(schema.tenants.id, tenantId));
+  const [row] = await db.select({ timezone: t.timezone }).from(t).where(eq(t.id, tenantId));
   return row!.timezone;
 }
 
-/** A live wedding by its public slug with the events every visitor may see (family-only ones excluded); else null. */
+/**
+ * A live wedding by its public slug with the events every visitor may see (family-only ones excluded); else
+ * null, also for a suspended workspace.
+ */
 export async function findPublishedBySlug(db: Db, slug: string): Promise<PublicInvitation | null> {
   if (typeof slug !== "string" || !SLUG_RE.test(slug)) return null;
-  const [wedding] = await db
-    .select()
+  const [row] = await db
+    .select({ wedding: w })
     .from(w)
-    .where(and(eq(w.slug, slug), isNotNull(w.publishedAt), isNull(w.unpublishedAt)));
-  if (!wedding) return null;
+    .innerJoin(t, eq(t.id, w.tenantId))
+    .where(and(eq(w.slug, slug), isNotNull(w.publishedAt), isNull(w.unpublishedAt), isNull(t.suspendedAt)));
+  if (!row) return null;
+  const { wedding } = row;
   const events = await db
     .select()
     .from(ev)
@@ -70,7 +76,7 @@ function referencesFile(node: unknown, fileId: string): boolean {
 
 /**
  * The public file gate: a `wedding.image` referenced as `{ fileId }` in the published content of a live wedding of
- * the file's own tenant. `saveContent` does not check that a fileId belongs to the tenant, so this is what keeps
+ * the file's own tenant, which must not be suspended. `saveContent` does not check that a fileId belongs to the tenant, so this is what keeps
  * another tenant's private file private.
  */
 export async function isPublishedWeddingImage(
@@ -81,6 +87,7 @@ export async function isPublishedWeddingImage(
   const [wedding] = await db
     .select({ content: w.publishedContent })
     .from(w)
-    .where(and(eq(w.tenantId, file.tenantId), isNotNull(w.publishedAt), isNull(w.unpublishedAt)));
+    .innerJoin(t, eq(t.id, w.tenantId))
+    .where(and(eq(w.tenantId, file.tenantId), isNotNull(w.publishedAt), isNull(w.unpublishedAt), isNull(t.suspendedAt)));
   return wedding !== undefined && referencesFile(wedding.content, file.id);
 }

@@ -15,6 +15,9 @@ export const INVALID_STATE_REASONS = [
   "slug_taken",
   "cannot_ban_self",
   "import_already_committed",
+  "signup_busy",
+  "signup_link_invalid",
+  "invite_limit",
 ] as const;
 // Modules add their own reasons, so the accepted type stays open while the base list is still suggested.
 export type InvalidStateReason = (typeof INVALID_STATE_REASONS)[number] | (string & {});

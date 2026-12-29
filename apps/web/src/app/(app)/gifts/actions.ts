@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { assertCan, InvalidStateError, NotFoundError, ValidationError } from "@app/core";
+import { assertCan, InvalidStateError, NotFoundError, requireFeature, ValidationError } from "@app/core";
 import { GUEST_SIDES } from "@app/module-wedding";
 import {
   commitStatement,
@@ -12,6 +12,7 @@ import {
   deleteImportBatch,
   findGuestByInviteCode,
   GIFT_METHODS,
+  GIFTS_RECORDS,
   GIFTS_WRITE,
   resolveReviewItem,
   setAttendance,
@@ -27,6 +28,7 @@ import { appLocale } from "@/lib/app-locale";
 import { assertDemoRoom } from "@/lib/demo-rows";
 import { translatorFor } from "@/lib/i18n";
 import { parseMoneyInput } from "@/lib/money";
+import { planGate } from "@/lib/plan";
 import { weddingValidationState } from "@/lib/wedding-errors";
 
 // Every action authorizes inside the module call (assertCan); a page hiding a control is not enforcement.
@@ -36,7 +38,8 @@ async function ui() {
   const t = translatorFor(locale, "gifts");
   const invalid = translatorFor(locale, "wedding")("errors.invalid");
   const opts: RunOptions = { onValidationError: (err) => weddingValidationState(err, locale) };
-  return { t, invalid, opts };
+  const upgrade = translatorFor(locale, "errors")("upgrade");
+  return { t, invalid, opts, upgrade };
 }
 
 const revalidate = () => revalidatePath("/gifts", "layout");
@@ -74,32 +77,36 @@ function toInput(f: Fields): GiftInput {
 }
 
 export async function createGiftAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  const { t, invalid, opts } = await ui();
-  return runAction(
+  const { t, invalid, opts, upgrade } = await ui();
+  const plan = planGate();
+  const state = await runAction(
     z.object(fields(invalid)),
     formData,
     async (raw, ctx) => {
       await assertDemoRoom(ctx, "giftEntries");
-      await createGiftEntry(ctx, toInput(raw));
+      await plan.watch(ctx, createGiftEntry(ctx, toInput(raw)));
       revalidate();
       return t("created");
     },
     { ...opts, demo: "open" },
   );
+  return plan.link(state, upgrade);
 }
 
 export async function updateGiftAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  const { t, invalid, opts } = await ui();
-  return runAction(
+  const { t, invalid, opts, upgrade } = await ui();
+  const plan = planGate();
+  const state = await runAction(
     z.object({ ...fields(invalid), id: z.uuid() }),
     formData,
     async ({ id, ...raw }, ctx) => {
-      await updateGiftEntry(ctx, id, toInput(raw));
+      await plan.watch(ctx, updateGiftEntry(ctx, id, toInput(raw)));
       revalidate();
       return t("saved");
     },
     { ...opts, demo: "open" },
   );
+  return plan.link(state, upgrade);
 }
 
 type Translate = Awaited<ReturnType<typeof ui>>["t"];
@@ -143,18 +150,20 @@ async function runLocalized<S extends z.ZodType>(
 }
 
 export async function commitStatementAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  const { t, invalid, opts } = await ui();
-  return runLocalized(
+  const { t, invalid, opts, upgrade } = await ui();
+  const plan = planGate();
+  const state = await runLocalized(
     t,
     z.object({ fileId: z.uuid(), side: z.enum(GUEST_SIDES, { error: invalid }) }),
     formData,
     async ({ fileId, side }, ctx) => {
-      const result = await commitStatement(ctx, fileDeps, fileId, side);
+      const result = await plan.watch(ctx, commitStatement(ctx, fileDeps, fileId, side));
       revalidate();
       redirect(result.review > 0 ? "/gifts/review" : "/gifts");
     },
     opts,
   );
+  return plan.link(state, upgrade);
 }
 
 export async function deleteBatchAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
@@ -167,8 +176,9 @@ export async function deleteBatchAction(_prev: ActionState, formData: FormData):
 }
 
 export async function resolveReviewAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  const { t, invalid, opts } = await ui();
-  return runLocalized(
+  const { t, invalid, opts, upgrade } = await ui();
+  const plan = planGate();
+  const state = await runLocalized(
     t,
     z
       .object({
@@ -179,16 +189,18 @@ export async function resolveReviewAction(_prev: ActionState, formData: FormData
       .refine((v) => v.kind !== "assign" || (v.guestId ?? "") !== "", { path: ["guestId"], error: invalid }),
     formData,
     async ({ id, kind, guestId }, ctx) => {
-      await resolveReviewItem(ctx, id, kind === "assign" ? { kind, guestId: guestId! } : { kind });
+      await plan.watch(ctx, resolveReviewItem(ctx, id, kind === "assign" ? { kind, guestId: guestId! } : { kind }));
       revalidate();
       return t("queue.resolved");
     },
     { ...opts, demo: "open" },
   );
+  return plan.link(state, upgrade);
 }
 
 export async function receptionLookupAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  const { t, opts } = await ui();
+  const { t, opts, upgrade } = await ui();
+  const plan = planGate();
   let unknown = false;
   const state = await runLocalized(
     t,
@@ -197,6 +209,8 @@ export async function receptionLookupAction(_prev: ActionState, formData: FormDa
     async ({ code, eventId }, ctx) => {
       // Looking a code up reads guests, which a viewer may do; the desk itself is a write surface.
       assertCan(ctx, GIFTS_WRITE);
+      // The module lookup is open (invite codes are free), so the desk asks for the plan before it looks anything up.
+      await plan.watch(ctx, requireFeature(ctx, GIFTS_RECORDS));
       const guest = await findGuestByInviteCode(ctx, code);
       if (!guest) {
         unknown = true;
@@ -209,27 +223,30 @@ export async function receptionLookupAction(_prev: ActionState, formData: FormDa
     },
     { ...opts, demo: "open" },
   );
-  return unknown ? { ok: false, error: t("desk.unknownCode") } : state;
+  return unknown ? { ok: false, error: t("desk.unknownCode") } : plan.link(state, upgrade);
 }
 
 export async function checkInAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  const { t, invalid, opts } = await ui();
-  return runLocalized(
+  const { t, invalid, opts, upgrade } = await ui();
+  const plan = planGate();
+  const state = await runLocalized(
     t,
     z.object({ guestId: z.uuid(), eventId: z.uuid(), attended: z.enum(["true", "false"], { error: invalid }) }),
     formData,
     async ({ guestId, eventId, attended }, ctx) => {
-      await setAttendance(ctx, guestId, eventId, attended === "true");
+      await plan.watch(ctx, setAttendance(ctx, guestId, eventId, attended === "true"));
       revalidate();
       return attended === "true" ? t("desk.checkedIn") : t("desk.checkInCleared");
     },
     { ...opts, demo: "open" },
   );
+  return plan.link(state, upgrade);
 }
 
 export async function receptionGiftAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  const { t, invalid, opts } = await ui();
-  return runLocalized(
+  const { t, invalid, opts, upgrade } = await ui();
+  const plan = planGate();
+  const state = await runLocalized(
     t,
     z.object({
       guestId: z.uuid(),
@@ -239,18 +256,22 @@ export async function receptionGiftAction(_prev: ActionState, formData: FormData
     formData,
     async ({ guestId, amount, currency }, ctx) => {
       await assertDemoRoom(ctx, "giftEntries");
-      const entry = await createGiftEntry(ctx, {
-        guestId,
-        amount: parseMoneyInput(amount) ?? 0,
-        currency: blankToNull(currency) ?? undefined,
-        method: "cash",
-        receivedOn: todayIn(ctx.timezone, new Date()),
-      });
+      const entry = await plan.watch(
+        ctx,
+        createGiftEntry(ctx, {
+          guestId,
+          amount: parseMoneyInput(amount) ?? 0,
+          currency: blankToNull(currency) ?? undefined,
+          method: "cash",
+          receivedOn: todayIn(ctx.timezone, new Date()),
+        }),
+      );
       revalidate();
       return t("desk.envelopeSaved", { amount: formatMoney(entry.amount, entry.currency) });
     },
     { ...opts, demo: "open" },
   );
+  return plan.link(state, upgrade);
 }
 
 export async function deleteGiftAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

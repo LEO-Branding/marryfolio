@@ -68,14 +68,15 @@ export type AttentionItem = { key: "review" | "pending"; n: number; href: "/gift
 /**
  * null means the tile is not allowed for the role (its data was never read), so it yields no item; 0 yields none either.
  * The review link goes to /gifts/review, which needs gifts.write: a role that may only read gifts must not get a link
- * that ends in a forbidden page.
+ * that ends in a forbidden page. Nor one to a queue the workspace's plan does not let anyone work through.
  */
 export function attentionItems(
   input: { reviewCount: number | null; pending: number | null },
   can: (action: string) => boolean,
+  opts: { giftRecords: boolean },
 ): AttentionItem[] {
   const items: AttentionItem[] = [];
-  if (can(GIFTS_WRITE) && input.reviewCount !== null && input.reviewCount > 0) items.push({ key: "review", n: input.reviewCount, href: "/gifts/review" });
+  if (can(GIFTS_WRITE) && opts.giftRecords && input.reviewCount !== null && input.reviewCount > 0) items.push({ key: "review", n: input.reviewCount, href: "/gifts/review" });
   if (input.pending !== null && input.pending > 0) items.push({ key: "pending", n: input.pending, href: "/rsvp" });
   return items;
 }

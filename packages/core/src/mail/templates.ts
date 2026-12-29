@@ -97,6 +97,8 @@ export type SendTemplateInput = {
   dedupeKey?: string;
   mailDomain: string;
   locale?: Locale;
+  /** Ignores the tenant's edited text, From name and Reply-To: built-in text, sent in the app's name. */
+  ignoreTenantOverrides?: boolean;
 };
 
 export function createMailTemplates(defs: MailTemplateDef[], opts: { appName: string }) {
@@ -216,9 +218,11 @@ export function createMailTemplates(defs: MailTemplateDef[], opts: { appName: st
 
   /** Renders before any insert; callers dispatch only after their own transaction commits. */
   async function send(tx: DbOrTx, m: SendTemplateInput): Promise<{ id: string } | null> {
-    const eff = await effective(tx, m.tenantId, m.key, m.locale);
+    // Who the mail speaks as; the outbox row stays the tenant's either way.
+    const voice = m.ignoreTenantOverrides ? null : m.tenantId;
+    const eff = await effective(tx, voice, m.key, m.locale);
     const rendered = renderTemplate(eff.subject, eff.body, m.vars);
-    const sender = await senderForTenant(tx, m.tenantId, m.mailDomain, opts.appName);
+    const sender = await senderForTenant(tx, voice, m.mailDomain, opts.appName);
     return enqueueMail(tx, {
       tenantId: m.tenantId,
       kind: m.key,
@@ -233,7 +237,7 @@ export function createMailTemplates(defs: MailTemplateDef[], opts: { appName: st
     });
   }
 
-  return { list: () => [...defs], get, effective, save, reset, send };
+  return { appName: opts.appName, list: () => [...defs], get, effective, save, reset, send };
 }
 
 export type MailTemplates = ReturnType<typeof createMailTemplates>;

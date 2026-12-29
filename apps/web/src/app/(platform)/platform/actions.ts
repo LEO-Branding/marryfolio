@@ -6,9 +6,11 @@ import {
   banUser,
   createTenantWithAdmin,
   dispatchNow,
+  liftTenantSuspension,
   reissueTenantAdminInvite,
   renameTenant,
   safeErr,
+  suspendTenant,
   unbanUser,
 } from "@app/core";
 import { runPlatformAction, type ActionState } from "@/lib/action";
@@ -16,6 +18,8 @@ import {
   tenantCreateSchema,
   tenantReinviteSchema,
   tenantRenameSchema,
+  tenantSuspendSchema,
+  tenantUnsuspendSchema,
   userBanSchema,
   userUnbanSchema,
 } from "@/lib/forms/platform";
@@ -57,7 +61,8 @@ export async function createTenantAction(_prev: ActionState, formData: FormData)
       // After the commit and never fatal: the tenant exists and the link is shown either way. A row
       // that is not sent here stays queued for the next `mail` run.
       try {
-        await dispatchNow({ db, mailer: requireMailer(), log: logger, now: () => new Date() }, res.mailId);
+        const sent = await dispatchNow({ db, mailer: requireMailer(), log: logger, now: () => new Date() }, res.mailId);
+        if (sent === "failed") return { message, notice: (await platformT())("actions.mailFailed") };
       } catch (err) {
         logger.error({ err: safeErr(err) }, "tenant admin invite email dispatch failed");
       }
@@ -88,7 +93,8 @@ export async function reinviteTenantAction(_prev: ActionState, formData: FormDat
     if (!canMail) return { message, headline, notice: (await platformT())("actions.mailNotConfigured") };
     if (res.mailId) {
       try {
-        await dispatchNow({ db, mailer: requireMailer(), log: logger, now: () => new Date() }, res.mailId);
+        const sent = await dispatchNow({ db, mailer: requireMailer(), log: logger, now: () => new Date() }, res.mailId);
+        if (sent === "failed") return { message, headline, notice: (await platformT())("actions.mailFailed") };
       } catch (err) {
         logger.error({ err: safeErr(err) }, "tenant admin re-invite email dispatch failed");
       }
@@ -102,6 +108,22 @@ export async function renameTenantAction(_prev: ActionState, formData: FormData)
     await renameTenant(actor, tenantId, name);
     revalidatePath("/platform/tenants");
     return (await platformT())("actions.tenantRenamed");
+  });
+}
+
+export async function suspendTenantAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  return runPlatformAction(tenantSuspendSchema, formData, async (input, actor) => {
+    await suspendTenant(actor, input);
+    revalidatePath("/platform/tenants");
+    return (await platformT())("actions.tenantSuspended");
+  });
+}
+
+export async function liftTenantSuspensionAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  return runPlatformAction(tenantUnsuspendSchema, formData, async ({ tenantId }, actor) => {
+    await liftTenantSuspension(actor, tenantId);
+    revalidatePath("/platform/tenants");
+    return (await platformT())("actions.tenantSuspensionLifted");
   });
 }
 

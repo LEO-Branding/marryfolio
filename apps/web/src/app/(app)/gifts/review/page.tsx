@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { GIFTS_WRITE, listReviewQueue, type ReviewItem } from "@app/module-wedding/gifts";
+import { hasFeature } from "@app/core";
+import { GIFTS_RECORDS, GIFTS_WRITE, listReviewQueue, type ReviewItem } from "@app/module-wedding/gifts";
 import { Forbidden } from "@/components/forbidden";
 import { PageHeader } from "@/components/patterns/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { PlanNotice } from "@/components/plan-notice";
 import { appLocale } from "@/lib/app-locale";
 import { getContext } from "@/lib/context";
 import { formatDate, formatMoney } from "@/lib/format";
@@ -14,6 +16,7 @@ import { ReviewControls } from "./review-forms";
 export default async function ReviewPage() {
   const ctx = await getContext();
   if (!ctx.policy.can(ctx.role, GIFTS_WRITE)) return <Forbidden />;
+  if (!(await hasFeature(ctx, GIFTS_RECORDS))) return <PlanNotice ctx={ctx} />;
   const locale = await appLocale();
   const t = await getTranslations({ locale, namespace: "gifts" });
   const [items, { options }] = await Promise.all([listReviewQueue(ctx), loadGiftFormContext(ctx)]);

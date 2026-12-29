@@ -13,7 +13,7 @@ import { ForbiddenError, InvalidStateError, ValidationError } from "./errors.js"
  */
 export async function createAccount(
   auth: Auth,
-  input: { email: string; name: string; password: string },
+  input: { email: string; name: string; password: string; emailVerified?: boolean },
 ): Promise<{ userId: string }> {
   try {
     return await createUserWithPassword(auth, input);

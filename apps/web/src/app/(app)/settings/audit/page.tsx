@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { Forbidden } from "@/components/forbidden";
 import { appLocale } from "@/lib/app-locale";
 import { getContext } from "@/lib/context";
+import { extraAuditFilter, extraAuditLabel } from "@/lib/edition-ui";
 import { formatDateTimeFor } from "@/lib/format";
 
 // Codes written by core and the modules; labels live in `settings.audit.events.<group>.<name>`.
@@ -21,6 +22,8 @@ const AUDIT_CODES = [
   "tenant.create",
   "tenant.rename",
   "tenant.reinvite",
+  "tenant.suspend",
+  "tenant.unsuspend",
   "user.ban",
   "user.unban",
   "import.commit",
@@ -39,6 +42,7 @@ const AUDIT_CODES = [
   "guest.revoke",
   "guest.rotateToken",
   "rsvp.submit",
+  "signup.complete",
 ];
 
 type Params = Record<string, string | string[] | undefined>;
@@ -51,7 +55,9 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
   if (!ctx.policy.can(ctx.role, "audit.read")) return <Forbidden />;
   const locale = await appLocale();
   const t = await getTranslations({ locale, namespace: "settings" });
-  const eventLabel = (code: string) => (AUDIT_CODES.includes(code) ? t(`audit.events.${code}`) : code);
+  const codes = [...AUDIT_CODES, ...extraAuditFilter()];
+  const eventLabel = (code: string) =>
+    AUDIT_CODES.includes(code) ? t(`audit.events.${code}`) : (extraAuditLabel(code, locale) ?? code);
   const sp = await searchParams;
   const action = one(sp.action);
   const actorUserId = one(sp.actor);
@@ -85,7 +91,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
           {t("audit.action")}
           <select name="action" defaultValue={action ?? ""} className="rounded border px-2 py-1">
             <option value="">{t("audit.all")}</option>
-            {AUDIT_CODES.map((value) => (
+            {codes.map((value) => (
               <option key={value} value={value}>
                 {eventLabel(value)}
               </option>

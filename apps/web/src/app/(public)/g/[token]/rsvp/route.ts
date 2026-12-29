@@ -25,6 +25,7 @@ export async function POST(req: Request, { params }: Ctx): Promise<Response> {
       now: new Date(),
       mailDomain: mailDomainOrNull(),
       baseUrl: env.BETTER_AUTH_URL,
+      onMailCapped: (tenantId) => logger.warn({ tenantId }, "rsvp mail not queued: the daily limit is reached"),
     });
   } catch (err) {
     logger.error({ err: safeErr(err) }, "rsvp submit failed");

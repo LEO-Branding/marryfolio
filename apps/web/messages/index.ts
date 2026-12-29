@@ -12,6 +12,8 @@ import giftsJa from "./gifts/ja.json";
 import giftsVi from "./gifts/vi.json";
 import guestsJa from "./guests/ja.json";
 import guestsVi from "./guests/vi.json";
+import legalJa from "./legal/ja.json";
+import legalVi from "./legal/vi.json";
 import mailJa from "./mail/ja.json";
 import mailVi from "./mail/vi.json";
 import opsJa from "./ops/ja.json";
@@ -50,6 +52,7 @@ export const vi = {
   overview: overviewVi,
   platform: platformVi,
   errors: errorsVi,
+  legal: legalVi,
 };
 
 export const ja = {
@@ -69,4 +72,5 @@ export const ja = {
   overview: overviewJa,
   platform: platformJa,
   errors: errorsJa,
+  legal: legalJa,
 };

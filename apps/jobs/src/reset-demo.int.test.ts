@@ -269,7 +269,7 @@ describe("reset-demo on a demo deployment", () => {
       return [on("vn_thanh_hon"), on("jp_kyoshiki")];
     };
     expect(await main(["seed-demo", "--tenant-slug", "demo-vn", "--tenant-name", "Demo VN"], demoEnv)).toBe(0);
-    expect((await firstDay())[0]).toBe("2026-12-19T03:30:00.000Z");
+    expect((await firstDay())[0]).toBe("2027-12-18T03:30:00.000Z");
     // The nightly run at 19:00 UTC is already the next day in both markets.
     await job.run({ ...deps(demoEnv), now: () => new Date("2027-11-10T19:00:00Z") }, {});
     expect(await firstDay()).toEqual(["2028-01-08T03:30:00.000Z", "2028-01-08T02:00:00.000Z"]);

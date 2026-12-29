@@ -7,7 +7,7 @@ import {
   type Mailer,
   type MailMessage,
 } from "@app/mail";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it, vi } from "vitest";
 import { ForbiddenError } from "../errors.js";
 import { jobSummaryOf } from "../jobs/job-error.js";
 import { addMember, closeTestDb, makeTenantCtx, testDb } from "../test/db.js";
@@ -528,7 +528,11 @@ describe("dispatchNow", () => {
     const { mailer } = fakeMailer([
       new MailError("permanent", "Resend responded with HTTP 422", 422),
     ]);
-    expect(await dispatchNow(deps(mailer), id)).toBe("failed");
+    const error = vi.fn();
+    expect(await dispatchNow({ ...deps(mailer), log: { ...log, error } as MailDeps["log"] }, id)).toBe("failed");
+    // The row has no next attempt, so this line is the only trace: it names the row, never the address.
+    expect(error).toHaveBeenCalledWith({ emailOutboxId: id }, expect.any(String));
+    expect(JSON.stringify(error.mock.calls)).not.toContain("@");
   });
 });
 

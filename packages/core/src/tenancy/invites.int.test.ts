@@ -374,3 +374,41 @@ describe("expireInvitesCreatedBy", () => {
     await expectReason(peekInvite(db, usedByMe.token), "invite_used");
   });
 });
+
+describe("daily invite limit", () => {
+  const invite = (ctx: Parameters<typeof createInvite>[0], dailyLimit?: number) =>
+    createInvite(ctx, { email: email(), role: "member" }, dailyLimit === undefined ? undefined : { dailyLimit });
+
+  it("refuses the 11th invite of a tenant in 24 hours, and only of that tenant", async () => {
+    const admin = await makeTenantCtx(db);
+    for (let i = 0; i < 10; i++) await invite(admin, 10);
+    await expectReason(invite(admin, 10), "invite_limit");
+    await expect(invite(await makeTenantCtx(db), 10)).resolves.toBeTruthy();
+  });
+
+  it("counts only the last 24 hours", async () => {
+    const admin = await makeTenantCtx(db);
+    for (let i = 0; i < 10; i++) await invite(admin, 10);
+    await db
+      .update(schema.invites)
+      .set({ createdAt: sql`now() - interval '25 hours'` })
+      .where(eq(schema.invites.tenantId, admin.tenantId));
+    await expect(invite(admin, 10)).resolves.toBeTruthy();
+  });
+
+  it("holds under 12 concurrent calls", async () => {
+    const admin = await makeTenantCtx(db);
+    for (let i = 0; i < 9; i++) await invite(admin, 10);
+    // Open every pooled connection first: calls that wait for a connection run one after another and cannot race.
+    await Promise.all(Array.from({ length: 4 }, () => db.execute(sql`select pg_sleep(0.1)`)));
+    const results = await Promise.allSettled(Array.from({ length: 12 }, () => invite(admin, 10)));
+    expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(1);
+    const refused = results.filter((r) => r.status === "rejected");
+    expect(new Set(refused.map((r) => (r.reason as InvalidStateError).code))).toEqual(new Set(["invite_limit"]));
+  });
+
+  it("has no limit without opts", async () => {
+    const admin = await makeTenantCtx(db);
+    for (let i = 0; i < 11; i++) await invite(admin);
+  });
+});

@@ -4,6 +4,7 @@ import {
   crc16Ccitt,
   giftQrAccountIndex,
   giftQrPayload,
+  giftQrPayloadWithoutCode,
   pickGiftAccount,
   resolveBankBin,
   tlv,
@@ -74,6 +75,27 @@ describe("vietqrPayload", () => {
       ["00", "970436"],
       ["01", "0011001234567"],
     ]);
+  });
+
+  it("keeps the payload without an amount byte-identical", () => {
+    expect(vietqrPayload(input)).toBe(
+      "00020101021138570010A00000072701270006970436011300110012345670208QRIBFTTA53037045802VN62180814MUNGCUOI K7M2Q6304FDAC",
+    );
+  });
+
+  it("carries an amount as a dynamic QR with tag 54 right after the currency", () => {
+    const p = vietqrPayload({ ...input, amount: 490000 });
+    expect(p.startsWith("000201010212")).toBe(true);
+    expect(p).toContain("53037045406490000");
+    expect(readTlv(p).map(([id]) => id)).toEqual(["00", "01", "38", "53", "54", "58", "62", "63"]);
+    expect(p.slice(-4)).toBe(crc16Ccitt(p.slice(0, -4)));
+    expect(vietqrPayload({ ...input, amount: 9_999_999_999_999 })).toContain("54139999999999999");
+  });
+
+  it("rejects an amount that is not a positive integer of at most 13 digits", () => {
+    for (const amount of [0, -1, 1.5, Number.NaN, Number.POSITIVE_INFINITY, 10_000_000_000_000]) {
+      expect(() => vietqrPayload({ ...input, amount }), String(amount)).toThrow("amount");
+    }
   });
 
   it("strips spaces and dashes from the account number", () => {
@@ -231,5 +253,27 @@ describe("giftQrAccountIndex", () => {
     expect(giftQrAccountIndex({ content: { gift: { enabled: false, accounts } }, guest: guest("groom") })).toBeNull();
     expect(giftQrAccountIndex({ content: { gift: { enabled: true, accounts } }, guest: guest("groom", null) })).toBeNull();
     expect(giftQrAccountIndex({ content: null, guest: guest("groom") })).toBeNull();
+  });
+});
+
+describe("giftQrPayloadWithoutCode", () => {
+  const vcb = (accountNumber: string, side: string, over: object = {}) => ({ bankName: "Vietcombank", accountNumber, side, ...over });
+  const content = {
+    couple: { groom: { name: "Minh" }, bride: { name: "Hà" } },
+    gift: { enabled: true, accounts: [vcb("111", "groom"), vcb("222", "bride", { qr: { fileId: "f" } })] },
+  };
+  const guest = { inviteCode: "K7M2Q", side: "bride" as const };
+
+  it("pays the guest's picked account with the couple's note, even where that account has an uploaded image", () => {
+    expect(giftQrPayloadWithoutCode({ content, guest })).toBe(
+      vietqrPayload({ bin: "970436", accountNumber: "222", note: "MUNGCUOI MINH HA" }),
+    );
+  });
+
+  it("is null when no account can pay, and never throws", () => {
+    expect(giftQrPayloadWithoutCode({ content: { gift: { enabled: true, accounts: [{ bankName: "X", accountNumber: "1" }] } }, guest })).toBeNull();
+    expect(giftQrPayloadWithoutCode({ content: { gift: { ...content.gift, declined: true } }, guest })).toBeNull();
+    expect(giftQrPayloadWithoutCode({ content, guest: { ...guest, inviteCode: null } })).toBeNull();
+    expect(giftQrPayloadWithoutCode({ content: null, guest })).toBeNull();
   });
 });

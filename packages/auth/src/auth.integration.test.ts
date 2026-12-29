@@ -1,3 +1,4 @@
+import { randomInt } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { createDb, schema, eq, type Db } from "@app/db";
 import { admin } from "better-auth/plugins";
@@ -172,7 +173,8 @@ describe("auth integration", () => {
 
   describe("password reset and rate limits", () => {
     const ORIGIN = "http://localhost:3000";
-    // The limiter's memory store is module-global (shared by every createAuth), so each test uses its own IPs.
+    // Limiter rows are shared by every auth instance and outlive the run, so each test uses its own random IPs.
+    const newIp = () => `10.${randomInt(1, 256)}.${randomInt(256)}.${randomInt(256)}`;
     function post(a: Auth, path: string, body: unknown, ip: string) {
       return a.handler(
         new Request(`${ORIGIN}/api/auth${path}`, {
@@ -197,8 +199,9 @@ describe("auth integration", () => {
       const onReset = vi.fn(async () => undefined);
       const a = fresh(onReset);
       const body = { redirectTo: "/reset-password" };
-      const known = await post(a, "/request-password-reset", { email, ...body }, "10.0.1.1");
-      const unknown = await post(a, "/request-password-reset", { email: `nobody${Date.now()}@example.com`, ...body }, "10.0.1.1");
+      const ip = newIp();
+      const known = await post(a, "/request-password-reset", { email, ...body }, ip);
+      const unknown = await post(a, "/request-password-reset", { email: `nobody${Date.now()}@example.com`, ...body }, ip);
       expect(known.status).toBe(200);
       expect(unknown.status).toBe(200);
       expect(onReset).toHaveBeenCalledTimes(1);
@@ -220,31 +223,56 @@ describe("auth integration", () => {
       const a = fresh(async ({ url }) => {
         resetUrl = url;
       });
-      await post(a, "/request-password-reset", { email, redirectTo: "/reset-password" }, "10.0.5.1");
+      const ip = newIp();
+      await post(a, "/request-password-reset", { email, redirectTo: "/reset-password" }, ip);
       const token = /\/reset-password\/([^?]+)/.exec(resetUrl)?.[1];
       if (!token) throw new Error(`no reset token in ${resetUrl}`);
-      const done = await post(a, "/reset-password", { newPassword: "another-pass-456", token }, "10.0.5.1");
+      const done = await post(a, "/reset-password", { newPassword: "another-pass-456", token }, ip);
       expect(done.status).toBe(200);
 
       expect(await sessionsOf()).toEqual([]);
       await db.delete(schema.user).where(eq(schema.user.email, email));
     });
 
-    it("sign-in rate limit is per client ip", async () => {
+    it("sign-in rate limit is per client ip and kept in the database", async () => {
       const a = fresh();
       const bad = { email: "nobody@example.com", password: "wrong-password" };
+      const ip = newIp();
       for (let i = 0; i < 60; i++) {
-        expect((await post(a, "/sign-in/email", bad, "10.0.2.1")).status).not.toBe(429);
+        expect((await post(a, "/sign-in/email", bad, ip)).status).not.toBe(429);
       }
-      expect((await post(a, "/sign-in/email", bad, "10.0.2.1")).status).toBe(429);
-      expect((await post(a, "/sign-in/email", bad, "10.0.2.2")).status).not.toBe(429);
-    }, 60_000); // each failed sign-in hashes a password
+      expect((await post(a, "/sign-in/email", bad, ip)).status).toBe(429);
+      expect((await post(a, "/sign-in/email", bad, newIp())).status).not.toBe(429);
+
+      // The memory store is module-global, so only the row proves the counter survives a restart.
+      const row = eq(schema.rateLimit.key, `${ip}|/sign-in/email`);
+      expect(await db.select().from(schema.rateLimit).where(row)).toHaveLength(1);
+      await db.delete(schema.rateLimit).where(row);
+      expect((await post(a, "/sign-in/email", bad, ip)).status).not.toBe(429);
+    }, 180_000); // each failed sign-in hashes a password
+
+    it("opening a reset link keeps the token out of the limiter; performing the reset is still counted", async () => {
+      const a = fresh();
+      const ip = newIp();
+      const token = `tok${randomInt(1e9)}${Date.now()}`;
+      await a.handler(
+        new Request(`${ORIGIN}/api/auth/reset-password/${token}?callbackURL=%2Freset-password`, {
+          headers: { "cf-connecting-ip": ip },
+        }),
+      );
+      const rows = (path: string) => db.select().from(schema.rateLimit).where(eq(schema.rateLimit.key, `${ip}|${path}`));
+      expect(await rows(`/reset-password/${token}`)).toHaveLength(0);
+      await post(a, "/reset-password", { newPassword: "another-pass-456", token }, ip);
+      expect(await rows("/reset-password")).toHaveLength(1);
+      await db.delete(schema.rateLimit).where(eq(schema.rateLimit.key, `${ip}|/reset-password`));
+    });
 
     it("get-session is not throttled by the global rule", async () => {
       const a = fresh();
+      const ip = newIp();
       for (let i = 0; i < 150; i++) {
         const res = await a.handler(
-          new Request(`${ORIGIN}/api/auth/get-session`, { headers: { "cf-connecting-ip": "10.0.3.1" } }),
+          new Request(`${ORIGIN}/api/auth/get-session`, { headers: { "cf-connecting-ip": ip } }),
         );
         expect(res.status).not.toBe(429);
       }
@@ -253,10 +281,11 @@ describe("auth integration", () => {
     it("password reset request is limited to 30 per hour per ip", async () => {
       const a = fresh(async () => undefined);
       const req = { email: "nobody@example.com", redirectTo: "/reset-password" };
+      const ip = newIp();
       for (let i = 0; i < 30; i++) {
-        expect((await post(a, "/request-password-reset", req, "10.0.4.1")).status).toBe(200);
+        expect((await post(a, "/request-password-reset", req, ip)).status).toBe(200);
       }
-      expect((await post(a, "/request-password-reset", req, "10.0.4.1")).status).toBe(429);
+      expect((await post(a, "/request-password-reset", req, ip)).status).toBe(429);
     });
   });
 });

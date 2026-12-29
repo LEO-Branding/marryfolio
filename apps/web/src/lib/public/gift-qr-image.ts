@@ -1,8 +1,10 @@
+import type { Entitlements } from "@app/core";
 import type { Db } from "@app/db";
 import { getTemplate, qrSvgPath } from "@app/invitation-templates";
 import { findGuestInvitation, findPublishedBySlug } from "@app/module-wedding";
 import { sharedGiftQrPayload } from "@app/module-wedding/vietqr";
-import { guestGiftQr } from "@/lib/gift-qr";
+import { guestGiftQr, guestGiftQrWithoutCode } from "@/lib/gift-qr";
+import { guestQrAllowed } from "./guest-qr-allowed";
 
 /**
  * The QR as a standalone SVG for an `<img>`. The white background and black modules are explicit: an image has no
@@ -39,12 +41,14 @@ const svgResponse = (svg: string) =>
 
 /**
  * `/g/<token>/gift-qr`: the guest's VietQR gift code, on the same terms as the guest page (404 for an unknown or
- * revoked token or a wedding that is not live) and only from published content.
+ * revoked token or a wedding that is not live) and only from published content. Without the per-guest QR feature the
+ * same URL answers with the couple's shared note, because a page opened before may still load it.
  */
-export async function guestGiftQrResponse(db: Db, token: string): Promise<Response> {
+export async function guestGiftQrResponse(db: Db, token: string, entitlements: Entitlements): Promise<Response> {
   const inv = await findGuestInvitation(db, token);
-  const live = inv !== null && inv.wedding.publishedTemplateId !== null && inv.wedding.publishedContent !== null;
-  const svg = live ? giftQrSvg(guestGiftQr(inv.wedding.publishedContent, inv.guest)) : null;
+  if (inv === null || inv.wedding.publishedTemplateId === null || inv.wedding.publishedContent === null) return notFound();
+  const build = (await guestQrAllowed(db, entitlements, inv.wedding.tenantId)) ? guestGiftQr : guestGiftQrWithoutCode;
+  const svg = giftQrSvg(build(inv.wedding.publishedContent, inv.guest));
   return svg === null ? notFound() : svgResponse(svg);
 }
 

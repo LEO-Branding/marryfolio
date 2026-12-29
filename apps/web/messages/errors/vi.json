@@ -2,6 +2,8 @@
   "generic": "Đã có lỗi, vui lòng thử lại.",
   "forbidden": "Bạn không có quyền thực hiện thao tác này.",
   "featureNotInPlan": "Tính năng này thuộc gói Pro.",
+  "upgrade": "Nâng cấp lên Pro",
+  "askAdminToUpgrade": "Hãy nhờ quản trị viên nâng cấp.",
   "notFound": "Không tìm thấy dữ liệu.",
   "check": "Vui lòng kiểm tra lại các trường.",
   "invalidValue": "Giá trị không hợp lệ.",
@@ -29,7 +31,10 @@
     "role_not_allowed": "Vai trò này không được phép với thao tác đã chọn.",
     "slug_taken": "Mã định danh này đã được dùng cho một tổ chức khác.",
     "cannot_ban_self": "Bạn không thể tự khoá chính mình.",
-    "import_already_committed": "Tệp này đã được nhập trước đó."
+    "import_already_committed": "Tệp này đã được nhập trước đó.",
+    "signup_busy": "Có quá nhiều yêu cầu đăng ký. Vui lòng thử lại sau.",
+    "signup_link_invalid": "Liên kết đăng ký không hợp lệ, đã hết hạn hoặc đã được sử dụng.",
+    "invite_limit": "Tổ chức đã đạt giới hạn lời mời trong 24 giờ. Vui lòng thử lại sau."
   },
   "mail": {
     "auth": "Resend từ chối: khoá API sai hoặc thiếu quyền, hoặc tên miền gửi chưa được xác minh.",
@@ -47,7 +52,8 @@
     "tooLarge": "Tệp quá lớn",
     "unsupported": "Định dạng tệp không được hỗ trợ",
     "failed": "Không tải lên được tệp, vui lòng thử lại.",
-    "demo": "Bản demo không nhận tệp tải lên."
+    "demo": "Bản demo không nhận tệp tải lên.",
+    "plan": "Tính năng này thuộc gói Pro."
   },
   "fields": {
     "tenantNameRequired": "Vui lòng nhập tên tổ chức.",
@@ -62,7 +68,10 @@
     "reasonTooLong": "Lý do tối đa 500 ký tự.",
     "personNameRequired": "Vui lòng nhập họ tên",
     "passwordTooShort": "Mật khẩu tối thiểu 10 ký tự",
-    "passwordTooLong": "Mật khẩu tối đa 128 ký tự"
+    "passwordTooLong": "Mật khẩu tối đa 128 ký tự",
+    "termsRequired": "Vui lòng đồng ý với điều khoản để tiếp tục.",
+    "workspaceNameTooLong": "Tên tối đa 80 ký tự.",
+    "countryInvalid": "Vui lòng chọn quốc gia."
   },
   "demo": {
     "blocked": "Bản demo không hỗ trợ thao tác này.",

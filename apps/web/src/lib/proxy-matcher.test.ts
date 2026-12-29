@@ -19,6 +19,11 @@ describe("isPublicPath", () => {
       "/api/auth/sign-in/email",
       "/api/health",
       "/no-access",
+      "/terms",
+      "/privacy",
+      "/legal",
+      "/signup",
+      "/signup/abc",
     ]) {
       expect(isPublicPath(p), p).toBe(true);
     }
@@ -40,6 +45,8 @@ describe("isPublicPath", () => {
       "/api/publicx/files/1",
       "/api/files/abc",
       "/wedding/preview",
+      "/legalx",
+      "/signupx",
     ]) {
       expect(isPublicPath(p), p).toBe(false);
     }
@@ -59,6 +66,10 @@ describe("isPublicPath", () => {
       "/g/",
       "/t/",
       "/api/public/",
+      "/terms",
+      "/privacy",
+      "/legal",
+      "/signup",
     ]);
   });
 });
@@ -102,6 +113,11 @@ describe("proxy without a session cookie", () => {
     const api = proxy(new NextRequest("http://localhost/api/files/abc"));
     expect(api.status).toBe(401);
     expect(await api.json()).toEqual({ error: "unauthenticated" });
+  });
+
+  it('lets "/" through to the page that picks where a visitor goes, and nothing below it', () => {
+    expect(proxy(new NextRequest("http://localhost/")).headers.get("location")).toBeNull();
+    expect(proxy(new NextRequest("http://localhost/overview")).headers.get("location")).toBe("http://localhost/login");
   });
 
   it("lets public API paths through", () => {

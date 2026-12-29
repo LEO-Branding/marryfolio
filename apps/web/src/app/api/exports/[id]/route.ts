@@ -1,4 +1,4 @@
-import { DEFAULT_EXPORT_MAX_ROWS, assertCan, localize, safeErr } from "@app/core";
+import { CORE_XLSX_EXPORT, DEFAULT_EXPORT_MAX_ROWS, assertCan, localize, requireFeature, safeErr } from "@app/core";
 import { resolveColumns, toCsv, toXlsx } from "@app/core/export";
 import { exportById } from "@app/app-config";
 import { formatDateIn } from "@app/shared/format";
@@ -23,6 +23,7 @@ export async function GET(req: Request, { params }: Ctx): Promise<Response> {
     if (!def) return Response.json({ error: "not_found" }, { status: 404 });
 
     assertCan(ctx, def.action);
+    if (format === "xlsx") await requireFeature(ctx, CORE_XLSX_EXPORT);
     const cap = def.maxRows ?? DEFAULT_EXPORT_MAX_ROWS;
     // Headers, sheet name and label-like cells in the requester's language; the importers accept either language.
     const locale = await localeFor(ctx);

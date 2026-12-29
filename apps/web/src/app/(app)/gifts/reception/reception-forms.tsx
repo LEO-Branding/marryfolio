@@ -2,7 +2,7 @@
 import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
-import { Result } from "@/components/action-result";
+import { RefusalLink, Result } from "@/components/action-result";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -56,6 +56,7 @@ export function LookupForm({ events, eventId }: { events: { id: string; label: s
         {t("find")}
       </Button>
       <Result state={state} />
+      <RefusalLink state={state} />
     </form>
   );
 }
@@ -79,6 +80,7 @@ export function CheckInForm({ guestId, eventId, attended }: { guestId: string; e
         {t("attended")}
       </Button>
       <Result state={state} />
+      <RefusalLink state={state} />
     </form>
   );
 }
@@ -113,6 +115,7 @@ export function EnvelopeForm({ guestId, currency }: { guestId: string; currency:
         {t("save")}
       </Button>
       <Result state={state} />
+      <RefusalLink state={state} />
     </form>
   );
 }

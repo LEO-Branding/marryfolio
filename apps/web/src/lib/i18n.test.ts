@@ -44,6 +44,7 @@ describe("messages", () => {
       "overview",
       "platform",
       "errors",
+      "legal",
     ]);
     expect(Object.keys(ja)).toEqual(Object.keys(vi));
   });

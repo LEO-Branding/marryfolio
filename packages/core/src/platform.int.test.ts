@@ -10,12 +10,14 @@ import {
   banUser,
   createTenantWithAdmin,
   findUsers,
+  liftTenantSuspension,
   listTenants,
   reissueTenantAdminInvite,
   renameTenant,
+  suspendTenant,
   unbanUser,
 } from "./platform.js";
-import { createInvite, peekInvite } from "./tenancy/invites.js";
+import { acceptInvite, acceptInviteAsExisting, createInvite, peekInvite } from "./tenancy/invites.js";
 import { addMember, closeTestDb, ctxAs, makeTenantCtx, makeUser, testDb } from "./test/db.js";
 
 const db = testDb();
@@ -393,5 +395,80 @@ describe("better-auth admin endpoints", () => {
         expect(res.status, `${method} /admin/${p}`).toBe(404);
       }
     }
+  });
+});
+
+describe("suspend a workspace", () => {
+  const listed = async (actor: Awaited<ReturnType<typeof makeAdmin>>["actor"], id: string) =>
+    (await listTenants(actor)).find((t) => t.id === id);
+
+  it("marks the workspace, lifts it again, and audits both as platform events", async () => {
+    const admin = await makeAdmin();
+    const a = await makeTenantCtx(db);
+    expect((await listed(admin.actor, a.tenantId))?.suspendedAt).toBeNull();
+
+    await suspendTenant(admin.actor, { tenantId: a.tenantId, reason: "  phishing page  " });
+    expect((await listed(admin.actor, a.tenantId))?.suspendedAt).toBeInstanceOf(Date);
+    const [row] = await db.select().from(schema.tenants).where(eq(schema.tenants.id, a.tenantId));
+    expect(row!.suspendedReason).toBe("phishing page");
+
+    await liftTenantSuspension(admin.actor, a.tenantId);
+    const [after] = await db.select().from(schema.tenants).where(eq(schema.tenants.id, a.tenantId));
+    expect(after).toMatchObject({ suspendedAt: null, suspendedReason: null });
+
+    const events = await db.select().from(schema.auditEvents).where(eq(schema.auditEvents.targetId, a.tenantId));
+    expect(events.map((e) => e.action).sort()).toEqual(["tenant.suspend", "tenant.unsuspend"]);
+    for (const e of events) expect(e).toMatchObject({ tenantId: null, actorUserId: admin.id, targetType: "tenant" });
+  });
+
+  it("refuses an empty or over-long reason, an unknown workspace and a non-admin actor", async () => {
+    const admin = await makeAdmin();
+    const a = await makeTenantCtx(db);
+    for (const reason of ["   ", "x".repeat(501)]) {
+      await expect(suspendTenant(admin.actor, { tenantId: a.tenantId, reason })).rejects.toBeInstanceOf(
+        ValidationError,
+      );
+    }
+    await expect(suspendTenant(admin.actor, { tenantId: randomUUID(), reason: "x" })).rejects.toBeInstanceOf(
+      NotFoundError,
+    );
+    await expect(liftTenantSuspension(admin.actor, randomUUID())).rejects.toBeInstanceOf(NotFoundError);
+
+    // The actor is checked against the database on every call, not only when it is built.
+    await db.update(schema.user).set({ role: "user" }).where(eq(schema.user.id, admin.id));
+    await expect(suspendTenant(admin.actor, { tenantId: a.tenantId, reason: "x" })).rejects.toBeInstanceOf(
+      ForbiddenError,
+    );
+    await expect(liftTenantSuspension(admin.actor, a.tenantId)).rejects.toBeInstanceOf(ForbiddenError);
+    const [row] = await db.select().from(schema.tenants).where(eq(schema.tenants.id, a.tenantId));
+    expect(row!.suspendedAt).toBeNull();
+  });
+
+  it("makes its open invites read as invalid, creates no user, and leaves them usable after lifting", async () => {
+    const admin = await makeAdmin();
+    const a = await makeTenantCtx(db);
+    const fresh = `sus-${randomUUID()}@example.test`;
+    const forNew = await createInvite(a, { email: fresh, role: "member" });
+    const existing = await signedUp("sus");
+    const forExisting = await createInvite(a, { email: existing.email, role: "member" });
+    await suspendTenant(admin.actor, { tenantId: a.tenantId, reason: "abuse" });
+
+    const invalid = { code: "invite_invalid" };
+    await expect(peekInvite(db, forNew.token)).rejects.toMatchObject(invalid);
+    await expect(
+      acceptInvite(db, auth, { token: forNew.token, name: "New", password: PASSWORD }),
+    ).rejects.toMatchObject(invalid);
+    await expect(
+      acceptInviteAsExisting(db, { token: forExisting.token, userId: existing.userId }),
+    ).rejects.toMatchObject(invalid);
+    expect(await db.select().from(schema.user).where(eq(schema.user.email, fresh))).toEqual([]);
+
+    await liftTenantSuspension(admin.actor, a.tenantId);
+    await expect(
+      acceptInvite(db, auth, { token: forNew.token, name: "New", password: PASSWORD }),
+    ).resolves.toMatchObject({ tenantId: a.tenantId });
+    await expect(
+      acceptInviteAsExisting(db, { token: forExisting.token, userId: existing.userId }),
+    ).resolves.toMatchObject({ tenantId: a.tenantId });
   });
 });

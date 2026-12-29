@@ -1,3 +1,4 @@
+import type { Entitlements } from "@app/core";
 import type { Db } from "@app/db";
 import { absoluteOgUrls, getTemplate, renderInvitation } from "@app/invitation-templates";
 import {
@@ -13,6 +14,7 @@ import { publicGuest } from "@/lib/demo";
 import { demoMode } from "@/lib/demo-mode";
 import { guestGiftQr, withGuestGiftQrImage, withSharedGiftQrImages } from "@/lib/gift-qr";
 import { messagesFor } from "@/lib/i18n";
+import { guestQrAllowed } from "./guest-qr-allowed";
 
 export type PublicPage = { status: 200; html: string; headers: Record<string, string> } | { status: 404 };
 
@@ -44,6 +46,8 @@ function render(
   inv: PublicInvitation,
   view: {
     guest: Guest | null;
+    /** Whether the guest gets their own gift QR; without it their page shows the shared page's. */
+    guestQr: boolean;
     locale: Locale;
     submitted: boolean;
     status: RsvpStatus | null;
@@ -57,11 +61,12 @@ function render(
   const { wedding } = inv;
   const tpl = wedding.publishedTemplateId === null ? null : getTemplate(wedding.publishedTemplateId);
   if (!tpl || wedding.publishedContent === null) return NOT_FOUND;
-  // The guest's own QR wins on /g/; the shared page generates one for each account that has no uploaded image.
+  // The guest's own QR wins on /g/; otherwise one is generated for each account that has no uploaded image.
+  const qrGuest = view.guestQr ? view.guest : null;
   const content =
-    view.guest === null
+    qrGuest === null
       ? withSharedGiftQrImages(wedding.publishedContent, (i) => new URL(`/i/${wedding.slug}/gift-qr/${i}`, view.baseUrl).href)
-      : withGuestGiftQrImage(wedding.publishedContent, view.guest, new URL(`/g/${view.guest.token}/gift-qr`, view.baseUrl).href);
+      : withGuestGiftQrImage(wedding.publishedContent, qrGuest, new URL(`/g/${qrGuest.token}/gift-qr`, view.baseUrl).href);
   const data = buildRenderData({
     wedding,
     templateId: tpl.id,
@@ -75,8 +80,8 @@ function render(
     ui: { rsvp: messagesFor(view.locale).public.rsvp },
     now: view.now,
     secondaryLocale: tpl.secondaryLocale,
-    // Per-guest QR payload for templates that print it (needs the guest's invitation code); the shared page's QR images are set on content above.
-    giftQr: view.guest === null ? "" : guestGiftQr(wedding.publishedContent, view.guest),
+    // Per-guest QR payload for templates that print it (needs the guest's invitation code); shared QR images are set on content above.
+    giftQr: qrGuest === null ? "" : guestGiftQr(wedding.publishedContent, qrGuest),
   });
   const { html } = renderInvitation(tpl, data, { fileUrl, pageHref: view.pageHref });
   const headers: Record<string, string> = {
@@ -94,6 +99,7 @@ export async function renderPublicBySlug(db: Db, slug: string, opts: { now: Date
   if (!inv) return NOT_FOUND;
   return render(inv, {
     guest: null,
+    guestQr: false,
     locale: weddingLocale(inv.wedding),
     submitted: false,
     status: null,
@@ -111,7 +117,7 @@ export async function renderPublicBySlug(db: Db, slug: string, opts: { now: Date
 export async function renderPublicByToken(
   db: Db,
   token: string,
-  opts: { lang: string | null; status: string | null; now: Date; baseUrl: string },
+  opts: { lang: string | null; status: string | null; now: Date; baseUrl: string; entitlements: Entitlements },
 ): Promise<PublicPage> {
   const inv = await findGuestInvitation(db, token);
   if (!inv) return NOT_FOUND;
@@ -119,6 +125,7 @@ export async function renderPublicByToken(
   const status = opts.status !== null && RSVP_STATUSES.includes(opts.status) ? (opts.status as RsvpStatus) : null;
   const page = render(inv, {
     guest: publicGuest(inv.guest, messagesFor(weddingLocale(inv.wedding)).auth.demo.guestName),
+    guestQr: await guestQrAllowed(db, opts.entitlements, inv.wedding.tenantId),
     locale: pickLocale([inv.guest.locale, lang], weddingLocale(inv.wedding)),
     submitted: inv.submitted,
     status,

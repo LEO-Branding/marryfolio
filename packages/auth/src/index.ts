@@ -1,4 +1,4 @@
-export { createAuth, type Auth, type AppRole } from "./auth.js";
+export { createAuth, LONGEST_RATE_LIMIT_WINDOW_SECONDS, type Auth, type AppRole } from "./auth.js";
 export { requireUser, UnauthorizedError } from "./guards.js";
 export {
   createUserWithPassword,

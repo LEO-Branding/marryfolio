@@ -27,5 +27,8 @@ export function inviteLocaleForTimezone(timezone: string): "vi" | "ja" {
 
 const reason = z.string().trim().min(1, "reasonRequired").max(500, "reasonTooLong");
 
+export const tenantSuspendSchema = z.object({ tenantId: z.uuid(), reason });
+export const tenantUnsuspendSchema = z.object({ tenantId: z.uuid() });
+
 export const userBanSchema = z.object({ userId: z.string().min(1), reason });
 export const userUnbanSchema = userBanSchema;

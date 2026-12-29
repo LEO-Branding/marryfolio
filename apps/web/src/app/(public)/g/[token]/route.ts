@@ -1,3 +1,4 @@
+import { entitlements } from "@app/app-config";
 import { safeErr } from "@app/core";
 import { pageResponse, renderPublicByToken } from "@/lib/public/invitation-page";
 import { db, env, logger } from "@/lib/server";
@@ -16,6 +17,7 @@ export async function GET(req: Request, { params }: Ctx): Promise<Response> {
       status: query.get("rsvp"),
       now: new Date(),
       baseUrl: env.BETTER_AUTH_URL,
+      entitlements,
     });
     return pageResponse(page);
   } catch (err) {

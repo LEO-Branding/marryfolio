@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { ValidationError } from "@app/core";
+import { hasFeature, ValidationError } from "@app/core";
 import { GUEST_SIDES } from "@app/module-wedding";
 import {
+  GIFTS_RECORDS,
   GIFTS_WRITE,
   STATEMENT_HEADER_ALIASES,
   listImportBatches,
@@ -11,6 +12,7 @@ import {
 } from "@app/module-wedding/gifts";
 import { Forbidden } from "@/components/forbidden";
 import { PageHeader } from "@/components/patterns/page-header";
+import { PlanNotice } from "@/components/plan-notice";
 import { StatusBadge } from "@/components/patterns/status-badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -36,6 +38,8 @@ export default async function ImportStatementPage({
 }) {
   const ctx = await getContext();
   if (!ctx.policy.can(ctx.role, GIFTS_WRITE)) return <Forbidden />;
+  // The history below stays without the plan: undoing an import is a delete.
+  const canRecord = await hasFeature(ctx, GIFTS_RECORDS);
   const locale = await appLocale();
   const t = await getTranslations({ locale, namespace: "gifts" });
   const q = await searchParams;
@@ -45,7 +49,7 @@ export default async function ImportStatementPage({
 
   let preview: StatementPreview | null = null;
   let problem: string | null = null;
-  if (fileId && UUID_RE.test(fileId)) {
+  if (canRecord && fileId && UUID_RE.test(fileId)) {
     try {
       preview = await previewStatement(ctx, fileDeps, fileId);
     } catch (err) {
@@ -86,27 +90,33 @@ export default async function ImportStatementPage({
       </Link>
       <PageHeader title={t("import.title")} description={t("import.intro")} />
 
-      <Card>
-        <CardContent className="flex flex-col gap-2">
-          <UploadForm side={side} />
-          <p className="text-xs text-muted-foreground">{t("import.xlsNote")}</p>
-        </CardContent>
-      </Card>
+      {canRecord ? (
+        <>
+          <Card>
+            <CardContent className="flex flex-col gap-2">
+              <UploadForm side={side} />
+              <p className="text-xs text-muted-foreground">{t("import.xlsNote")}</p>
+            </CardContent>
+          </Card>
 
-      <details open={problem !== null} className="max-w-2xl text-sm">
-        <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium">
-          {t("import.headersTitle")}
-        </summary>
-        <p className="mt-2 text-xs text-muted-foreground">{t("import.headersHint")}</p>
-        <dl className="mt-2 flex flex-col gap-1">
-          {HEADER_KEYS.map((key) => (
-            <div key={key} className="flex flex-col sm:flex-row sm:gap-2">
-              <dt className="font-medium sm:w-48">{t(`import.header.${key}`)}</dt>
-              <dd className="text-muted-foreground">{STATEMENT_HEADER_ALIASES[key].join(", ")}</dd>
-            </div>
-          ))}
-        </dl>
-      </details>
+          <details open={problem !== null} className="max-w-2xl text-sm">
+            <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium">
+              {t("import.headersTitle")}
+            </summary>
+            <p className="mt-2 text-xs text-muted-foreground">{t("import.headersHint")}</p>
+            <dl className="mt-2 flex flex-col gap-1">
+              {HEADER_KEYS.map((key) => (
+                <div key={key} className="flex flex-col sm:flex-row sm:gap-2">
+                  <dt className="font-medium sm:w-48">{t(`import.header.${key}`)}</dt>
+                  <dd className="text-muted-foreground">{STATEMENT_HEADER_ALIASES[key].join(", ")}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        </>
+      ) : (
+        <PlanNotice ctx={ctx} />
+      )}
 
       {problem && (
         <p role="alert" className="text-sm text-destructive">

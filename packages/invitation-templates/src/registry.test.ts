@@ -45,8 +45,14 @@ describe("registry", () => {
     expect(listTemplates().map((t) => t.id)).toEqual(entries.map((e) => e.id));
   });
 
-  it.runIf(hasPremium)("holds the five premium templates", () => {
-    expect(entries.filter((e) => e.tier === "premium").map((e) => e.id)).toEqual(["jp-sakura", "jp-yohaku", "vn-hong-dao", "vn-trau-cau", "vn-vom-hoa-dao"]);
+  it.runIf(hasPremium)("holds the twenty-five premium templates", () => {
+    expect(entries.filter((e) => e.tier === "premium").map((e) => e.id)).toEqual([
+      "jp-hanabi", "jp-kingyo", "jp-orizuru", "jp-sakura", "jp-sumi",
+      "jp-tsuki", "jp-yohaku", "jp-yuki", "vn-buu-thiep", "vn-cam-thach",
+      "vn-den-troi", "vn-dia-than", "vn-dong-duong", "vn-hong-dao", "vn-loan-phung",
+      "vn-lua", "vn-nha-kinh", "vn-pho-hoi", "vn-rap-phim", "vn-son-mai",
+      "vn-song-bien", "vn-thien-van", "vn-thu-ha-noi", "vn-trau-cau", "vn-vom-hoa-dao",
+    ]);
   });
 
   it("generated/templates.ts is up to date with templates/ (run `pnpm --filter @app/invitation-templates gen`)", () => {

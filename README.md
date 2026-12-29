@@ -4,7 +4,7 @@ Marryfolio is a self-hosted wedding planner and online invitation app. One works
 their invitation from a set of templates, manage guests and per-guest links, collect RSVPs, plan the schedule and
 budget, record money gifts and print invitation cards. The interface is in Vietnamese and Japanese.
 
-This repository is the community edition, version 2.0.0. It is published as one commit per release.
+This repository is the community edition, version 2.2.2. It is published as one commit per release.
 
 - **Install it:** [docs/INSTALL.md](docs/INSTALL.md) · [Tiếng Việt](docs/INSTALL.vi.md) · [日本語](docs/INSTALL.ja.md)
 - **Licence:** GNU Affero General Public License, version 3 ([LICENSE](LICENSE)). Third-party parts keep their own

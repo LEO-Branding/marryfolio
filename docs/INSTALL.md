@@ -21,6 +21,7 @@ answers. Guests never need an account. They open a personal link.
 - **Optional: a [Resend](https://resend.com) account for email,** with a verified sending domain. Without email,
   the app still works. It shows every invite link on screen for you to send yourself. Two things need email: the
   "forgot password" link and the RSVP notifications to the couple. Set up email before real users depend on them.
+  Public sign-up (section 5) needs email too, and while it is on a member's invite is not shown on screen.
 
 ## 2. Get the code
 
@@ -52,6 +53,8 @@ message that names any missing or invalid variable, so a typo shows up immediate
 | `APP_MAIL_DOMAIN` | for email | Your sending domain as verified in Resend, lowercase (e.g. `example.com`). |
 | `RESEND_API_KEY` | for email | A Resend API key with **full access**. The mail job reads delivery status back. |
 | `APP_MAIL_DRY_RUN` | no | Only the value `1` has an effect: mail is recorded but never sent. For test servers only. Never set it in production. |
+| `APP_PUBLIC_SIGNUP` | no | Only the value `1` has an effect: visitors can create their own workspace (section 5, Public sign-up). |
+| `LEGAL_SELLER_NAME`, `LEGAL_SELLER_ADDRESS`, `LEGAL_SELLER_EMAIL`, `LEGAL_EFFECTIVE_DATE` | with sign-up | Who operates the site, shown on the terms, privacy and operator pages. The date is `YYYY-MM-DD` and is also the version of the terms. `LEGAL_SELLER_PHONE` is optional. |
 | `APP_TENANT_UPLOAD_QUOTA_MB` | no | Upload limit per workspace in MB (default 2048). |
 | `LOG_LEVEL` | no | `fatal`, `error`, `warn`, `info` (default), `debug` or `trace`. |
 | `APP_ENV` | no | Set to `production` to make `/api/health` report unhealthy while email is not configured. Use it once you have set up email. |
@@ -197,6 +200,46 @@ docker compose run --rm web app-job promote-platform-admin --email owner@example
 Inside a workspace, admins invite members (to edit together) and viewers (read-only) under
 **Settings → Members**. Roles matter: only admins can publish the invitation and print cards, and viewers never see
 gift amounts or the budget.
+
+### Public sign-up (optional)
+
+With `APP_PUBLIC_SIGNUP=1`, visitors enter their email address at `/signup`, get a link that works once for 24 hours,
+and create their own account and workspace. Leave it unset to keep creating workspaces yourself.
+
+1. The pages at `/terms`, `/privacy` and `/legal` are drafts, not legal advice. Have them checked before you open
+   sign-up.
+2. Set `APP_TENANT_UPLOAD_QUOTA_MB` for your free disk space. Unset, every workspace a stranger creates may store
+   2048 MB, and deleted files stay counted and stored; a full disk stops the whole site. The value is one for the whole
+   deployment, so it also applies to existing workspaces: check what they already use before choosing it.
+3. Set `APP_PUBLIC_SIGNUP=1`, the `LEGAL_*` values, `APP_MAIL_DOMAIN` and `RESEND_API_KEY`, then run
+   `docker compose up -d web`. It cannot be combined with a demo deployment.
+4. Straight after that restart, expire the invites that are still open, so that nobody keeps a link that could claim
+   someone else's address. Not before it: until the new web app serves, a link can still be created and seen. An invite
+   sent in between expires too; send it again.
+
+   ```sh
+   docker compose exec db psql -U app -d wedplan -c \
+     "update invites set expires_at = now() where used_at is null and expires_at > now();"
+   ```
+
+5. Add the daily job that deletes sign-up requests older than 30 days, which the privacy page promises:
+
+   ```
+   30 18 * * * cd /srv/wedplan && docker compose run --rm -T web app-job signup-cleanup >> /var/log/wedplan-signup-cleanup.log 2>&1
+   ```
+
+While sign-up is on, the invite a workspace member sends from **Settings → Members** is only mailed: the link is not
+shown, the mail uses the default text, and a workspace gets 10 invites per 24 hours. A workspace also gets at most
+100 RSVP mails per 24 hours; answers past that are still saved, without a mail.
+
+On `/platform` you can **suspend** a workspace with a reason: its members lose access and its invitation and guest
+pages stop opening, the data is kept, and you can lift it again. Mail already queued is still sent. There is no
+self-service deletion: when someone asks by mail for their data to be deleted, suspend the workspace first, then
+delete its rows in the database and its folder under `/data/uploads/`, after taking a backup. Deleting the workspace's
+rows does not delete people: also delete the user accounts that belonged only to that workspace (never a platform admin),
+their rows in `signup_requests`, and the queued mail sent to their addresses. If account creation is
+ever interrupted and someone is left with an account but no workspace, delete that user in the database so they can
+sign up again.
 
 ## 6. Creating a wedding
 
@@ -376,8 +419,10 @@ each migration's manual rollback, and most of those rollbacks lose the data adde
 
 ## 12. Security notes
 
-- **Run one web container.** The sign-in and password-reset rate limits are counted in memory, per container. Two
-  containers would each allow the full limit.
+- **Rate limits.** Sign-in and password-reset limits are counted in the database, per client address, so a restart
+  does not reset them. The database stores those addresses. There is no separate limit per account.
+- **Run one web container.** The RSVP limits and the demo limits are counted in memory, per container. Two containers
+  would each allow the full limit.
 - **Client IP behind your proxy.** The rate limits key on the client's address, read from `CF-Connecting-IP` first
   and then from the first `X-Forwarded-For` entry.
   - Without Cloudflare in front, your proxy must remove a client-sent `CF-Connecting-IP`, or a client could choose

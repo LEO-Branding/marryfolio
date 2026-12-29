@@ -1,6 +1,7 @@
 import { rokuyo, toLunar } from "@app/calendar";
 import { addDays, daysBetween, todayIn } from "@app/shared/dates";
 import { describe, expect, it } from "vitest";
+import { GIFT_DEMO_DATASETS } from "../gifts/seed.js";
 import { DEMO_JP, DEMO_VN } from "./index.js";
 import type { DemoDataset } from "./types.js";
 import { demoShiftDays, upcomingDataset } from "./upcoming.js";
@@ -10,6 +11,15 @@ const at = (data: DemoDataset, now: string) => upcomingDataset(data, new Date(no
 const day = (iso: string) => iso.slice(0, 10);
 const weekday = (d: string) => new Date(`${d}T00:00:00Z`).getUTCDay();
 const parts = (d: string) => d.split("-").map(Number) as [number, number, number];
+
+describe("fixed VN sample", () => {
+  it("holds the banquet on 19 December 2027 and no string still names the old date", () => {
+    expect(day(DEMO_VN.events.find((e) => e.kind === "vn_tiec_cuoi")!.startsAt)).toBe("2027-12-19");
+    const text = JSON.stringify([DEMO_VN, GIFT_DEMO_DATASETS.vn]);
+    // The old date in any spelling, and its lunar date (12/11 Bính Ngọ).
+    expect(text).not.toMatch(/2026|20\/12|12 tháng 11|Bính Ngọ/);
+  });
+});
 
 describe("upcomingDataset", () => {
   it("VN: moves the whole wedding to a weekend after the new year, past Tết", () => {
@@ -63,6 +73,6 @@ describe("upcomingDataset", () => {
     const before = JSON.stringify(DEMO_VN);
     at(DEMO_VN, "2026-12-22T03:00:00Z");
     expect(JSON.stringify(DEMO_VN)).toBe(before);
-    expect(DEMO_VN.weddingDay).toBe("2026-12-19");
+    expect(DEMO_VN.weddingDay).toBe("2027-12-18");
   });
 });

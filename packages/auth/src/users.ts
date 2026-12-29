@@ -27,7 +27,8 @@ function isUniqueViolation(e: unknown): boolean {
 /** Server-side account creation (public sign-up is disabled). Mirrors better-auth's sign-up route. */
 export async function createUserWithPassword(
   auth: Auth,
-  input: { email: string; name: string; password: string },
+  /** emailVerified only when the caller has proved the address, e.g. by a mailed link. */
+  input: { email: string; name: string; password: string; emailVerified?: boolean },
 ): Promise<{ userId: string }> {
   const ctx = await auth.$context;
   const { minPasswordLength, maxPasswordLength } = ctx.password.config;
@@ -41,7 +42,7 @@ export async function createUserWithPassword(
   let user;
   try {
     user = await ctx.internalAdapter.createUser(
-      { email, name: input.name, emailVerified: false },
+      { email, name: input.name, emailVerified: input.emailVerified ?? false },
       { method: "email-password" },
     );
   } catch (e) {

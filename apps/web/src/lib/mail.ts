@@ -1,11 +1,8 @@
 import { createDryRunMailer, createResendMailer, type Mailer } from "@app/mail";
+import { MAIL_DOMAIN_RE } from "@app/shared/env";
 import { ConfigError } from "./config-error";
 
 type EnvSource = Record<string, string | undefined>;
-
-// Same shape as apps/jobs/src/env.ts: it is compared against the sender address and the DNS records.
-const MAIL_DOMAIN_RE =
-  /^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
 
 /** Null only when unset or blank; a malformed value is a deployment mistake and must not look like "unset". */
 export function optionalMailDomain(env: EnvSource = process.env): string | null {

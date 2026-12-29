@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { NotFoundError } from "@app/core";
+import { NotFoundError, hasFeature } from "@app/core";
 import { getTemplate, listTemplates } from "@app/invitation-templates";
-import { GUESTS_PRINT } from "@app/module-wedding/print";
+import { GUESTS_PRINT, GUESTS_PRINT_SETS } from "@app/module-wedding/print";
 import { PageHeader } from "@/components/patterns/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Forbidden } from "@/components/forbidden";
+import { PlanNotice } from "@/components/plan-notice";
 import { appLocale } from "@/lib/app-locale";
 import { NativeSelect } from "@/components/ui/native-select";
 import { getContext } from "@/lib/context";
@@ -41,6 +42,22 @@ export default async function PrintPage({
   const t = await getTranslations({ locale, namespace: "print" });
   const tg = await getTranslations({ locale, namespace: "guests" });
   const tw = await getTranslations({ locale, namespace: "wedding" });
+  const header = (
+    <>
+      <Link href="/guests" className="text-sm text-muted-foreground hover:underline">
+        {t("back")}
+      </Link>
+      <PageHeader title={t("title")} description={t("intro")} />
+    </>
+  );
+  if (!(await hasFeature(ctx, GUESTS_PRINT_SETS))) {
+    return (
+      <div className="flex flex-col gap-4">
+        {header}
+        <PlanNotice ctx={ctx} />
+      </div>
+    );
+  }
   const query = parsePrintQueryLenient(toSearchParams(await searchParams));
   const { source, groups } = await loadFilteredPrintSource(ctx, {
     guestId: query.guestId,
@@ -50,15 +67,6 @@ export default async function PrintPage({
     if (err instanceof NotFoundError) notFound();
     throw err;
   });
-
-  const header = (
-    <>
-      <Link href="/guests" className="text-sm text-muted-foreground hover:underline">
-        {t("back")}
-      </Link>
-      <PageHeader title={t("title")} description={t("intro")} />
-    </>
-  );
 
   const found = printTemplateOf(source);
   if (!found.ok) {

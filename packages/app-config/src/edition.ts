@@ -9,6 +9,9 @@ export const editionModules = weddingModules;
 // licence does not ask for that. The app shell and the sign-in pages link to it.
 export const editionSourceUrl: string | null = "https://github.com/LEO-Branding/marryfolio";
 
+/** Nothing in this edition is configured, so there is nothing to check. */
+export function assertEditionConfig(): void {}
+
 export function editionEntitlements(mods: readonly ModuleDefinition<string>[]): Entitlements {
   return createCommunityEntitlements(featuresOf(mods));
 }

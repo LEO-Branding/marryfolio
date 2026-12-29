@@ -185,13 +185,19 @@ importers:
       '@app/core':
         specifier: workspace:^
         version: link:../core
+      '@app/db':
+        specifier: workspace:^
+        version: link:../db
       '@app/module-wedding':
         specifier: workspace:^
         version: link:../module-wedding
-    devDependencies:
       '@app/shared':
         specifier: workspace:^
         version: link:../shared
+      zod:
+        specifier: ^4.6.6
+        version: 4.6.7
+    devDependencies:
       '@types/node':
         specifier: ^26.6.5
         version: 26.6.5

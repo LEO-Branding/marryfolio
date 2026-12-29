@@ -6,7 +6,7 @@ import { createLogger } from "@app/shared/logger";
 import { createDb, schema } from "@app/db";
 import { nextCookies } from "better-auth/next-js";
 import { createAuth } from "@app/auth";
-import { appName, mailTemplates } from "@app/app-config";
+import { appName, assertEditionConfig, mailTemplates } from "@app/app-config";
 import { dispatchNow, safeErr } from "@app/core";
 import { mailConfigStatus, optionalMailDomain, requireMailer } from "./mail";
 import { requestLocale } from "./request-locale";
@@ -14,6 +14,7 @@ import { sendResetMail } from "./reset-mail";
 
 // globalThis singleton — Next dev hot-reload re-evaluates modules; không được tạo pool mới mỗi lần.
 function makeServer() {
+  assertEditionConfig();
   const env = loadEnv();
   const { db, sql } = createDb(env.DATABASE_URL);
   const logger = createLogger({ version: env.APP_VERSION, sha: env.GIT_SHA, level: env.LOG_LEVEL });

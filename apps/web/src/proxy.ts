@@ -18,7 +18,11 @@ const demoAllows = {
 const DEMO_REPLACED_PAGES = ["/login", "/forgot-password", "/reset-password"];
 
 export function proxy(req: NextRequest) {
-  if (!demoMode()) return guard(req, "/login");
+  if (!demoMode()) {
+    // The page itself decides between the home page, the app and sign-in. Exact match only: as an entry of
+    // PUBLIC_PATHS, "/" would be a prefix of every path.
+    return req.nextUrl.pathname === "/" ? NextResponse.next() : guard(req, "/login");
+  }
   const res = demoGate(req);
   res.headers.set("X-Robots-Tag", "noindex, nofollow");
   return res;

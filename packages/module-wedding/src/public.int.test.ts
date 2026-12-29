@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { closeTestDb, testDb } from "@app/core/test";
+import { eq, schema } from "@app/db";
 import { afterAll, describe, expect, it } from "vitest";
 import { upsertEvent } from "./events.js";
 import { createGuest, revokeGuest } from "./guests.js";
@@ -124,5 +125,26 @@ describe("isPublishedWeddingImage", () => {
     await withShareImage(admin, victimFile);
     await publish(admin);
     expect(await isPublishedWeddingImage(db, image(victim.admin, victimFile))).toBe(false);
+  });
+});
+
+describe("suspended workspace", () => {
+  it("serves no invitation, guest page or image until the suspension is lifted", async () => {
+    const { admin, wedding, guest } = await publishedWithGuest(db);
+    const fileId = randomUUID();
+    await withShareImage(admin, fileId);
+    await publish(admin);
+    const suspend = (at: Date | null) =>
+      db.update(schema.tenants).set({ suspendedAt: at }).where(eq(schema.tenants.id, admin.tenantId));
+    const served = async () => [
+      (await findPublishedBySlug(db, wedding.slug)) !== null,
+      (await findGuestInvitation(db, guest.token)) !== null,
+      await isPublishedWeddingImage(db, image(admin, fileId)),
+    ];
+
+    await suspend(new Date());
+    expect(await served()).toEqual([false, false, false]);
+    await suspend(null);
+    expect(await served()).toEqual([true, true, true]);
   });
 });

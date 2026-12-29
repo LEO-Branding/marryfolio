@@ -108,7 +108,13 @@ describe("a guest's public page on a demo", () => {
     const { admin, party } = await signedInWedding();
     const guest = await createGuest(admin, { displayName: "Chữ Lạ", honorific: "ngài", greetingOverride: "Lời Chào Lạ", eventIds: [party.id] });
     const open = async () => {
-      const page = await renderPublicByToken(db, guest.token, { lang: null, status: null, now, baseUrl: BASE_URL });
+      const page = await renderPublicByToken(db, guest.token, {
+        lang: null,
+        status: null,
+        now,
+        baseUrl: BASE_URL,
+        entitlements: { has: async () => true },
+      });
       if (page.status !== 200) throw new Error("not live");
       return page.html;
     };

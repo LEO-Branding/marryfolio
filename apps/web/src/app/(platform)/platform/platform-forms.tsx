@@ -6,8 +6,10 @@ import { useActionForm } from "@/lib/use-action-form";
 import {
   banUserAction,
   createTenantAction,
+  liftTenantSuspensionAction,
   reinviteTenantAction,
   renameTenantAction,
+  suspendTenantAction,
   unbanUserAction,
 } from "./actions";
 
@@ -156,6 +158,42 @@ export function RenameTenantForm({ tenantId, name }: { tenantId: string; name: s
         {pending ? t("forms.rename.submitting") : t("forms.rename.submit")}
       </button>
       <FieldError message={fe.name} />
+      <Result state={state} />
+    </form>
+  );
+}
+
+export function SuspendForm({ tenantId, suspended }: { tenantId: string; suspended: boolean }) {
+  const t = useTranslations("platform");
+  const [state, formProps, pending] = useActionForm(suspended ? liftTenantSuspensionAction : suspendTenantAction, {
+    confirm: suspended ? t("forms.suspend.confirmLift") : t("forms.suspend.confirmSuspend"),
+  });
+  const fe = state && !state.ok ? (state.fieldErrors ?? {}) : {};
+  return (
+    <form {...formProps} className="flex flex-col gap-2">
+      <input type="hidden" name="tenantId" value={tenantId} />
+      {!suspended && (
+        <>
+          <textarea
+            name="reason"
+            required
+            maxLength={500}
+            rows={2}
+            placeholder={t("forms.suspend.reasonPlaceholder")}
+            aria-label={t("forms.suspend.reason")}
+            className="rounded border p-2 text-sm"
+          />
+          <FieldError message={fe.reason} />
+        </>
+      )}
+      <div>
+        <button
+          disabled={pending}
+          className="rounded border border-destructive px-2 py-1 text-xs text-destructive disabled:opacity-50"
+        >
+          {pending ? t("forms.suspend.submitting") : suspended ? t("forms.suspend.lift") : t("forms.suspend.suspend")}
+        </button>
+      </div>
       <Result state={state} />
     </form>
   );

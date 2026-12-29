@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Forbidden } from "@/components/forbidden";
 import { appLocale } from "@/lib/app-locale";
 import { getContext } from "@/lib/context";
+import { publicSignup } from "@/lib/signup-config";
 import { roleOptions } from "@/lib/staff-labels";
 import { InviteForm, MemberLockForm, RoleForm } from "../settings-forms";
 
@@ -43,7 +44,7 @@ export default async function StaffPage() {
       </ul>
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-semibold">{t("staff.invite")}</h2>
-        <InviteForm roles={roles} />
+        <InviteForm roles={roles} mailOnly={publicSignup()} />
       </section>
     </div>
   );

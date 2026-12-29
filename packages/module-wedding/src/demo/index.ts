@@ -4,7 +4,7 @@ import type { DemoDataset } from "./types.js";
 
 export { DEMO_JP, DEMO_VN };
 export { demoShiftDays, upcomingDataset } from "./upcoming.js";
-export { DEMO_GIFT_VARS, readDemoGiftAccount } from "./gift-env.js";
+export { DEMO_GIFT_VARS, GIFT_ACCOUNT_FORMATS, readDemoGiftAccount } from "./gift-env.js";
 
 /**
  * Key of the transaction-level advisory lock (`pg_advisory_xact_lock`) that every transaction deleting or reseeding

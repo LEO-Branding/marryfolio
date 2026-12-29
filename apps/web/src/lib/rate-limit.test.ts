@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { clientIp, createRateLimiter } from "./rate-limit";
+import { clientIp, clientIpHash, createRateLimiter } from "./rate-limit";
 
 describe("createRateLimiter", () => {
   beforeEach(() => {
@@ -36,5 +36,19 @@ describe("clientIp", () => {
     expect(clientIp(new Headers({ "x-forwarded-for": " 2.2.2.2 , 10.0.0.1" }))).toBe("2.2.2.2");
     expect(clientIp(new Headers({ "cf-connecting-ip": " ", "x-forwarded-for": "3.3.3.3" }))).toBe("3.3.3.3");
     expect(clientIp(new Headers())).toBe("unknown");
+  });
+});
+
+describe("clientIpHash", () => {
+  const hash = (ip: string, secret = "s".repeat(32)) => clientIpHash(new Headers({ "cf-connecting-ip": ip }), secret);
+
+  it("gives one hash for two addresses of one IPv6 /64, another outside it", () => {
+    expect(hash("2001:db8:1:2::9")).toBe(hash("2001:db8:1:2:ffff:1:2:3"));
+    expect(hash("2001:db8:1:3::9")).not.toBe(hash("2001:db8:1:2::9"));
+  });
+
+  it("is keyed by the secret and does not contain the address", () => {
+    expect(hash("203.0.113.7")).toMatch(/^[0-9a-f]{64}$/);
+    expect(hash("203.0.113.7")).not.toBe(hash("203.0.113.7", "t".repeat(32)));
   });
 });

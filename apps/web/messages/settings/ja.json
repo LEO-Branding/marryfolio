@@ -38,6 +38,11 @@
     "emailPlaceholder": "招待するメールアドレス",
     "creating": "作成中...",
     "createLink": "招待リンクを作成",
+    "send": "招待を送信",
+    "sending": "送信中...",
+    "inviteMailFailed": "{email} に招待メールを送信できませんでした。メールアドレスを確認して、もう一度招待してください。",
+    "inviteSent": "{email} に招待を送信しました。",
+    "inviteMailQueued": "{email} への招待を作成しましたが、メールはまだ送信されていません。再送を待っています。",
     "linkOnce": "このリンクは一度しか表示されず、7日後に有効期限が切れます。今すぐコピーしてください。",
     "copy": "コピー",
     "copied": "コピーしました",
@@ -59,6 +64,9 @@
     "prev": "前のページ",
     "next": "次のページ",
     "events": {
+      "signup": {
+        "complete": "アカウントの新規登録"
+      },
       "invite": {
         "create": "招待の作成",
         "accept": "招待の承諾"
@@ -75,7 +83,9 @@
         "profile": "基本情報の更新",
         "create": "ワークスペースの作成",
         "rename": "ワークスペース名の変更",
-        "reinvite": "管理者への招待の再送"
+        "reinvite": "管理者への招待の再送",
+        "suspend": "ワークスペースの利用停止",
+        "unsuspend": "ワークスペースの利用停止の解除"
       },
       "template": {
         "save": "メールテンプレートの保存",

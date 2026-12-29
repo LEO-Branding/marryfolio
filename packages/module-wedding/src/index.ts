@@ -1,5 +1,5 @@
 export { WEDDING_ACTIONS, guestsModule, rsvpModule, weddingModule, weddingModules } from "./module.js";
-export { WEDDING_PREMIUM_TEMPLATES } from "./features.js";
+export { GIFTS_GUEST_QR, GIFTS_RECORDS, GUESTS_PRINT_SETS, WEDDING_PREMIUM_TEMPLATES } from "./features.js";
 export {
   MARKETS,
   createWedding,
@@ -46,6 +46,7 @@ export {
   rsvpAnsweredEvents,
   rsvpSummary,
   submitRsvp,
+  RSVP_MAILS_PER_DAY,
   type GuestRsvpStatus,
   type RsvpAnswerInput,
   type RsvpInput,

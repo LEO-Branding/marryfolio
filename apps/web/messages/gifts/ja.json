@@ -10,6 +10,7 @@
   "exportCsv": "CSVで出力",
   "exportXlsx": "Excelで出力",
   "exportLedger": "ご祝儀台帳（Excel）",
+  "exportLedgerCsv": "ご祝儀台帳（CSV）",
   "created": "ご祝儀を追加しました。",
   "saved": "ご祝儀を保存しました。",
   "deleted": "ご祝儀を削除しました。",
@@ -18,6 +19,7 @@
   "edit": "編集",
   "empty": "ご祝儀はまだありません。",
   "importedNote": "明細から取り込んだ項目は、金額の変更や削除ができません。無視するか、取り込み全体を取り消してください。",
+  "importedNoteLocked": "明細から取り込んだ項目は、金額の変更や削除ができません。この項目を外すには、取り込み全体を取り消してください。",
   "reopen": "確認待ちに戻す",
   "summary": {
     "total": "ご祝儀の合計（{currency}）",

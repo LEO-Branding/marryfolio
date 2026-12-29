@@ -11,7 +11,7 @@ export const DEMO_GIFT_VARS = [
 type Env = Record<string, string | undefined>;
 
 // VietQR carries the account name as plain ASCII, so a diacritic would break the payload.
-const FORMATS: Record<(typeof DEMO_GIFT_VARS)[number], { re: RegExp; hint: string }> = {
+export const GIFT_ACCOUNT_FORMATS: Record<(typeof DEMO_GIFT_VARS)[number], { re: RegExp; hint: string }> = {
   DEMO_GIFT_BANK_NAME: { re: /^.{1,60}$/, hint: "1-60 characters" },
   DEMO_GIFT_BANK_BIN: { re: /^[0-9]{6}$/, hint: "exactly 6 digits" },
   DEMO_GIFT_ACCOUNT_NUMBER: { re: /^[0-9]{4,19}$/, hint: "4-19 digits" },
@@ -37,7 +37,7 @@ export function readDemoGiftAccount(env: Env): GiftAccount | null {
   }
   if (!demo) return null;
   for (const name of DEMO_GIFT_VARS) {
-    const f = FORMATS[name];
+    const f = GIFT_ACCOUNT_FORMATS[name];
     if (!f.re.test(value(name))) throw new Error(`demo gift account: ${name} must be ${f.hint}`);
   }
   return {

@@ -1,5 +1,5 @@
 import type { Guest } from "@app/module-wedding";
-import { giftQrAccountIndex, giftQrPayload, sharedGiftQrIndexes } from "@app/module-wedding/vietqr";
+import { giftQrAccountIndex, giftQrPayload, giftQrPayloadWithoutCode, sharedGiftQrIndexes } from "@app/module-wedding/vietqr";
 import type { GiftQrFn } from "@/lib/print/print-document";
 
 /** The one place the web app gets a guest's VietQR gift payload (print cards, `/g/<token>` and the guest page). */
@@ -8,6 +8,11 @@ export { giftQrPayload };
 /** `gift.qr` for a guest's render: the payload, or `""` when none applies. */
 export function guestGiftQr(content: unknown, guest: Pick<Guest, "inviteCode" | "side">, fn: GiftQrFn = giftQrPayload): string {
   return fn({ content, guest: { inviteCode: guest.inviteCode, side: guest.side as Parameters<GiftQrFn>[0]["guest"]["side"] } }) ?? "";
+}
+
+/** The same account's QR with the couple's shared note, or `""`: the guest's image without the per-guest QR feature. */
+export function guestGiftQrWithoutCode(content: unknown, guest: Pick<Guest, "inviteCode" | "side">): string {
+  return guestGiftQr(content, guest, giftQrPayloadWithoutCode);
 }
 
 /**

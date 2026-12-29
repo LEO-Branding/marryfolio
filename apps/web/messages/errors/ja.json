@@ -2,6 +2,8 @@
   "generic": "エラーが発生しました。もう一度お試しください。",
   "forbidden": "この操作を行う権限がありません。",
   "featureNotInPlan": "この機能はProプランでご利用いただけます。",
+  "upgrade": "Proにアップグレード",
+  "askAdminToUpgrade": "管理者にアップグレードをご依頼ください。",
   "notFound": "データが見つかりません。",
   "check": "入力内容をご確認ください。",
   "invalidValue": "値が正しくありません。",
@@ -29,7 +31,10 @@
     "role_not_allowed": "選択した操作ではこのロールは使用できません。",
     "slug_taken": "この識別子は別のワークスペースで使用されています。",
     "cannot_ban_self": "自分自身をロックすることはできません。",
-    "import_already_committed": "このファイルはすでに取り込まれています。"
+    "import_already_committed": "このファイルはすでに取り込まれています。",
+    "signup_busy": "登録のリクエストが集中しています。しばらくしてからお試しください。",
+    "signup_link_invalid": "登録リンクが無効か、有効期限切れ、または使用済みです。",
+    "invite_limit": "24時間あたりの招待数の上限に達しました。しばらくしてからもう一度お試しください。"
   },
   "mail": {
     "auth": "Resend に拒否されました：API キーが誤っているか権限が不足している、または送信ドメインが未認証です。",
@@ -47,7 +52,8 @@
     "tooLarge": "ファイルが大きすぎます",
     "unsupported": "このファイル形式には対応していません",
     "failed": "ファイルをアップロードできませんでした。もう一度お試しください。",
-    "demo": "デモ版ではファイルをアップロードできません。"
+    "demo": "デモ版ではファイルをアップロードできません。",
+    "plan": "この機能はProプランでご利用いただけます。"
   },
   "fields": {
     "tenantNameRequired": "ワークスペース名を入力してください。",
@@ -62,7 +68,10 @@
     "reasonTooLong": "理由は500文字以内で入力してください。",
     "personNameRequired": "お名前を入力してください",
     "passwordTooShort": "パスワードは10文字以上で入力してください",
-    "passwordTooLong": "パスワードは128文字以内で入力してください"
+    "passwordTooLong": "パスワードは128文字以内で入力してください",
+    "termsRequired": "続行するには規約への同意が必要です。",
+    "workspaceNameTooLong": "名前は80文字以内で入力してください。",
+    "countryInvalid": "国を選択してください。"
   },
   "demo": {
     "blocked": "デモ版ではこの操作は利用できません。",

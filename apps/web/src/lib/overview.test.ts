@@ -110,26 +110,30 @@ describe("overviewTiles", () => {
 describe("attentionItems", () => {
   const canAs = (role: "admin" | "member" | "viewer") => (a: string) => policy.can(role, a as Action);
   const readOnly = (a: string) => a === "gifts.read" || a === "rsvp.read";
+  const records = { giftRecords: true };
 
   it("lists review then pending", () => {
-    expect(attentionItems({ reviewCount: 3, pending: 12 }, canAs("admin"))).toEqual([
+    expect(attentionItems({ reviewCount: 3, pending: 12 }, canAs("admin"), records)).toEqual([
       { key: "review", n: 3, href: "/gifts/review" },
       { key: "pending", n: 12, href: "/rsvp" },
     ]);
   });
   it("gives member the review link and viewer none (real policy)", () => {
-    expect(attentionItems({ reviewCount: 2, pending: 0 }, canAs("member"))).toEqual([{ key: "review", n: 2, href: "/gifts/review" }]);
-    expect(attentionItems({ reviewCount: 2, pending: 0 }, canAs("viewer"))).toEqual([]);
+    expect(attentionItems({ reviewCount: 2, pending: 0 }, canAs("member"), records)).toEqual([{ key: "review", n: 2, href: "/gifts/review" }]);
+    expect(attentionItems({ reviewCount: 2, pending: 0 }, canAs("viewer"), records)).toEqual([]);
   });
   it("has no review item for a viewer (null = tile not allowed)", () => {
-    expect(attentionItems({ reviewCount: null, pending: 4 }, canAs("viewer"))).toEqual([{ key: "pending", n: 4, href: "/rsvp" }]);
+    expect(attentionItems({ reviewCount: null, pending: 4 }, canAs("viewer"), records)).toEqual([{ key: "pending", n: 4, href: "/rsvp" }]);
   });
   it("hides the review link from a role that can read gifts but not write them", () => {
-    expect(attentionItems({ reviewCount: 5, pending: 1 }, readOnly)).toEqual([{ key: "pending", n: 1, href: "/rsvp" }]);
+    expect(attentionItems({ reviewCount: 5, pending: 1 }, readOnly, records)).toEqual([{ key: "pending", n: 1, href: "/rsvp" }]);
+  });
+  it("has no review link where the workspace cannot record gifts", () => {
+    expect(attentionItems({ reviewCount: 2, pending: null }, () => true, { giftRecords: false })).toEqual([]);
   });
   it("drops zero and null counts", () => {
-    expect(attentionItems({ reviewCount: 0, pending: 0 }, canAs("admin"))).toEqual([]);
-    expect(attentionItems({ reviewCount: null, pending: null }, canAs("admin"))).toEqual([]);
+    expect(attentionItems({ reviewCount: 0, pending: 0 }, canAs("admin"), records)).toEqual([]);
+    expect(attentionItems({ reviewCount: null, pending: null }, canAs("admin"), records)).toEqual([]);
   });
 });
 

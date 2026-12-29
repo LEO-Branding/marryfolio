@@ -13,7 +13,9 @@
     "mailNotConfigured": "メール送信が設定されていません。リンクを手動でお送りください。",
     "tenantRenamed": "ワークスペース名を変更しました。",
     "userBanned": "アカウントをロックしました。",
-    "userUnbanned": "アカウントのロックを解除しました。"
+    "userUnbanned": "アカウントのロックを解除しました。",
+    "tenantSuspended": "ワークスペースを利用停止にしました。",
+    "tenantSuspensionLifted": "ワークスペースの利用停止を解除しました。"
   },
   "forms": {
     "createTenant": {
@@ -43,6 +45,15 @@
       "submit": "名前を変更",
       "submitting": "保存中..."
     },
+    "suspend": {
+      "reason": "利用停止の理由",
+      "reasonPlaceholder": "利用停止の理由（必須）",
+      "suspend": "利用停止にする",
+      "lift": "利用停止を解除",
+      "submitting": "処理中...",
+      "confirmSuspend": "このワークスペースを利用停止にしますか？招待状と公開ページは表示されなくなり、メンバーはアクセスできなくなります。",
+      "confirmLift": "このワークスペースの利用停止を解除しますか？招待状と公開ページは再び表示されます。"
+    },
     "ban": {
       "confirmUnban": "このアカウントのロックを解除しますか？",
       "confirmBan": "このアカウントをロックしますか？すべてのログインセッションが無効になります。",
@@ -57,7 +68,8 @@
     "title": "ワークスペース（{count}）",
     "create": "ワークスペースを作成",
     "created": "作成日",
-    "members": "メンバー {count} 名"
+    "members": "メンバー {count} 名",
+    "suspended": "（利用停止中）"
   },
   "tenantsNew": {
     "title": "ワークスペースを作成"

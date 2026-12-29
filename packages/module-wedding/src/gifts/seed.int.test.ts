@@ -26,6 +26,14 @@ describe("seedGiftsDemo", () => {
     expect(await listImportBatches(admin)).toEqual([]);
   });
 
+  it("records the envelopes on a workspace without the feature, as seed-demo does on a cloud server", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const { admin } = await weddingCtx(db, "vn");
+    await createGuest(admin, { displayName: "Nguyễn Văn Nam", eventIds: [] });
+    await seedGiftsDemo({ ...admin, entitlements: { has: async () => false } });
+    expect(await listGiftEntries(admin)).toHaveLength(1);
+  });
+
   it("JP: seeds cash rows plus one furikomi batch (one confirmed by code, one in review) and is safe to run twice", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     const { admin } = await weddingCtx(db, "jp");

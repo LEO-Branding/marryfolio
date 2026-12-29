@@ -10,10 +10,12 @@ import {
   type ModuleDefinition,
   type NavItem,
 } from "@app/core";
-import { editionEntitlements, editionModules, editionSourceUrl } from "./edition.js";
+import { assertEditionConfig, editionEntitlements, editionModules, editionSourceUrl } from "./edition.js";
 import { MATRIX, ROLES } from "./roles.js";
 
 export { MATRIX, ROLES, ROLE_LABELS, type Action, type Role } from "./roles.js";
+
+export { assertEditionConfig };
 
 export const appName = "Marryfolio";
 export const appSubtitle = "Wedding Planner";

@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { and, eq, isNull, schema, sql } from "@app/db";
 import { fileTypeFromFile, fileTypeFromStream } from "file-type";
+import { requireFeature } from "../entitlements.js";
 import { ForbiddenError, NotFoundError, ValidationError } from "../errors.js";
 import type { FileMeta, FilePurposeDef } from "../module.js";
 import { safeErr } from "../safe-err.js";
@@ -103,6 +104,7 @@ export async function storeUpload(
   if (!purpose) throw new ValidationError([{ path: "purpose", message: "unknown_purpose" }]);
   // The uploader owns the file they are creating, so an "own" cell passes.
   assertCan(ctx, opts?.writeActionOverride ?? purpose.writeAction, { ownsRecord: true });
+  if (purpose.feature !== undefined) await requireFeature(ctx, purpose.feature);
 
   const quota = deps.quotaBytes?.() ?? DEFAULT_TENANT_QUOTA_BYTES;
   const remaining = quota - (await tenantUsedBytes(ctx.db, ctx.tenantId));

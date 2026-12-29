@@ -1,6 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { Result } from "@/components/action-result";
+import { RefusalLink, Result } from "@/components/action-result";
 import type { ActionState } from "@/lib/action";
 import { useActionForm } from "@/lib/use-action-form";
 import {
@@ -135,6 +135,7 @@ export function PublishForms({ live }: { live: boolean }) {
         )}
       </div>
       <Result state={pubState} />
+      <RefusalLink state={pubState} />
       <Result state={unpubState} />
     </div>
   );
@@ -256,6 +257,7 @@ export function ChooseTemplateForm({ templateId }: { templateId: string }) {
         </button>
       </div>
       <Result state={state} />
+      <RefusalLink state={state} />
     </form>
   );
 }

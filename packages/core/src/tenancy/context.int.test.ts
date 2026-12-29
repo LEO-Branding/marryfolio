@@ -170,6 +170,33 @@ describe("listMyTenants", () => {
   });
 });
 
+const suspend = (tenantId: string, at: Date | null = new Date()) =>
+  db.update(schema.tenants).set({ suspendedAt: at }).where(eq(schema.tenants.id, tenantId));
+
+describe("suspended workspace", () => {
+  it("leaves a member of only that workspace without a membership until it is lifted", async () => {
+    const a = await makeTenantCtx(db, TEST_POLICY, "admin");
+    const session = await makeSession(db, a.userId, a.tenantId);
+    await suspend(a.tenantId);
+    await expect(resolveContext(db, TEST_POLICY, session)).rejects.toMatchObject({ code: "no_membership" });
+    await suspend(a.tenantId, null);
+    expect((await resolveContext(db, TEST_POLICY, session)).tenantId).toBe(a.tenantId);
+  });
+
+  it("moves a session that was on it to the next workspace, and drops it from the list and the switcher", async () => {
+    const u = await userInTwoTenants();
+    const session = await makeSession(db, u.userId, u.a);
+    await suspend(u.a);
+    expect((await resolveContext(db, TEST_POLICY, session)).tenantId).toBe(u.b);
+    expect(await storedActive(session.id)).toBe(u.b);
+    expect((await listMyTenants(db, u.userId)).map((t) => t.tenantId)).toEqual([u.b]);
+    await expect(switchTenant(db, TEST_POLICY, session, u.a)).rejects.toMatchObject({ code: "no_membership" });
+    expect(await storedActive(session.id)).toBe(u.b);
+    await suspend(u.a, null);
+    expect((await listMyTenants(db, u.userId)).map((t) => t.tenantId)).toEqual([u.a, u.b]);
+  });
+});
+
 describe("TenantContext.db", () => {
   it("a context with db = tx sees uncommitted rows of that tx", async () => {
     const ctx = await makeTenantCtx(db);

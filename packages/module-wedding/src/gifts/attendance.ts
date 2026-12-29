@@ -1,5 +1,6 @@
 import { and, eq, schema, sql } from "@app/db";
-import { NotFoundError, actorOf, assertCan, audit, type TenantContext } from "@app/core";
+import { NotFoundError, actorOf, assertCan, audit, requireFeature, type TenantContext } from "@app/core";
+import { GIFTS_RECORDS } from "../features.js";
 import { isUuid } from "../input.js";
 
 /** Records (or clears) that a guest turned up at an event; the guest must be invited to it. */
@@ -12,6 +13,8 @@ export async function setAttendance(
   // Attendance is guest data, not money, so it needs guests.write; the reception desk page that offers it is
   // gated by GIFTS_WRITE.
   assertCan(ctx, "guests.write");
+  // Only the reception desk records attendance, and the desk belongs to the gift ledger.
+  await requireFeature(ctx, GIFTS_RECORDS);
   if (!isUuid(guestId) || !isUuid(eventId)) throw new NotFoundError("guest_event");
   const gev = schema.guestEvents;
   await ctx.db.transaction(async (tx) => {

@@ -13,7 +13,9 @@
     "mailNotConfigured": "Chưa cấu hình gửi email — hãy gửi đường dẫn thủ công.",
     "tenantRenamed": "Đã đổi tên tổ chức.",
     "userBanned": "Đã khoá tài khoản.",
-    "userUnbanned": "Đã mở khoá tài khoản."
+    "userUnbanned": "Đã mở khoá tài khoản.",
+    "tenantSuspended": "Đã tạm ngưng tổ chức.",
+    "tenantSuspensionLifted": "Đã bỏ tạm ngưng tổ chức."
   },
   "forms": {
     "createTenant": {
@@ -43,6 +45,15 @@
       "submit": "Đổi tên",
       "submitting": "Đang lưu..."
     },
+    "suspend": {
+      "reason": "Lý do tạm ngưng",
+      "reasonPlaceholder": "Lý do tạm ngưng (bắt buộc)",
+      "suspend": "Tạm ngưng",
+      "lift": "Bỏ tạm ngưng",
+      "submitting": "Đang xử lý...",
+      "confirmSuspend": "Tạm ngưng tổ chức này? Thiệp mời và các trang công khai sẽ ngừng hiển thị, thành viên không truy cập được.",
+      "confirmLift": "Bỏ tạm ngưng tổ chức này? Thiệp mời và các trang công khai sẽ hiển thị lại."
+    },
     "ban": {
       "confirmUnban": "Mở khoá tài khoản này?",
       "confirmBan": "Khoá tài khoản này? Mọi phiên đăng nhập sẽ bị thu hồi.",
@@ -57,7 +68,8 @@
     "title": "Tổ chức ({count})",
     "create": "Tạo tổ chức",
     "created": "tạo",
-    "members": "{count} thành viên"
+    "members": "{count} thành viên",
+    "suspended": "(đang tạm ngưng)"
   },
   "tenantsNew": {
     "title": "Tạo tổ chức"

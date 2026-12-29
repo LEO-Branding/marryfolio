@@ -4,6 +4,7 @@ import { eventLabel, listEvents, listGuests, rsvpAnsweredEvents, rsvpSummary } f
 import { Forbidden } from "@/components/forbidden";
 import { appLocale } from "@/lib/app-locale";
 import { getContext } from "@/lib/context";
+import { xlsxLink } from "@/lib/export-links";
 import { buildRsvpDashboard, type PendingGuest } from "@/lib/rsvp-dashboard";
 
 const linkButton = "rounded border px-3 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800";
@@ -13,6 +14,8 @@ export default async function RsvpPage() {
   if (!ctx.policy.can(ctx.role, "rsvp.read")) return <Forbidden />;
   const locale = await appLocale();
   const t = await getTranslations({ locale, namespace: "rsvp" });
+  const tc = await getTranslations({ locale, namespace: "common" });
+  const xlsx = await xlsxLink(ctx, "rsvp.all");
   // The pending list names guests, so it needs the guest list too.
   const withGuests = ctx.policy.can(ctx.role, "guests.read");
 
@@ -46,9 +49,16 @@ export default async function RsvpPage() {
           <a href="/api/exports/rsvp.all?format=csv" className={linkButton}>
             {t("exportCsv")}
           </a>
-          <a href="/api/exports/rsvp.all?format=xlsx" className={linkButton}>
-            {t("exportXlsx")}
-          </a>
+          {xlsx &&
+            (xlsx.pro ? (
+              <Link href={xlsx.href} className={linkButton}>
+                {tc("excelPro")}
+              </Link>
+            ) : (
+              <a href={xlsx.href} className={linkButton}>
+                {t("exportXlsx")}
+              </a>
+            ))}
         </div>
       </div>
 

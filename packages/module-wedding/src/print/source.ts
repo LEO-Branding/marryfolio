@@ -1,8 +1,10 @@
 // What a print card needs: the published wedding, its events and the live guests with their invited events.
-// Print shows every guest's code and personal link, so it is gated on GUESTS_PRINT (couple only).
+// Print shows every guest's code and personal link, so it is gated on GUESTS_PRINT (couple only)
+// and on the guests.printSets feature.
 import { and, asc, eq, isNull, schema } from "@app/db";
-import { NotFoundError, assertCan, type TenantContext } from "@app/core";
+import { NotFoundError, assertCan, requireFeature, type TenantContext } from "@app/core";
 import type { WeddingEvent } from "../events.js";
+import { GUESTS_PRINT_SETS } from "../features.js";
 import { eventIdsOf, type Guest } from "../guests.js";
 import { isUuid } from "../input.js";
 import { isLive, requireWedding, type Wedding } from "../weddings.js";
@@ -24,6 +26,7 @@ const ev = schema.weddingEvents;
  */
 export async function loadPrintSource(ctx: TenantContext, opts: { guestId?: string } = {}): Promise<PrintSource> {
   assertCan(ctx, GUESTS_PRINT);
+  await requireFeature(ctx, GUESTS_PRINT_SETS);
   if (opts.guestId !== undefined && !isUuid(opts.guestId)) throw new NotFoundError("guest");
   const wedding = await requireWedding(ctx.db, ctx.tenantId);
   if (opts.guestId !== undefined) {

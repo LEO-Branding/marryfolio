@@ -90,7 +90,8 @@
     "intro": "Đổi mẫu vẫn giữ nội dung đã nhập; câu chữ trên thiệp lấy theo mẫu mới ở những chỗ còn thiếu.",
     "current": "Đang dùng",
     "choose": "Chọn mẫu này",
-    "chosen": "Đã chọn mẫu thiệp."
+    "chosen": "Đã chọn mẫu thiệp.",
+    "pro": "Pro"
   },
   "sampleLeft": {
     "title": "Còn nội dung mẫu: {items}",

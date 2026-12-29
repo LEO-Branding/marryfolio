@@ -23,6 +23,8 @@ export function authErrorStatus(err: unknown): 401 | 403 | null {
 export function apiErrorResponse(err: unknown): Response | null {
   const auth = authErrorStatus(err);
   if (auth === 401) return Response.json({ error: "unauthenticated" }, { status: 401 });
+  if (err instanceof ForbiddenError && err.code === "feature_not_in_plan")
+    return Response.json({ error: "feature_not_in_plan" }, { status: 403 });
   if (auth === 403 || err instanceof ForbiddenError) return Response.json({ error: "forbidden" }, { status: 403 });
   if (err instanceof NotFoundError) return Response.json({ error: "not_found" }, { status: 404 });
   if (err instanceof ValidationError) {

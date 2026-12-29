@@ -167,6 +167,39 @@ describe("storeUpload", () => {
     expect(ok.fileId).toBeTruthy();
   });
 
+  it("a purpose with a feature refuses a tenant without it and stores nothing, role first", async () => {
+    const admin = await makeTenantCtx(db, POLICY);
+    const paid: FilePurposeDef<string> = { ...purposes[0]!, id: "test.paid", feature: "test.paid" };
+    const d: FileDeps = { storage, purposeById: () => paid };
+    const asked: string[] = [];
+    const lacking = {
+      ...admin,
+      entitlements: {
+        has: async (_scope: unknown, feature: string) => {
+          asked.push(feature);
+          return false;
+        },
+      },
+    };
+    const input = () => ({ body: bodyOf(pdfBytes()), originalName: "a.pdf", declaredMime: "application/pdf" });
+    const before = await blobCount();
+    const err = await rejects(storeUpload(lacking, d, paid.id, input()), ForbiddenError);
+    expect(err.code).toBe("feature_not_in_plan");
+    expect(asked).toEqual(["test.paid"]);
+    expect(await blobCount()).toBe(before);
+    expect(await rowCount(admin)).toBe(0);
+
+    // "member" has no settings.manage: the role refusal comes first.
+    const member = { ...(await addMember(admin, "member")), entitlements: lacking.entitlements };
+    const role = await rejects(
+      storeUpload(member, d, paid.id, input(), { writeActionOverride: "settings.manage" }),
+      ForbiddenError,
+    );
+    expect(role.code).toBe("forbidden");
+
+    expect((await storeUpload(admin, d, paid.id, input())).fileId).toBeTruthy();
+  });
+
   it("unknown purpose is a validation error", async () => {
     const ctx = await makeTenantCtx(db, POLICY);
     const err = await rejects(upload(ctx, "nope.nope", pdfBytes()), ValidationError);

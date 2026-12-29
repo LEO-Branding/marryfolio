@@ -5,7 +5,7 @@ import { inviteLocaleForTimezone } from "@/lib/forms/platform";
 import { requirePlatformAdmin } from "@/lib/admin-guard";
 import { requestLocale } from "@/lib/app-locale";
 import { db } from "@/lib/server";
-import { ReinviteTenantForm, RenameTenantForm } from "../platform-forms";
+import { ReinviteTenantForm, RenameTenantForm, SuspendForm } from "../platform-forms";
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +29,10 @@ export default async function PlatformTenantsPage() {
         {tenants.map((tn) => (
           <li key={tn.id} className="flex flex-wrap items-center justify-between gap-3 text-sm">
             <div>
-              <div className="font-medium">{tn.name}</div>
+              <div className="font-medium">
+                {tn.name}
+                {tn.suspendedAt && <span className="ml-2 text-destructive">{t("tenants.suspended")}</span>}
+              </div>
               <div className="text-zinc-500">
                 {tn.slug} · {tn.timezone} · {t("tenants.members", { count: tn.memberCount })} ·{" "}
                 {t("tenants.created")} {dateFmt.format(tn.createdAt)}
@@ -38,6 +41,8 @@ export default async function PlatformTenantsPage() {
             <div className="flex min-w-0 max-w-full flex-col gap-2">
               <RenameTenantForm tenantId={tn.id} name={tn.name} />
               {tn.memberCount === 0 && <ReinviteTenantForm tenantId={tn.id} defaultLocale={inviteLocaleForTimezone(tn.timezone)} />}
+              {/* Keyed by state, so the result of one direction is not left under the other's button. */}
+              <SuspendForm key={String(tn.suspendedAt !== null)} tenantId={tn.id} suspended={tn.suspendedAt !== null} />
             </div>
           </li>
         ))}

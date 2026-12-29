@@ -1,18 +1,25 @@
+import type { Entitlements } from "@app/core";
 import { closeTestDb, testDb } from "@app/core/test";
 import { createGuest, publish, revokeGuest, saveContent, unpublish, updateWeddingSettings } from "@app/module-wedding";
-import { afterAll, describe, expect, it } from "vitest";
+import { GIFTS_GUEST_QR } from "@app/module-wedding";
+import { afterAll, describe, expect, it, vi } from "vitest";
 import { messagesFor } from "@/lib/i18n";
 import { sharedGiftQrResponse } from "./gift-qr-image";
 import { renderPublicBySlug, renderPublicByToken, type PublicPage } from "./invitation-page";
 import { BASE_URL, GROOM, publishGiftAccounts, publishedWedding } from "./test-fixtures";
 
+const log = vi.hoisted(() => ({ error: vi.fn() }));
+vi.mock("@app/shared/logger", () => ({ createLogger: () => log }));
+
 const db = testDb();
 afterAll(closeTestDb);
 
+const PRO: Entitlements = { has: async () => true };
+
 const now = new Date("2027-01-01T00:00:00Z");
 const bySlug = (slug: string) => renderPublicBySlug(db, slug, { now, baseUrl: BASE_URL });
-const byToken = (token: string, over: { lang?: string | null; status?: string | null } = {}) =>
-  renderPublicByToken(db, token, { lang: null, status: null, now, baseUrl: BASE_URL, ...over });
+const byToken = (token: string, over: { lang?: string | null; status?: string | null; entitlements?: Entitlements } = {}) =>
+  renderPublicByToken(db, token, { lang: null, status: null, now, baseUrl: BASE_URL, entitlements: PRO, ...over });
 
 function ok(page: PublicPage): { html: string; headers: Record<string, string> } {
   if (page.status !== 200) throw new Error(`expected 200, got ${page.status}`);
@@ -192,6 +199,77 @@ describe("generated VietQR on the shared page", () => {
     const { html } = ok(await byToken(groom.token));
     expect(html).toContain(`src="${BASE_URL}/g/${groom.token}/gift-qr"`);
     expect(html).not.toContain(`/i/${wedding.slug}/gift-qr`);
+  });
+});
+
+describe("renderPublicByToken: the per-guest QR needs gifts.guestQr", () => {
+  const bank = { label: "Tài khoản", bankName: "Vietcombank", accountName: "TEN THU" };
+
+  /** One account without an uploaded QR image (groom), one with (bride). */
+  async function published() {
+    const fx = await publishedWedding(db);
+    await saveContent(fx.admin, {
+      ...(fx.wedding.content as Record<string, unknown>),
+      gift: {
+        enabled: true,
+        accounts: [
+          { ...bank, accountNumber: "0011001234567", side: "groom" },
+          { ...bank, accountNumber: "0011007654321", side: "bride", qr: { fileId: fx.imageId } },
+        ],
+      },
+    });
+    await publish(fx.admin);
+    return fx;
+  }
+
+  const open = async (token: string, entitlements: Entitlements) => ok(await byToken(token, { entitlements })).html;
+
+  function expectInvitation(html: string, token: string) {
+    expect(html).toContain(`action="/g/${token}/rsvp"`);
+    expect(html).toContain("Lan");
+  }
+
+  function expectSharedQr(html: string, token: string, slug: string, imageId: string) {
+    expect(html).toContain(`src="${BASE_URL}/i/${slug}/gift-qr/0"`);
+    expect(html).toContain(`src="/api/public/files/${imageId}"`);
+    expect(html).not.toContain(`/g/${token}/gift-qr`);
+    expect(html).not.toContain("MUNGCUOI");
+  }
+
+  it("with the feature shows the guest's own QR, asked for the wedding's tenant", async () => {
+    const { admin, guest } = await published();
+    const has = vi.fn<Entitlements["has"]>(async () => true);
+    const html = await open(guest.token, { has });
+    expect(html).toContain(`src="${BASE_URL}/g/${guest.token}/gift-qr"`);
+    expectInvitation(html, guest.token);
+    expect(has).toHaveBeenCalledWith({ db, tenantId: admin.tenantId }, GIFTS_GUEST_QR);
+  });
+
+  it("without the feature stays up with the shared QR and the uploaded image", async () => {
+    const { wedding, guest, imageId } = await published();
+    const html = await open(guest.token, { has: async () => false });
+    expectSharedQr(html, guest.token, wedding.slug, imageId);
+    expectInvitation(html, guest.token);
+  });
+
+  it("when the plan lookup fails stays up with the shared QR and logs one error, without token or name", async () => {
+    const { admin, wedding, guest, imageId } = await published();
+    log.error.mockClear();
+    const html = await open(guest.token, { has: async () => Promise.reject(new Error("plan db down")) });
+    expectSharedQr(html, guest.token, wedding.slug, imageId);
+    expectInvitation(html, guest.token);
+    expect(log.error).toHaveBeenCalledTimes(1);
+    const logged = JSON.stringify(log.error.mock.calls);
+    expect(logged).toContain("plan db down");
+    expect(logged).toContain(admin.tenantId);
+    expect(logged).not.toContain(guest.token);
+    expect(logged).not.toContain("Lan");
+  });
+
+  it("asks the provider nothing for an unknown token", async () => {
+    const has = vi.fn<Entitlements["has"]>(async () => true);
+    expect(await byToken("A".repeat(43), { entitlements: { has } })).toEqual({ status: 404 });
+    expect(has).not.toHaveBeenCalled();
   });
 });
 

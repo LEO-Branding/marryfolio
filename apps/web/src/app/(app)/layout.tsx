@@ -14,6 +14,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { appLocale } from "@/lib/app-locale";
 import { getContext } from "@/lib/context";
 import { demoMode } from "@/lib/demo-mode";
+import { extraNav } from "@/lib/edition-ui";
 import { messagesFor } from "@/lib/i18n";
 import { navFor } from "@/lib/nav";
 import { sidebarCountdown } from "@/lib/overview";
@@ -34,6 +35,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const links = [
     { href: "/overview", label: t("shell.overview") },
     ...navFor(ctx, locale),
+    ...extraNav((action) => ctx.policy.can(ctx.role, action)).map((item) => ({ href: item.href, label: item.label(locale) })),
     ...(ctx.isPlatformAdmin ? [{ href: "/platform", label: t("shell.platform") }] : []),
   ];
   const tenantName = ctx.tenants.find((tenant) => tenant.tenantId === ctx.tenantId)?.name ?? "";

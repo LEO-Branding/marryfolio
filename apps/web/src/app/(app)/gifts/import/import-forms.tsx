@@ -2,11 +2,11 @@
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
-import { Result } from "@/components/action-result";
+import { RefusalLink, Result } from "@/components/action-result";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
-import { uploadFile } from "@/lib/upload-client";
+import { UploadError, uploadFile } from "@/lib/upload-client";
 import { useActionForm } from "@/lib/use-action-form";
 import { commitStatementAction, deleteBatchAction } from "../actions";
 
@@ -14,6 +14,7 @@ const SIDES = ["groom", "bride", "both"] as const;
 
 export function UploadForm({ side }: { side: string }) {
   const t = useTranslations("gifts.import");
+  const tErr = useTranslations("errors");
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -32,7 +33,7 @@ export function UploadForm({ side }: { side: string }) {
       const { fileId } = await uploadFile("gifts.statement", file);
       router.push(`/gifts/import?file=${fileId}&side=${encodeURIComponent(String(data.get("side")))}`);
     } catch (err) {
-      setError(err instanceof Error ? err.message : t("unreadable"));
+      setError(tErr(`upload.${err instanceof UploadError ? err.code : "failed"}`));
     } finally {
       setBusy(false);
     }
@@ -82,6 +83,7 @@ export function ConfirmForm({ fileId, side, hint }: { fileId: string; side: stri
         </Button>
       </div>
       <Result state={state} />
+      <RefusalLink state={state} />
     </form>
   );
 }

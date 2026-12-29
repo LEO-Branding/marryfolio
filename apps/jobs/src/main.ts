@@ -1,4 +1,4 @@
-import { allJobs, modules } from "@app/app-config";
+import { allJobs, assertEditionConfig, modules } from "@app/app-config";
 import {
   createTelegramSender,
   validateJobDefinition,
@@ -20,6 +20,12 @@ export function resolveJobs(
   cli: readonly JobDefinition[] = CLI_JOBS,
   registry: readonly JobDefinition[] = allJobs(),
 ): JobDefinition[] {
+  try {
+    assertEditionConfig();
+  } catch (err) {
+    // Names variables only, so describeError may print it whole.
+    throw new JobFailure(err instanceof Error ? err.message : String(err));
+  }
   validateModules(modules);
   const jobs = [...cli, ...registry];
   for (const j of jobs) validateJobDefinition(j);
@@ -71,6 +77,12 @@ export async function main(
     jobs = resolveJobs();
   } catch (err) {
     console.error(`app-job failed to start: ${describeError(err)}`);
+    // No job_runs row can exist yet, so this alert is the only signal of a scheduled run that never started.
+    try {
+      await alert(`[${env.APP_SLUG ?? "app"}] app-job failed to start: ${describeError(err)}`);
+    } catch (e) {
+      createJobLogger().error({ err: safeErr(e) }, "ops alert failed");
+    }
     return 1;
   }
   let args;

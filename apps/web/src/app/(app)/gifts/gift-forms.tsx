@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
-import { Result } from "@/components/action-result";
+import { RefusalLink, Result } from "@/components/action-result";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -47,12 +47,15 @@ export function GiftForm({
   options,
   readOnly = false,
   amountLocked = false,
+  planLocked = false,
 }: {
   gift: GiftValues;
   options: GiftFormOptions;
   readOnly?: boolean;
   /** An imported entry keeps the statement's money: the module rejects a changed amount or currency. */
   amountLocked?: boolean;
+  /** Read-only for lack of plan, which the page says itself: the permission sentence would be wrong. */
+  planLocked?: boolean;
 }) {
   const t = useTranslations("gifts");
   const tc = useTranslations("common");
@@ -146,9 +149,10 @@ export function GiftForm({
           </div>
         )}
       </fieldset>
-      {readOnly && <p className="text-sm text-muted-foreground sm:col-span-2">{t("form.readOnly")}</p>}
+      {readOnly && !planLocked && <p className="text-sm text-muted-foreground sm:col-span-2">{t("form.readOnly")}</p>}
       <div className="sm:col-span-2">
         <Result state={state} />
+        <RefusalLink state={state} />
       </div>
     </form>
   );
@@ -167,6 +171,7 @@ export function ReopenGiftForm({ id }: { id: string }) {
         </Button>
       </div>
       <Result state={state} />
+      <RefusalLink state={state} />
     </form>
   );
 }

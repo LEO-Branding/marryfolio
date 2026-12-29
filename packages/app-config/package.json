@@ -13,10 +13,12 @@
   },
   "dependencies": {
     "@app/core": "workspace:^",
-    "@app/module-wedding": "workspace:^"
+    "@app/db": "workspace:^",
+    "@app/module-wedding": "workspace:^",
+    "@app/shared": "workspace:^",
+    "zod": "^4.6.6"
   },
   "devDependencies": {
-    "@app/shared": "workspace:^",
     "@types/node": "^26.6.5",
     "tsx": "^4.23.15",
     "vitest": "^4.1.11"

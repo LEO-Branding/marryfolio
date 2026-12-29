@@ -1,4 +1,4 @@
-export type UploadErrorCode = "quota" | "tooLarge" | "unsupported" | "demo" | "failed";
+export type UploadErrorCode = "quota" | "tooLarge" | "unsupported" | "demo" | "plan" | "failed";
 
 /** A failed upload; `code` is an `errors.upload` message key the calling component translates. */
 export class UploadError extends Error {
@@ -27,6 +27,7 @@ export async function uploadFile(purpose: string, file: File, importId?: string)
   if (res.status === 403) {
     const body = (await res.json().catch(() => null)) as { error?: string } | null;
     if (body?.error === "demo_blocked") throw new UploadError("demo");
+    if (body?.error === "feature_not_in_plan") throw new UploadError("plan");
   }
   if (!res.ok) throw new UploadError("failed");
   return (await res.json()) as { fileId: string };

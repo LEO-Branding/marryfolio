@@ -6,6 +6,7 @@ import { LOCALES, pickLocale, type Locale } from "@app/shared/locale";
 import { clientKey, demoMode } from "@/lib/demo-mode";
 import { messagesFor } from "@/lib/i18n";
 import { clientIp, createRateLimiter } from "@/lib/rate-limit";
+import { publicSignup } from "@/lib/signup-config";
 import { langParam, weddingLocale } from "./invitation-page";
 import { parseRsvpForm } from "./parse-rsvp";
 
@@ -46,6 +47,10 @@ export async function handleRsvpPost(
     baseUrl: string;
     /** The `?lang` the guest page was opened with (it is carried into the form action). */
     lang: string | null;
+    /** Limits the admins' mail per workspace and day; on where strangers can create workspaces. */
+    capMail?: boolean;
+    /** The limit kept a mail back. For the log only: the guest is answered as usual. */
+    onMailCapped?: (tenantId: string) => void;
   },
 ): Promise<RsvpResult> {
   if (!perIp.hit(opts.ip)) return failure(429, "rate_limited", everyLocale("rateLimited"));
@@ -81,11 +86,13 @@ export async function handleRsvpPost(
   const { answers, message } = parsed.input;
   const input = demoMode() ? { answers, message } : parsed.input;
   try {
-    await submitRsvp(db, inv.guest.token, input, {
+    const saved = await submitRsvp(db, inv.guest.token, input, {
       now: opts.now,
       mailDomain: opts.mailDomain,
       baseUrl: opts.baseUrl,
+      capMail: opts.capMail ?? false,
     });
+    if (saved.cappedTenantId) opts.onMailCapped?.(saved.cappedTenantId);
   } catch (err) {
     // Revoked or unpublished between the lookup and the write.
     if (err instanceof NotFoundError) return failure(404, "not_found", t.errors.notFound);
@@ -151,17 +158,18 @@ export async function rsvpRequest(
   db: Db,
   req: Request,
   token: string,
-  opts: { now: Date; mailDomain: string | null; baseUrl: string },
+  opts: { now: Date; mailDomain: string | null; baseUrl: string; onMailCapped?: (tenantId: string) => void },
 ): Promise<Response> {
   const wantsJson = (req.headers.get("accept") ?? "").includes("application/json");
-  const ip = clientIp(req.headers);
   const result = await handleRsvpPost(db, token, () => readRsvpForm(req), {
     wantsJson,
-    ip: demoMode() ? clientKey(ip) : ip,
+    ip: clientKey(clientIp(req.headers)),
     now: opts.now,
     mailDomain: opts.mailDomain,
     baseUrl: opts.baseUrl,
     lang: new URL(req.url).searchParams.get("lang"),
+    capMail: publicSignup(),
+    ...(opts.onMailCapped ? { onMailCapped: opts.onMailCapped } : {}),
   });
   return rsvpResponse(result, wantsJson);
 }

@@ -27,6 +27,8 @@ export const NON_TENANT_TABLES: readonly string[] = [
   "app_settings",
   "releases",
   "audit_events",
+  "signup_requests",
+  "rate_limit",
 ];
 
 // Enum-like columns are text + CHECK (not pgEnum): adding a value later is a plain constraint swap.
@@ -46,6 +48,8 @@ export const tenants = pgTable("tenants", {
   slug: text("slug").notNull().unique(),
   timezone: text("timezone").notNull().default("Asia/Ho_Chi_Minh"),
   settings: jsonb("settings").$type<Record<string, unknown>>().notNull().default({}),
+  suspendedAt: timestamp("suspended_at", { withTimezone: true }),
+  suspendedReason: text("suspended_reason"),
   createdAt: createdAt(),
   updatedAt: updatedAt(),
 });
@@ -91,6 +95,27 @@ export const invites = pgTable(
     createdAt: createdAt(),
   },
   (t) => [unique("invites_tenant_id_id").on(t.tenantId, t.id)],
+);
+
+// Pre-account: a visitor asking to sign up has no user or tenant yet. ip_hash is an HMAC, never the address.
+export const signupRequests = pgTable(
+  "signup_requests",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    email: text("email").notNull(),
+    tokenHash: text("token_hash").notNull().unique(),
+    ipHash: text("ip_hash").notNull(),
+    locale: text("locale").notNull(),
+    termsVersion: text("terms_version").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index("signup_requests_email_created_idx").on(t.email, t.createdAt),
+    index("signup_requests_ip_created_idx").on(t.ipHash, t.createdAt),
+    index("signup_requests_created_idx").on(t.createdAt),
+  ],
 );
 
 // System table: jobs run across all tenants, so no tenant_id.

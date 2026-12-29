@@ -1,11 +1,14 @@
 import { z } from "zod";
+import { CORE_XLSX_EXPORT } from "./entitlements.js";
 import { MIME_SETS } from "./files/mime-sets.js";
 import { runMailJob } from "./mail/outbox.js";
 import { CORE_ACTIONS, defineModule } from "./module.js";
+import { purgeRateLimits, purgeSignupRequests } from "./tenancy/signup.js";
 
 export const coreModule = defineModule({
   id: "core",
   actions: CORE_ACTIONS,
+  features: [CORE_XLSX_EXPORT],
   nav: [
     { href: "/settings", label: { vi: "Cài đặt", ja: "設定" }, action: "settings.manage", order: 900 },
     { href: "/settings/staff", label: { vi: "Thành viên", ja: "メンバー" }, action: "staff.manage", order: 910 },
@@ -92,6 +95,69 @@ export const coreModule = defineModule({
         },
       },
     },
+    {
+      key: "core.signup",
+      label: { vi: "Xác nhận đăng ký", ja: "新規登録の確認" },
+      scope: "platform",
+      variables: {
+        appName: { vi: "Tên ứng dụng", ja: "アプリ名" },
+        signupUrl: { vi: "Đường dẫn tạo tài khoản (dùng một lần)", ja: "アカウント作成リンク（1回限り有効）" },
+      },
+      defaultSubject: "Hoàn tất đăng ký {{appName}}",
+      defaultBody: [
+        "Xin chào,",
+        "Bạn vừa yêu cầu tạo tài khoản {{appName}}.",
+        "Mở đường dẫn sau để tạo tài khoản và không gian đám cưới (có hiệu lực trong 24 giờ):",
+        "{{signupUrl}}",
+        "Nếu bạn không yêu cầu, hãy bỏ qua email này; chưa có tài khoản nào được tạo.",
+      ].join("\n\n"),
+      translations: {
+        ja: {
+          subject: "{{appName}}の新規登録を完了してください",
+          body: [
+            "こんにちは。",
+            "{{appName}}のアカウント作成のリクエストを受け付けました。",
+            "次のリンクからアカウントと結婚式のワークスペースを作成してください（有効期限は24時間です）：",
+            "{{signupUrl}}",
+            "お心当たりがない場合は、このメールを破棄してください。アカウントは作成されません。",
+          ].join("\n\n"),
+        },
+      },
+    },
+    {
+      key: "core.signupExisting",
+      label: { vi: "Đăng ký bằng email đã có tài khoản", ja: "登録済みメールアドレスでの新規登録" },
+      scope: "platform",
+      variables: {
+        appName: { vi: "Tên ứng dụng", ja: "アプリ名" },
+        loginUrl: { vi: "Đường dẫn đăng nhập", ja: "ログインページのリンク" },
+        resetUrl: { vi: "Đường dẫn quên mật khẩu", ja: "パスワード再設定ページのリンク" },
+      },
+      defaultSubject: "Bạn đã có tài khoản {{appName}}",
+      defaultBody: [
+        "Xin chào,",
+        "Có người vừa dùng địa chỉ email này để đăng ký {{appName}}, nhưng địa chỉ này đã có tài khoản.",
+        "Đăng nhập tại đây:",
+        "{{loginUrl}}",
+        "Nếu quên mật khẩu, hãy đặt lại tại đây:",
+        "{{resetUrl}}",
+        "Nếu không phải bạn, hãy bỏ qua email này; tài khoản của bạn không thay đổi.",
+      ].join("\n\n"),
+      translations: {
+        ja: {
+          subject: "{{appName}}のアカウントはすでに登録されています",
+          body: [
+            "こんにちは。",
+            "このメールアドレスで{{appName}}の新規登録がありましたが、アカウントはすでに登録されています。",
+            "ログインはこちら：",
+            "{{loginUrl}}",
+            "パスワードをお忘れの場合はこちらから再設定してください：",
+            "{{resetUrl}}",
+            "お心当たりがない場合は、このメールを破棄してください。アカウントに変更はありません。",
+          ].join("\n\n"),
+        },
+      },
+    },
   ],
   jobs: [
     {
@@ -104,6 +170,16 @@ export const coreModule = defineModule({
           throw new Error("mail job needs RESEND_API_KEY, or APP_MAIL_DRY_RUN=1 for a rehearsal");
         }
         return runMailJob({ db: deps.db, mailer: deps.mailer, log: deps.log, now: deps.now });
+      },
+    },
+    {
+      name: "signup-cleanup",
+      description: "Delete sign-up requests older than 30 days and expired rate-limit counters",
+      schedule: "30 18 * * *",
+      env: ["DATABASE_URL"],
+      async run(deps) {
+        const now = deps.now();
+        return { deleted: await purgeSignupRequests(deps.db, now), rateLimits: await purgeRateLimits(deps.db, now) };
       },
     },
   ],

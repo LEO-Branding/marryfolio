@@ -52,6 +52,9 @@ describe("errors", () => {
       "slug_taken",
       "cannot_ban_self",
       "import_already_committed",
+      "signup_busy",
+      "signup_link_invalid",
+      "invite_limit",
     ]);
     expect([...CONFLICT_CODES]).toEqual([]);
   });

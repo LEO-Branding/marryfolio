@@ -7,6 +7,7 @@ import { Result } from "@/components/action-result";
 import { changeRoleAction, createInviteAction, setMemberDisabledAction } from "./actions";
 
 const input = "rounded border p-2";
+const NOTICE_CLASS = { success: "text-success", warning: "text-warning", destructive: "text-destructive" };
 
 export function RoleForm({
   membershipId,
@@ -65,13 +66,15 @@ export function MemberLockForm({ membershipId, disabled }: { membershipId: strin
   );
 }
 
-export function InviteForm({ roles }: { roles: { value: string; label: string }[] }) {
+/** `mailOnly`: the invite link is only mailed (public sign-up on), so no link comes back to copy. */
+export function InviteForm({ roles, mailOnly }: { roles: { value: string; label: string }[]; mailOnly: boolean }) {
   const t = useTranslations("settings");
   const [state, formProps, pending] = useActionForm(createInviteAction);
   const [copied, setCopied] = useState(false);
-  // The link is the ok-message of the latest response; a failure never carries one.
-  const link = state?.ok ? (state.message ?? null) : null;
+  // The link is the ok-message of the latest response; it is empty when the invite was only mailed.
+  const link = state?.ok ? state.message || null : null;
   const notice = state?.ok ? (state.notice ?? null) : null;
+  const tone = (state?.ok ? state.noticeTone : undefined) ?? "success";
   const fe = state && !state.ok ? (state.fieldErrors ?? {}) : {};
   return (
     <div className="flex flex-col gap-2">
@@ -104,10 +107,17 @@ export function InviteForm({ roles }: { roles: { value: string; label: string }[
           onClick={() => setCopied(false)}
           className="rounded border px-3 py-2 text-sm disabled:opacity-50"
         >
-          {pending ? t("staff.creating") : t("staff.createLink")}
+          {mailOnly
+            ? t(pending ? "staff.sending" : "staff.send")
+            : t(pending ? "staff.creating" : "staff.createLink")}
         </button>
       </form>
       {state && !state.ok && !fe.email && <Result state={state} />}
+      {!link && notice && (
+        <p role="status" className={`text-sm ${NOTICE_CLASS[tone]}`}>
+          {notice}
+        </p>
+      )}
       {link && (
         <div className="flex flex-col gap-1 text-sm">
           {notice && <p className="text-amber-700">{notice}</p>}
